@@ -87,7 +87,7 @@ export const HAVELI_MARKUP = `<div class="hv">
 
 <section class="hv-court" data-sec="how">
 <div class="arcade" aria-hidden="true"></div>
-<button type="button" class="street-sign"><span aria-hidden="true">&larr; </span>Back to the street</button>
+<button type="button" class="street-sign" aria-label="Back to the front door"><span class="arr" aria-hidden="true">&uarr;</span> Front door</button>
 <svg class="lantern la" viewBox="0 0 64 150" aria-hidden="true"><path d="M32 0V34" stroke="#B9791A" stroke-width="3"/><path d="M14 44h36l8 60H6Z" fill="#B9791A"/><path class="flame" d="M18 50h28l6 48H12Z"/><path d="M10 104h44l-8 14H18Z" fill="#8A5510"/><path d="M22 34h20l6 10H16Z" fill="#8A5510"/></svg>
 <svg class="lantern lb" viewBox="0 0 64 150" aria-hidden="true"><path d="M32 0V34" stroke="#B9791A" stroke-width="3"/><path d="M14 44h36l8 60H6Z" fill="#B9791A"/><path class="flame" d="M18 50h28l6 48H12Z"/><path d="M10 104h44l-8 14H18Z" fill="#8A5510"/><path d="M22 34h20l6 10H16Z" fill="#8A5510"/></svg>
 <div class="hv-wrap">

@@ -250,7 +250,7 @@ export function runHaveli(A: HTMLElement): () => void {
     pin.style.setProperty("--ox", clamp((walkScale * (L + R) / 2 - W / 2) / (walkScale - 1), 0, W) + "px");
     pin.style.setProperty("--oy", clamp((walkScale * (T + B) / 2 - H / 2) / (walkScale - 1), 0, H) + "px");
     } // no size while you are inside and the street is folded away; stepping out measures again
-    skyH = wallbox.offsetTop || 260; applySky(); buildGates();
+    skyH = wallbox.offsetTop || 260; applySky(); buildGates(); hangSign();
     const sv = $<SVGSVGElement>(".gate-toran"), w = sv.clientWidth || 1440, q = (a: number, b: number, c: number, u: number) => (1 - u) * (1 - u) * a + 2 * (1 - u) * u * b + u * u * c; let h = "";
     sv.setAttribute("viewBox", `0 0 ${w} 120`); $("path", sv).setAttribute("d", `M0 30Q${w * 0.25} 110 ${w * 0.5} 60T${w} 30`);
     const n = Math.round(w / 36);
@@ -259,6 +259,17 @@ export function runHaveli(A: HTMLElement): () => void {
       h += `<circle cx="${x.toFixed(1)}" cy="${(y + 2).toFixed(1)}" r="${i % 2 ? 7 : 10}" fill="${i % 2 ? "#F58A2C" : "#F3B33D"}"/>`;
     }
     $("#gate-beads").innerHTML = h;
+  }
+  function hangSign() {
+    // The "Front door" plate hangs centred under the first arch whose opening starts right of the left lantern, or right
+    // of the heading's left edge on phones, where that lantern is hidden. Arches repeat every 150px from the arcade's left
+    // edge, each opening 120px wide in the middle of its tile (haveli.css, .arcade); the arcade starts at -4%, so which arch
+    // that is changes with the window width.
+    const cl = court.getBoundingClientRect().left, la = $(".la").getBoundingClientRect(), lb = $(".lb").getBoundingClientRect();
+    const a0 = $(".arcade").offsetLeft + 75, lo = (la.width ? la.right : $(".why h2").getBoundingClientRect().left) - cl;
+    let c = a0 + 150 * Math.ceil((lo + 60 - a0) / 150);
+    if (c + 60 > lb.left - cl) c -= 150; // very narrow phones: that arch would reach the right lantern, so take the one before
+    $(".street-sign").style.left = c + "px";
   }
   function tween(to: number, ms: number, done?: () => void) {
     const from = scrollY, t0 = performance.now(); if (!ms) { scrollTo(0, to); done?.(); return; }
