@@ -59,7 +59,7 @@ body:has(#view-haveli){background:#B5463F;-webkit-font-smoothing:auto}
 #view-haveli .hv.t-noon{--sky-a:#4E9FE8;--sky-b:#CFE9FF;--sun:#FFFBE6}
 #view-haveli .hv.t-evening{--wall:#A53C3A;--wall-hi:#BD5247;--wall-deep:#7F2B30;--court:#F4D3BC;--sky-a:#5B3A8C;--sky-b:#F79A5A;--hill1:#B0647A;--hill2:#8E4560;--sun:#FF9A4A;--night:.45;--cloud:#FFD3B8}
 #view-haveli .hv.t-night{--cloud:#4A4F8A}
-#view-haveli .hv-scene{height:215vh;position:relative;z-index:4;pointer-events:none}
+#view-haveli .hv-scene{height:320vh;position:relative;z-index:4;pointer-events:none}
 #view-haveli .hv-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;pointer-events:auto;-webkit-mask-image:radial-gradient(circle at var(--ox) var(--oy),transparent calc(var(--flash)*165vmax - 1px),#000 calc(var(--flash)*165vmax));mask-image:radial-gradient(circle at var(--ox) var(--oy),transparent calc(var(--flash)*165vmax - 1px),#000 calc(var(--flash)*165vmax));--px:0;--py:0;--zoom:0;--fade:1;--flash:0;--ox:70%;--oy:62%}
 #view-haveli .l{position:absolute;inset:0;--d:0;--zk:0;transform-origin:var(--ox) var(--oy);transform:translate3d(calc(var(--px)*var(--d)*-1px),calc(var(--py)*var(--d)*-.6px),0) scale(calc(1 + var(--zoom)*var(--zk)));will-change:transform;pointer-events:none}
 #view-haveli .l>*{pointer-events:auto}
@@ -80,7 +80,7 @@ body:has(#view-haveli){background:#B5463F;-webkit-font-smoothing:auto}
 #view-haveli .hv[data-w=rain] .rain{opacity:1}
 #view-haveli .hv-id{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 #view-haveli .hv-id>*{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;border:0;margin:0;font:600 14px/1 'Hanken Grotesk',system-ui,sans-serif;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.14)}
-#view-haveli .hv-id b{font:400 20px/1 'Rozha One',Georgia,serif;color:var(--ink);background:var(--wall-deep)}
+
 #view-haveli .hv-id span{background:#FFF4E4;color:#1E2A5A}
 #view-haveli .hv-id button i{font-style:normal}
 #view-haveli .hv-id button{background:#1E2A5A;color:#FFF4E4;cursor:pointer}#view-haveli .hv-id button[hidden]{display:none}
@@ -121,7 +121,7 @@ body:has(#view-haveli){background:#B5463F;-webkit-font-smoothing:auto}
 #view-haveli .hv-cue{position:absolute;left:0;right:0;bottom:84px;text-align:center;font-weight:600;font-size:15px;opacity:var(--fade);pointer-events:none}
 @media (max-width:820px){
   #view-haveli .wallbox{top:21vh}#view-haveli .l-hills svg{top:1vh;height:22vh}#view-haveli .l-city svg{top:9vh;height:14vh}#view-haveli .l-sky .sun{top:5vh;left:66%}
-  #view-haveli .hv-nav{top:74px;right:84px}#view-haveli .hv-nav nav{display:none}#view-haveli .lamp{width:70px;height:250px;right:6px}#view-haveli .kite:first-of-type{display:none}#view-haveli .hv-id>*{height:34px;padding:0 12px;font-size:12px}#view-haveli .hv-id b{font-size:17px;margin-right:40%}#view-haveli .hv-id button i{display:none}
+  #view-haveli .hv-nav{top:74px;right:84px}#view-haveli .hv-nav nav{display:none}#view-haveli .lamp{width:70px;height:250px;right:6px}#view-haveli .kite:first-of-type{display:none}#view-haveli .hv-id>*{height:34px;padding:0 12px;font-size:12px}#view-haveli .hv-id button i{display:none}
   #view-haveli .hero-copy{top:24vh;width:auto;right:24px;gap:12px}#view-haveli .hero-copy h1{font-size:clamp(46px,13.5vw,64px)}
   #view-haveli .doorbox{right:50%;transform:translateX(50%);height:37vh}#view-haveli .plant{width:96px}#view-haveli .hv-cue{display:none}
   #view-haveli .hv-pin{--ox:50%;--oy:80%}

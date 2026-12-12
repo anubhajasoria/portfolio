@@ -96,7 +96,7 @@ export function runHaveli(A: HTMLElement): () => void {
   /* ---------- Haveli view ---------- */
   const hv = $(".hv"), scene = $(".hv-scene"), pin = $(".hv-pin"), doorbox = $(".doorbox"), door = $<SVGSVGElement>(".door"), leafL = $<SVGGElement>(".leafL"), leafR = $<SVGGElement>(".leafR"), wallbox = $(".wallbox");
   const fort = $<SVGSVGElement>(".fort"), aRoad = $<SVGPathElement>(".road"), ele = $<SVGGElement>(".ele"), eleIn = $<SVGGElement>(".ele-in"), legA = $<SVGGElement>(".legA"), legB = $<SVGGElement>(".legB"), lans = $$<SVGSVGElement>(".lantern"), court = $(".hv-court");
-  let dO = 0, dHover = false, lastArrive = ""; const par = { x: 0, y: 0, tx: 0, ty: 0 };
+  let dO = 0, dHover = false, lastArrive = "", pv = -1, lastNow = 0; const par = { x: 0, y: 0, tx: 0, ty: 0 };
   addEventListener("pointermove", (e) => { par.tx = (e.clientX / innerWidth) * 2 - 1; par.ty = (e.clientY / innerHeight) * 2 - 1; }, { passive: true, signal: ac.signal });
   ((c: HTMLCanvasElement) => { const x = c.getContext("2d")!, r = rnd(5); x.clearRect(0, 0, c.width, c.height); x.fillStyle = "#fff"; for (let i = 0; i < 150; i++) { x.globalAlpha = 0.35 + r() * 0.65; x.beginPath(); x.arc(r() * 1200, r() * 420, r() * 1.6 + 0.4, 0, 7); x.fill(); } })($<HTMLCanvasElement>(".stars"));
 
@@ -230,13 +230,33 @@ export function runHaveli(A: HTMLElement): () => void {
     }
     $("#gate-beads").innerHTML = h;
   }
-  function tween(to: number, ms: number) {
-    const from = scrollY, t0 = performance.now(); if (!ms) return scrollTo(0, to);
-    const step = (now: number) => { if (!alive) return; const k = clamp((now - t0) / ms), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; scrollTo(0, from + (to - from) * e); if (k < 1) requestAnimationFrame(step); };
+  function tween(to: number, ms: number, done?: () => void) {
+    const from = scrollY, t0 = performance.now(); if (!ms) { scrollTo(0, to); done?.(); return; }
+    const step = (now: number) => { if (!alive) return; const k = clamp((now - t0) / ms), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; scrollTo(0, from + (to - from) * e); if (k < 1) requestAnimationFrame(step); else done?.(); };
     requestAnimationFrame(step);
   }
-  const enter = () => tween(scene.getBoundingClientRect().top + scrollY + scene.offsetHeight - innerHeight, RM ? 0 : 1900); // walk through the door
+  // Walk through the door. While the walk plays, scroll input is held so a fast flick cannot skip it.
+  const sceneEnd = () => scene.getBoundingClientRect().top + scrollY + scene.offsetHeight - innerHeight;
+  let walking = false;
+  const enter = () => {
+    if (walking) return; const end = sceneEnd(), left = clamp((end - scrollY) / Math.max(1, end)); if (left <= 0) return;
+    walking = true; tween(end, RM ? 0 : Math.max(700, 1900 * left), () => (walking = false));
+  };
   door.addEventListener("click", enter, on); $(".enter").addEventListener("click", enter, on);
+  if (!RM) {
+    const inScene = () => scrollY < sceneEnd() - 2;
+    const stop = (e: Event) => { if (e.cancelable) e.preventDefault(); };
+    const hold = (e: Event) => { stop(e); if (!walking) enter(); };
+    const live = { passive: false, signal: ac.signal };
+    addEventListener("wheel", (e) => { if (walking) stop(e); else if (e.deltaY > 0 && inScene()) hold(e); }, live);
+    let ty = 0; addEventListener("touchstart", (e) => (ty = e.touches[0].clientY), { passive: true, signal: ac.signal });
+    addEventListener("touchmove", (e) => { if (walking) stop(e); else if (ty - e.touches[0].clientY > 6 && inScene()) hold(e); }, live);
+    addEventListener("keydown", (e) => {
+      const t = e.target as HTMLElement, typing = t.closest("input,textarea,select,[contenteditable]"), space = e.key === " " && t.closest("button,a,[role=button]");
+      if (typing || space || e.altKey || e.ctrlKey || e.metaKey || !["ArrowDown", "PageDown", " "].includes(e.key)) return;
+      if (walking) stop(e); else if (inScene()) hold(e);
+    }, live);
+  }
   door.addEventListener("pointerenter", () => (dHover = true), on); door.addEventListener("pointerleave", () => (dHover = false), on);
 
   /* Project doors open into rooms: a circle grows from the door you clicked until the room fills the screen. */
@@ -257,7 +277,11 @@ export function runHaveli(A: HTMLElement): () => void {
 
   function tickA(now: number) {
     const vh = innerHeight; par.x += (par.tx - par.x) * 0.06; par.y += (par.ty - par.y) * 0.06;
-    const sr = scene.getBoundingClientRect(), p = RM ? 0 : clamp(-sr.top / Math.max(1, sr.height - vh));
+    const sr = scene.getBoundingClientRect(), sp = RM ? 0 : clamp(-sr.top / Math.max(1, sr.height - vh));
+    // The walk chases the scroll position with a short lag, so a quick scroll still plays it instead of jumping.
+    const dt = Math.min(100, lastNow ? now - lastNow : 0); lastNow = now;
+    pv = pv < 0 ? sp : pv + (sp - pv) * (1 - Math.exp(-dt / 220)); if (Math.abs(sp - pv) < 0.0005) pv = sp;
+    const p = pv;
     if (sr.bottom > -60) {
       const ps = pin.style, z = p * p * (3 - 2 * p);
       ps.setProperty("--px", RM ? "0" : par.x.toFixed(3)); ps.setProperty("--py", RM ? "0" : par.y.toFixed(3)); ps.setProperty("--zoom", (z * 0.9).toFixed(4));
