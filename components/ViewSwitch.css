@@ -1,0 +1,21 @@
+/* The one switch, copied from docs/haveli-reference.html (.vsw, .leaves).
+   It sits in the same place in both views and never scrolls away. */
+.vsw{position:fixed;z-index:60;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:2px;padding:5px;border-radius:999px;background:#1E2A5A;border:2px solid #FFF4E4;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.vsw button{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:#FFF4E4;font:600 16px/1 'Hanken Grotesk',system-ui,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.vsw button:hover{background:rgba(255,255,255,.14)}
+.vsw button[aria-pressed=true]{background:#F3B33D;color:#1E2A5A}
+.vsw button:focus-visible{outline:3px solid #F3B33D;outline-offset:3px}
+.vsw i{flex:none;display:block;width:12px;height:15px}
+.vsw .ic-h{background:currentColor;border-radius:6px 6px 1px 1px}
+.vsw .ic-r{background:linear-gradient(currentColor 0 3px,transparent 3px 6px,currentColor 6px 9px,transparent 9px 12px,currentColor 12px 15px)}
+/* Switching views shuts a pair of door leaves, swaps the page behind them, then opens them again. */
+.leaves{position:fixed;inset:0;z-index:90;visibility:hidden;pointer-events:none}
+.leaves.on{visibility:visible;pointer-events:auto}
+.leaves i{position:absolute;top:0;bottom:0;width:50.2%;background:#1E2A5A;transition:transform .46s cubic-bezier(.6,0,.3,1)}
+.leaves i:first-child{left:0;transform:translateX(-101%);border-right:3px solid #121A40}
+.leaves i:last-child{right:0;transform:translateX(101%);border-left:3px solid #121A40}
+.leaves.shut i{transform:none}
+.leaves i::before{content:"";position:absolute;inset:14% 16% 8%;border:3px solid #2F3D7C;border-radius:999px 999px 0 0}
+.leaves i::after{content:"";position:absolute;top:calc(50% - 12px);width:24px;height:24px;border-radius:50%;background:#F3B33D}
+.leaves i:first-child::after{right:22px}.leaves i:last-child::after{left:22px}
+@media (prefers-reduced-motion:reduce){.vsw button,.leaves i{transition:none}}

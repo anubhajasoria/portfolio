@@ -1,0 +1,72 @@
+"use client";
+
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useRef } from "react";
+import { reducedMotion } from "@/lib/motion";
+import "./ViewSwitch.css";
+
+// One switch for both views, ported from the prototype's go(): the leaves shut,
+// the route changes behind them, then they open. With reduced motion it switches at once.
+// It lives in the root layout, so it (and the leaves) survive the route change.
+const VIEWS = [
+  { href: "/", label: "Resume", icon: "ic-r" },
+  { href: "/haveli", label: "Haveli", icon: "ic-h" },
+] as const;
+
+export default function ViewSwitch() {
+  const pathname = usePathname();
+  const router = useRouter();
+  const leaves = useRef<HTMLDivElement>(null);
+  const pending = useRef<string | null>(null);
+  const timers = useRef<number[]>([]);
+
+  const later = (fn: () => void, ms: number) => {
+    timers.current.push(window.setTimeout(fn, ms));
+  };
+
+  useEffect(() => {
+    VIEWS.forEach((v) => router.prefetch(v.href));
+    const list = timers.current;
+    return () => list.forEach(clearTimeout);
+  }, [router]);
+
+  // The new page is on screen: open the leaves again.
+  useEffect(() => {
+    if (pending.current !== pathname) return;
+    pending.current = null;
+    later(() => {
+      leaves.current?.classList.remove("shut");
+      later(() => leaves.current?.classList.remove("on"), 500);
+    }, 160);
+  }, [pathname]);
+
+  const go = (href: string) => {
+    if (href === pathname || pending.current) return;
+    if (reducedMotion()) return router.push(href);
+    const el = leaves.current!;
+    pending.current = href;
+    el.classList.add("on");
+    el.getBoundingClientRect();
+    el.classList.add("shut");
+    later(() => router.push(href), 480);
+  };
+
+  if (!VIEWS.some((v) => v.href === pathname) && !pending.current) return null;
+
+  return (
+    <>
+      <div className="vsw" role="group" aria-label="Choose how to view this portfolio">
+        {VIEWS.map((v) => (
+          <button key={v.href} type="button" aria-pressed={v.href === pathname} onClick={() => go(v.href)}>
+            <i className={v.icon} />
+            {v.label}
+          </button>
+        ))}
+      </div>
+      <div className="leaves" ref={leaves} aria-hidden="true">
+        <i />
+        <i />
+      </div>
+    </>
+  );
+}

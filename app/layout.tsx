@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { SITE, SKILLS } from "@/lib/data";
+import ViewSwitch from "@/components/ViewSwitch";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -77,7 +78,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify([personJsonLd, websiteJsonLd]) }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <ViewSwitch />
+      </body>
     </html>
   );
 }
