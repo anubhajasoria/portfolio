@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { SCROLL_REVEAL, onFirstView } from "@/lib/motion";
 
 type Props = {
   text: string;
@@ -16,22 +17,16 @@ export default function FadeWords({ text, stagger = 28, delayIn = 0, duration = 
   const [inview, setInview] = useState(false);
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
-          io.disconnect();
-          setInview(true);
-        }
-      },
-      { threshold: 0.15 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
+    if (!ref.current) return;
+    return onFirstView(ref.current, () => setInview(true));
   }, []);
 
   const words = text.split(" ");
+  // Readable on arrival: long paragraphs squeeze their stagger so the last
+  // word starts within SCROLL_REVEAL.maxSpread.
+  const dur = Math.min(duration, SCROLL_REVEAL.maxDuration);
+  const step = Math.min(stagger, SCROLL_REVEAL.maxSpread / Math.max(1, words.length - 1));
+  const start = Math.min(delayIn, SCROLL_REVEAL.maxDelay);
 
   return (
     <p ref={ref} className={`fade-words ${inview ? "in" : ""} ${className}`.trim()}>
@@ -40,8 +35,8 @@ export default function FadeWords({ text, stagger = 28, delayIn = 0, duration = 
           <span
             className="fw"
             style={{
-              transition: `transform ${duration}ms var(--quart), opacity ${duration}ms var(--quart)`,
-              transitionDelay: `${delayIn + i * stagger}ms`,
+              transition: `transform ${dur}ms var(--quart), opacity ${dur}ms var(--quart)`,
+              transitionDelay: `${start + i * step}ms`,
             }}
           >
             {w}

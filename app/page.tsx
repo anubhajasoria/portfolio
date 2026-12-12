@@ -12,9 +12,9 @@ export default function Home() {
     <Providers>
       <main>
         <Hero />
+        <Collage />
         <About />
         <Programs />
-        <Collage />
         <Stats />
         <Skills />
         <Footer />

@@ -30,6 +30,22 @@ function ProjectCard({ p, i }: { p: (typeof PROJECTS)[number]; i: number }) {
           <span className="work-cat">{p.category}</span>
           <h3 className="work-title">{p.name}</h3>
           <p className="work-desc">{p.desc}</p>
+          {(p.role || p.result) && (
+            <dl className="work-facts">
+              {p.role && (
+                <div>
+                  <dt>Role</dt>
+                  <dd>{p.role}</dd>
+                </div>
+              )}
+              {p.result && (
+                <div>
+                  <dt>Result</dt>
+                  <dd>{p.result}</dd>
+                </div>
+              )}
+            </dl>
+          )}
           {p.tags.length > 0 && (
             <ul className="work-tags">
               {p.tags.map((t) => (

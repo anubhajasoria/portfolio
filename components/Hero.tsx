@@ -40,6 +40,7 @@ export default function Hero() {
           duration={1100}
           play={ready}
         />
+        <p className={`hero-proof ${ready ? "in" : ""}`}>{SITE.heroProof}</p>
       </div>
 
       <div className="hero-bottom">

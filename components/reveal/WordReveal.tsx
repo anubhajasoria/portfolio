@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { SCROLL_REVEAL, onFirstView } from "@/lib/motion";
 
 type Props = {
   text: string;
@@ -30,23 +31,15 @@ export default function WordReveal({
   const gated = play !== undefined;
 
   useEffect(() => {
-    if (gated) return;
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
-          io.disconnect();
-          setInview(true);
-        }
-      },
-      { threshold: 0.15 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
+    if (gated || !ref.current) return;
+    return onFirstView(ref.current, () => setInview(true));
   }, [gated]);
 
   const on = gated ? play : inview;
+  // Loader-gated intros keep their own timing; scroll reveals are capped.
+  const dur = gated ? duration : Math.min(duration, SCROLL_REVEAL.maxDuration);
+  const step = gated ? stagger : Math.min(stagger, SCROLL_REVEAL.maxSpread / 2);
+  const start = gated ? base : Math.min(base, SCROLL_REVEAL.maxDelay);
   const words = text.split(" ");
   const Tag = as as React.ElementType;
 
@@ -57,8 +50,8 @@ export default function WordReveal({
           <span className="clip-word">
             <span
               style={{
-                transition: `transform ${duration}ms var(--expo), opacity ${duration}ms var(--expo)`,
-                transitionDelay: `${base + i * stagger}ms`,
+                transition: `transform ${dur}ms var(--expo), opacity ${dur}ms var(--expo)`,
+                transitionDelay: `${start + i * step}ms`,
               }}
             >
               {w}

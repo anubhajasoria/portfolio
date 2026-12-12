@@ -20,6 +20,8 @@ function ProgramRow({ p, i }: { p: (typeof PROGRAMS)[number]; i: number }) {
         <span className="prog-idx">{p.idx}</span>
         <span className="prog-body">
           <span className="prog-name">{p.name}</span>
+          <span className="prog-when">{p.when}</span>
+          <span className="prog-co">{p.company}</span>
           <span className="prog-desc">{p.desc}</span>
         </span>
       </div>

@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
 import { onTick } from "@/lib/spring";
+import { reducedMotion } from "@/lib/motion";
 import Loader from "./Loader";
 import ContactModal from "./ContactModal";
 import MenuOverlay from "./MenuOverlay";
@@ -35,7 +36,8 @@ export default function Providers({ children, loader = true }: { children: React
   // Lenis + adaptive rem grid + reset scroll.
   useEffect(() => {
     window.scrollTo(0, 0);
-    const lenis = new Lenis({ smoothWheel: true });
+    // Reduced motion keeps Lenis (it owns the scroll lock) but drops the glide.
+    const lenis = new Lenis({ smoothWheel: !reducedMotion() });
     lenisRef.current = lenis;
     lenis.stop();
     const offTick = onTick((t) => lenis.raf(t));
@@ -81,7 +83,7 @@ export default function Providers({ children, loader = true }: { children: React
   const closeMenu = useCallback(() => setMenuOpen(false), []);
   const scrollTo = useCallback((hash: string) => {
     const el = document.querySelector(hash);
-    if (el && lenisRef.current) lenisRef.current.scrollTo(el as HTMLElement, { offset: -10 });
+    if (el && lenisRef.current) lenisRef.current.scrollTo(el as HTMLElement, { offset: -10, immediate: reducedMotion() });
   }, []);
 
   const value: UI = {

@@ -18,7 +18,7 @@ export const SITE = {
   wordmark: "Anubha Jasoria", // shown in the header / loader / footer
   role: "Full Stack Developer",
   // Canonical production URL — used for SEO (canonical, Open Graph, sitemap, JSON-LD).
-  url: "https://anubhajasoria.in",
+  url: "https://anubhajasoria.com",
   email: "anubhajasoria@gmail.com",
   location: "India · Remote",
   linkedin: "https://www.linkedin.com/in/anubha-jasoria/",
@@ -44,6 +44,8 @@ export const SITE = {
   heroTitle: "Full Stack Developer",
   // Two stacked lines under the hero.
   taglineLines: ["Build and", "Deploy"],
+  // One proof line under the hero title.
+  heroProof: "I lead 6 engineers building Let’s Hang, an events app where events grew from 2 or 3 a week to 1 or 2 a day.",
 };
 
 // Shared imagery used outside the project cards.
@@ -140,16 +142,31 @@ export const ABOUT = {
 
 // Experience — numbered rows (résumé work history).
 export const PROGRAMS = [
-  { idx: "01", name: "Team Lead · Full Stack Developer", desc: "Vyral LLC (USA · Remote) · Aug 2024–Present · Promoted to team lead within a year; lead 6 engineers on a 14-person team building “Let’s Hang”, an events app in React, React Native & Firebase. Sped up event creation with request batching and caching — events grew from 2–3 a week to 1–2 a day.", href: "#experience" },
-  { idx: "02", name: "Frontend Developer → Team Lead", desc: "Quantum Dynamics Corp (France · Remote) · Feb 2023–May 2024 · Promoted to team lead within 6 months; managed an 8–10 person team building Tirpost and Bansira (payments & banking, web + mobile) in React & React Native.", href: "#experience" },
-  { idx: "03", name: "Frontend Developer", desc: "Innovana Thinklabs (Jaipur, Rajasthan, India) · Feb 2022–Feb 2023 · Sole frontend developer on a 6-person team; built the UI and API integrations for “Anytime Earn” and “Pixie Job” across web and mobile in React & React Native.", href: "#experience" },
-  { idx: "04", name: "Coding Instructor", desc: "Cuemath (Global · Remote) · Feb 2021–Feb 2022 · The deliberate pivot from operations into engineering: taught JavaScript and Python to international students through COVID while retraining in frontend development; rated in the top 10% of teachers across Cuemath’s workforce.", href: "#experience" },
-  { idx: "05", name: "Operations Executive", desc: "Infosys (Pune) · Jan 2018–Jun 2019 · Wrote Python automation scripts with the QA team for quality-assurance testing.", href: "#experience" },
+  { idx: "01", name: "Team Lead · Full Stack Developer", company: "Vyral LLC (USA · Remote)", when: "Aug 2024–Present", desc: "Promoted to team lead within a year; lead 6 engineers on a 14-person team building “Let’s Hang”, an events app in React, React Native & Firebase. Sped up event creation with request batching and caching — events grew from 2–3 a week to 1–2 a day.", href: "#experience" },
+  { idx: "02", name: "Frontend Developer → Team Lead", company: "Quantum Dynamics Corp (France · Remote)", when: "Feb 2023–May 2024", desc: "Promoted to team lead within 6 months; managed an 8–10 person team building Tirpost and Bansira (payments & banking, web + mobile) in React & React Native.", href: "#experience" },
+  { idx: "03", name: "Frontend Developer", company: "Innovana Thinklabs (Jaipur, Rajasthan, India)", when: "Feb 2022–Feb 2023", desc: "Sole frontend developer on a 6-person team; built the UI and API integrations for “Anytime Earn” and “Pixie Job” across web and mobile in React & React Native.", href: "#experience" },
+  { idx: "04", name: "Coding Instructor", company: "Cuemath (Global · Remote)", when: "Feb 2021–Feb 2022", desc: "The deliberate pivot from operations into engineering: taught JavaScript and Python to international students through COVID while retraining in frontend development; rated in the top 10% of teachers across Cuemath’s workforce.", href: "#experience" },
+  { idx: "05", name: "Operations Executive", company: "Infosys (Pune)", when: "Jan 2018–Jun 2019", desc: "Wrote Python automation scripts with the QA team for quality-assurance testing.", href: "#experience" },
 ] as const;
 
 // Selected Work — full project list.
-// TODO: refine desc, fill `tags` (tech), and add `url` (live) / `repo` (code) links.
-export const PROJECTS = [
+// `tags` doubles as the tech stack. `role` and `result` are optional: a card
+// shows each one only when it has a value.
+export type Project = {
+  name: string;
+  category: string;
+  status: string;
+  desc: string;
+  tags: string[];
+  url: string;
+  repo: string;
+  img: string;
+  alt: string;
+  role?: string;
+  result?: string;
+};
+
+export const PROJECTS: Project[] = [
   {
     name: "Qualix IT Solutions",
     category: "E-commerce · Web",
@@ -199,7 +216,7 @@ export const PROJECTS = [
     category: "Business · Web",
     status: "",
     desc: "A business information website for a silica sand and quartz trading company.",
-    tags: [] as string[],
+    tags: [],
     url: "",
     repo: "",
     img: "/images/silica.jpg",
