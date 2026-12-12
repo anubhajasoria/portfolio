@@ -96,7 +96,7 @@ export function runHaveli(A: HTMLElement): () => void {
   /* ---------- Haveli view ---------- */
   const hv = $(".hv"), scene = $(".hv-scene"), pin = $(".hv-pin"), doorbox = $(".doorbox"), door = $<SVGSVGElement>(".door"), leafL = $<SVGGElement>(".leafL"), leafR = $<SVGGElement>(".leafR"), wallbox = $(".wallbox");
   const fort = $<SVGSVGElement>(".fort"), aRoad = $<SVGPathElement>(".road"), ele = $<SVGGElement>(".ele"), eleIn = $<SVGGElement>(".ele-in"), legA = $<SVGGElement>(".legA"), legB = $<SVGGElement>(".legB"), lans = $$<SVGSVGElement>(".lantern"), court = $(".hv-court");
-  let dO = 0, dHover = false; const par = { x: 0, y: 0, tx: 0, ty: 0 };
+  let dO = 0, dHover = false, lastArrive = ""; const par = { x: 0, y: 0, tx: 0, ty: 0 };
   addEventListener("pointermove", (e) => { par.tx = (e.clientX / innerWidth) * 2 - 1; par.ty = (e.clientY / innerHeight) * 2 - 1; }, { passive: true, signal: ac.signal });
   ((c: HTMLCanvasElement) => { const x = c.getContext("2d")!, r = rnd(5); x.clearRect(0, 0, c.width, c.height); x.fillStyle = "#fff"; for (let i = 0; i < 150; i++) { x.globalAlpha = 0.35 + r() * 0.65; x.beginPath(); x.arc(r() * 1200, r() * 420, r() * 1.6 + 0.4, 0, 7); x.fill(); } })($<HTMLCanvasElement>(".stars"));
 
@@ -264,10 +264,12 @@ export function runHaveli(A: HTMLElement): () => void {
       ps.setProperty("--fade", clamp(1 - p * 3).toFixed(3));
       ps.setProperty("--flash", Math.pow(clamp((p - 0.66) / 0.34), 1.7).toFixed(4)); // late in the walk, the doorway light opens onto the courtyard
       ps.visibility = p >= 0.999 ? "hidden" : "";
-      hv.style.setProperty("--arrive", RM ? "1" : clamp((p - 0.93) / 0.07).toFixed(3)); // the words wait until you are standing inside
       const target = Math.max(clamp(p / 0.4), dHover ? 1 : 0, clamp((now - shownAt - 600) / 900) * 0.3); // ajar on arrival, wide open as you walk in
       dO = RM ? target : dO + (target - dO) * 0.1; leafL.style.transform = leafR.style.transform = `scaleX(${(1 - 0.82 * dO).toFixed(3)})`; tickRain(); tickLamp();
     }
+    // The words wait until you are standing inside. Updated outside the block above so a jump straight past the scene still shows them.
+    const arrive = RM ? "1" : clamp((p - 0.93) / 0.07).toFixed(3);
+    if (arrive !== lastArrive) { hv.style.setProperty("--arrive", arrive); lastArrive = arrive; }
     tickFort();
     const ct = court.getBoundingClientRect().top; lans.forEach((l, i) => (l.style.transform = RM ? "" : `translateY(${clamp(-ct * (i ? 0.03 : 0.05), -12, 26).toFixed(1)}px)`)); // a small drift only, so the lanterns stay up in the arches and never cross the text
   }

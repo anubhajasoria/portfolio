@@ -19,3 +19,6 @@
 .leaves i::after{content:"";position:absolute;top:calc(50% - 12px);width:24px;height:24px;border-radius:50%;background:#F3B33D}
 .leaves i:first-child::after{right:22px}.leaves i:last-child::after{left:22px}
 @media (prefers-reduced-motion:reduce){.vsw button,.leaves i{transition:none}}
+/* Room under the home footer so the switch never covers its last links (the haveli has its own 96px). */
+body:has(.vsw) .footer{padding-bottom:calc(3.5rem + 72px)}
+@media (min-width:640px){body:has(.vsw) .footer{padding-bottom:calc(4rem + 72px)}}
