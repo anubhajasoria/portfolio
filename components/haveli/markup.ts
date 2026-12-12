@@ -45,7 +45,7 @@ export const GATE_YEARS = oldestFirst.map((p) => year(p.when));
 
 export const HAVELI_MARKUP = `<div class="hv">
 <section class="hv-scene"><div class="hv-pin">
-<div class="l l-sky"><canvas class="stars" width="1200" height="420"></canvas><i class="sun"></i><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i><i class="cloud c4"></i>
+<div class="l l-sky"><canvas class="stars" width="1200" height="420"></canvas><i class="sun"></i><svg class="moon" viewBox="-50 -50 100 100" aria-hidden="true"><circle class="moon-dark" r="50"/><path class="moon-lit"/></svg><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i><i class="cloud c4"></i>
 <svg class="kite" style="left:18%;top:8vh" viewBox="0 0 44 70" aria-hidden="true"><path d="M22 2L40 24L22 46L4 24Z" fill="#D0352B"/><path d="M22 2V46M4 24H40" stroke="#FFF4E4" stroke-width="1.5"/><path d="M22 46Q30 56 20 68" fill="none" stroke="#1E2A5A" stroke-width="1.5"/></svg>
 <svg class="kite" style="left:36%;top:4vh;width:32px" viewBox="0 0 44 70" aria-hidden="true"><path d="M22 2L40 24L22 46L4 24Z" fill="#1E2A5A"/><path d="M22 2V46M4 24H40" stroke="#F3B33D" stroke-width="1.5"/><path d="M22 46Q14 56 24 68" fill="none" stroke="#1E2A5A" stroke-width="1.5"/></svg>
 <svg class="kite" style="left:82%;top:15vh;width:36px" viewBox="0 0 44 70" aria-hidden="true"><path d="M22 2L40 24L22 46L4 24Z" fill="#F3B33D"/><path d="M22 2V46M4 24H40" stroke="#D0352B" stroke-width="1.5"/><path d="M22 46Q30 56 20 68" fill="none" stroke="#1E2A5A" stroke-width="1.5"/></svg>
@@ -53,7 +53,7 @@ export const HAVELI_MARKUP = `<div class="hv">
 <div class="l l-hills" style="--d:8;--zk:.12"><svg viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path class="f-h1" d="M0 300V190Q180 90 360 170T720 130T1080 170T1440 110V300Z"/><g class="f-h1"><path d="M930 172h320v-24h-12v-10h-16v10h-22v-10h-16v10h-22v-10h-16v10h-22v-10h-16v10h-22v-10h-16v10h-22v-10h-16v10h-22v-10h-16v10h-26Z"/><rect x="952" y="112" width="34" height="48"/><circle cx="969" cy="112" r="17"/><rect x="1074" y="104" width="34" height="56"/><circle cx="1091" cy="104" r="17"/><rect x="1196" y="114" width="34" height="46"/><circle cx="1213" cy="114" r="17"/></g></svg></div>
 <div class="l l-city" style="--d:15;--zk:.3"><svg viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path class="f-h2" d="M0 200V120h60v-30h40v30h50V70a25 25 0 0 1 50 0v50h70v-50h30v-20h30v20h30v50h80V90a30 30 0 0 1 60 0v30h60v-40h50v40h70V60a22 22 0 0 1 44 0v60h90v-30h40v30h60V80a28 28 0 0 1 56 0v40h80v-50h36v50h70v-30h50v30h64v-40h60v40h70v-36h40v36h66V200Z"/></svg><i class="mist"></i></div>
 <div class="l l-wall" style="--d:24;--zk:1.7"><div class="wallbox"><div class="plinth"></div></div>
-<div class="hv-nav"><div class="hv-id"><span class="now-time">Jaipur now</span><button type="button" class="now-w" aria-label="Weather. Press to preview another kind of weather.">Clear</button><button type="button" class="now-reset" hidden>Back to now</button></div><nav aria-label="Sections"><a href="#how">How I work</a><a href="#exp">Experience</a><a href="#work">Work</a><a href="#contact">Contact</a></nav></div>
+<div class="hv-nav"><div class="hv-id"><span class="now-time">Jaipur</span><button type="button" class="now-w" aria-label="Weather. Press to preview another kind of weather.">Clear</button><button type="button" class="now-reset" hidden>Back to now</button></div><nav aria-label="Sections"><a href="#how">How I work</a><a href="#exp">Experience</a><a href="#work">Work</a><a href="#contact">Contact</a></nav></div>
 <div class="hero-copy">
 <p style="font-weight:500">Full stack developer and team lead, Jaipur</p>
 <h1>Anubha Jasoria</h1>
@@ -87,6 +87,7 @@ export const HAVELI_MARKUP = `<div class="hv">
 
 <section class="hv-court" data-sec="how">
 <div class="arcade" aria-hidden="true"></div>
+<button type="button" class="street-sign"><span aria-hidden="true">&larr; </span>Back to the street</button>
 <svg class="lantern la" viewBox="0 0 64 150" aria-hidden="true"><path d="M32 0V34" stroke="#B9791A" stroke-width="3"/><path d="M14 44h36l8 60H6Z" fill="#B9791A"/><path class="flame" d="M18 50h28l6 48H12Z"/><path d="M10 104h44l-8 14H18Z" fill="#8A5510"/><path d="M22 34h20l6 10H16Z" fill="#8A5510"/></svg>
 <svg class="lantern lb" viewBox="0 0 64 150" aria-hidden="true"><path d="M32 0V34" stroke="#B9791A" stroke-width="3"/><path d="M14 44h36l8 60H6Z" fill="#B9791A"/><path class="flame" d="M18 50h28l6 48H12Z"/><path d="M10 104h44l-8 14H18Z" fill="#8A5510"/><path d="M22 34h20l6 10H16Z" fill="#8A5510"/></svg>
 <div class="hv-wrap">

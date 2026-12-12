@@ -96,7 +96,7 @@ export function runHaveli(A: HTMLElement): () => void {
   /* ---------- Haveli view ---------- */
   const hv = $(".hv"), scene = $(".hv-scene"), pin = $(".hv-pin"), doorbox = $(".doorbox"), door = $<SVGSVGElement>(".door"), leafL = $<SVGGElement>(".leafL"), leafR = $<SVGGElement>(".leafR"), wallbox = $(".wallbox");
   const fort = $<SVGSVGElement>(".fort"), aRoad = $<SVGPathElement>(".road"), ele = $<SVGGElement>(".ele"), eleIn = $<SVGGElement>(".ele-in"), legA = $<SVGGElement>(".legA"), legB = $<SVGGElement>(".legB"), lans = $$<SVGSVGElement>(".lantern"), court = $(".hv-court");
-  let dO = 0, dHover = false, lastArrive = "", pv = -1, lastNow = 0; const par = { x: 0, y: 0, tx: 0, ty: 0 };
+  let dO = 0, dHover = false, lastArrive = "", pv = -1, lastNow = 0, walkScale = 2.5, inside = false, afterIn: (() => void) | null = null; const par = { x: 0, y: 0, tx: 0, ty: 0 };
   addEventListener("pointermove", (e) => { par.tx = (e.clientX / innerWidth) * 2 - 1; par.ty = (e.clientY / innerHeight) * 2 - 1; }, { passive: true, signal: ac.signal });
   ((c: HTMLCanvasElement) => { const x = c.getContext("2d")!, r = rnd(5); x.clearRect(0, 0, c.width, c.height); x.fillStyle = "#fff"; for (let i = 0; i < 150; i++) { x.globalAlpha = 0.35 + r() * 0.65; x.beginPath(); x.arc(r() * 1200, r() * 420, r() * 1.6 + 0.4, 0, 7); x.fill(); } })($<HTMLCanvasElement>(".stars"));
 
@@ -112,15 +112,35 @@ export function runHaveli(A: HTMLElement): () => void {
   const lamp = $<HTMLButtonElement>(".lamp"), lampBody = $<SVGGElement>(".lamp-body", lamp), lampPull = $<SVGLineElement>(".lamp-pull", lamp), lampRing = $<SVGCircleElement>(".lamp-ring", lamp);
   const PH = ["morning", "noon", "evening", "night"], PF: Record<string, number> = { morning: 0.2, noon: 0.6, evening: 0.9, night: 0.5 }, PNAME: Record<string, string> = { morning: "morning", noon: "afternoon", evening: "evening", night: "night" };
 
+  /* The moon runs the sun's path, a little later each day: the same time as the sun at new moon, 12 hours behind at full moon.
+     How far it is round from the sun (its elongation, 0 to 360 degrees) uses the main terms from Meeus, Astronomical Algorithms:
+     the moon's orbit is an oval, so a plain 29.53-day average can be nearly a day out. These terms keep the phase within about 1%. */
+  const moonEl = $<SVGSVGElement>(".l-sky .moon"), moonLit = $<SVGPathElement>(".moon-lit", moonEl);
+  function elongation(t: number) {
+    const d = (t - Date.UTC(2000, 0, 1, 12)) / 864e5, s = (x: number) => Math.sin((x * Math.PI) / 180); // days since J2000; angles in degrees
+    const Ms = 357.529 + 0.98560028 * d, Ls = 280.459 + 0.98564736 * d + 1.915 * s(Ms) + 0.02 * s(2 * Ms); // the sun
+    const L = 218.316 + 13.176396 * d, M = 134.963 + 13.064993 * d, D = 297.85 + 12.190749 * d, F = 93.272 + 13.22935 * d; // the moon
+    const Lm = L + 6.289 * s(M) + 1.274 * s(2 * D - M) + 0.658 * s(2 * D) + 0.214 * s(2 * M) - 0.186 * s(Ms) - 0.114 * s(2 * F);
+    return (((Lm - Ls) % 360) + 360) % 360;
+  }
+  const arc = (x: number) => { const s = ((x % 1440) + 1440) % 1440; return s >= 330 && s < 1140 ? (s - 330) / 810 : -1; }; // how far along the day's path at minute x, or -1 when below the horizon (up 5:30 am to 7 pm)
+  const place = (el: Element, k: string, f: number) => { (el as HTMLElement).style.setProperty(`--${k}-x`, 8 + 84 * f + "%"); (el as HTMLElement).style.setProperty(`--${k}-y`, skyH * (0.92 - 0.68 * Math.sin(Math.PI * f)) + "px"); };
+
   function applySky() {
-    const { m } = clock(); let night: boolean, f: number;
-    if (tOver) { night = tOver.night; f = tOver.f; } else if (m >= 330 && m < 1140) { night = false; f = (m - 330) / 810; } else { night = true; f = ((m - 1140 + 1440) % 1440) / 630; } // sun is up 5:30 am to 7 pm
+    const { m } = clock(), el = elongation(Date.now()), lag = (el / 360) * 1440; // minutes the moon runs behind the sun
+    // Previewing night from the lamp: pick the night hour when tonight's moon stands highest, so it shows if it is up at all.
+    const t = (735 + lag - 1140 + 2880) % 1440, moonNight = 1140 + (t <= 630 ? t : t - 630 < 1440 - t ? 600 : 30);
+    const sky = tOver ? (tOver.night ? moonNight : 330 + tOver.f * 810) : m, f = arc(sky), night = f < 0;
     const ph = night ? "night" : f < 0.41 ? "morning" : f < 0.815 ? "noon" : "evening";
     ["morning", "noon", "evening", "night"].forEach((p) => hv.classList.toggle("t-" + p, p === ph));
-    sunEl.style.setProperty("--sun-x", 8 + 84 * f + "%"); sunEl.style.setProperty("--sun-y", skyH * (0.92 - 0.68 * Math.sin(Math.PI * f)) + "px");
+    if (!night) place(sunEl, "sun", f);
+    // Tonight's shape: k runs from 1 at new moon to -1 at full. The lit edge is a half circle; the shadow line is a half ellipse k wide.
+    const fm = arc(sky - lag), k = Math.cos((el * Math.PI) / 180), wax = el < 180;
+    moonLit.setAttribute("d", `M0,-50A50,50 0 0 ${wax ? 1 : 0} 0,50A${(50 * Math.abs(k)).toFixed(1)},50 0 0 ${k > 0 === wax ? 0 : 1} 0,-50`);
+    moonEl.classList.toggle("up", fm >= 0); if (fm >= 0) place(moonEl, "moon", fm);
     const hh = Math.floor(m / 60), t12 = ((hh + 11) % 12) + 1 + ":" + String(m % 60).padStart(2, "0") + (hh < 12 ? " am" : " pm");
     lamp.setAttribute("aria-label", "Lamp chain. Pull it for " + PNAME[PH[(PH.indexOf(ph) + 1) % 4]] + ".");
-    nowTime.textContent = tOver ? "Showing: " + PNAME[ph] : (USE_VISITOR_TIME ? "Your time: " : "Jaipur now: ") + t12;
+    nowTime.textContent = tOver ? "Showing: " + PNAME[ph] : (USE_VISITOR_TIME ? "Your time: " : "Jaipur, ") + t12;
     const w = wOver || wNow; hv.dataset.w = w; nowW.innerHTML = WN[w] + (wOver || wLive ? "" : "<i>, usual for the season</i>"); nowReset.hidden = !(tOver || wOver);
   }
   (() => { const { m, mo } = clock(); wNow = mo >= 6 && mo <= 8 ? "rain" : mo === 5 ? "clouds" : (mo === 11 || mo === 0) && m > 300 && m < 540 ? "mist" : "clear"; })();
@@ -217,9 +237,19 @@ export function runHaveli(A: HTMLElement): () => void {
     setRole(nearGate(eT));
   }
 
-  function layoutA() { // the zoom and the entry both grow out of the middle of the doorway
-    const m = matchMedia("(max-width:820px)").matches;
-    pin.style.setProperty("--ox", doorbox.offsetLeft + doorbox.offsetWidth * (m ? 1 : 0.5) + "px"); pin.style.setProperty("--oy", doorbox.offsetTop + doorbox.offsetHeight * 0.62 + "px");
+  function layoutA() {
+    // Walking in is a camera moving toward one point. Pick that point and the final zoom so the walk ends with the open
+    // doorway bigger than the screen and centred on it: you pass through the arch. The clear part of the doorway, inside
+    // the open leaves and below the scalloped top, is x 114-406, y 300-680 of the door's 520x680 drawing.
+    const m = matchMedia("(max-width:820px)").matches, W = pin.clientWidth, H = pin.clientHeight, u = doorbox.offsetHeight / 680;
+    if (u) {
+    const dx = doorbox.offsetLeft + (m ? doorbox.offsetWidth * 0.5 : 0), dy = doorbox.offsetTop; // on phones the door is centred with translateX(50%), which offsetLeft leaves out
+    const L = dx + 114 * u, R = dx + 406 * u, T = dy + 300 * u, B = dy + 680 * u;
+    walkScale = 1.06 * Math.max(W / (R - L), H / (B - T), 1.5);
+    // Scaling around (ox, oy) moves the doorway's centre to the screen's centre at walkScale. Kept on screen, so no layer edge ever shows.
+    pin.style.setProperty("--ox", clamp((walkScale * (L + R) / 2 - W / 2) / (walkScale - 1), 0, W) + "px");
+    pin.style.setProperty("--oy", clamp((walkScale * (T + B) / 2 - H / 2) / (walkScale - 1), 0, H) + "px");
+    } // no size while you are inside and the street is folded away; stepping out measures again
     skyH = wallbox.offsetTop || 260; applySky(); buildGates();
     const sv = $<SVGSVGElement>(".gate-toran"), w = sv.clientWidth || 1440, q = (a: number, b: number, c: number, u: number) => (1 - u) * (1 - u) * a + 2 * (1 - u) * u * b + u * u * c; let h = "";
     sv.setAttribute("viewBox", `0 0 ${w} 120`); $("path", sv).setAttribute("d", `M0 30Q${w * 0.25} 110 ${w * 0.5} 60T${w} 30`);
@@ -237,12 +267,29 @@ export function runHaveli(A: HTMLElement): () => void {
   }
   // Walk through the door. While the walk plays, scroll input is held so a fast flick cannot skip it.
   const sceneEnd = () => scene.getBoundingClientRect().top + scrollY + scene.offsetHeight - innerHeight;
-  let walking = false;
-  const enter = () => {
-    if (walking) return; const end = sceneEnd(), left = clamp((end - scrollY) / Math.max(1, end)); if (left <= 0) return;
-    walking = true; tween(end, RM ? 0 : Math.max(700, 1900 * left), () => (walking = false));
+  let walking: false | "in" | "out" = false;
+  // then runs once you are standing inside, after the street has folded away.
+  const enter = (then?: () => void) => {
+    if (inside) { then?.(); return; } if (walking) return; afterIn = then ?? null;
+    const end = sceneEnd(), left = clamp((end - scrollY) / Math.max(1, end));
+    if (left <= 0) { if (RM) goInside(); return; }
+    // Input stays held after the scroll stops, until goInside: a flick up in that last moment would rewind you to the street.
+    // The timer only lets go if goInside somehow never comes, so the page can never stay frozen.
+    walking = "in"; tween(end, RM ? 0 : Math.max(700, 1900 * left), () => { if (RM) { walking = false; goInside(); } else later(() => { if (walking === "in") walking = false; }, 1000); });
   };
-  door.addEventListener("click", enter, on); $(".enter").addEventListener("click", enter, on);
+  // Once inside, the street folds away so scrolling up stops at the courtyard. The courtyard keeps its place on screen.
+  function goInside() {
+    if (inside) return; const before = court.getBoundingClientRect().top;
+    inside = true; walking = false; hv.classList.add("inside"); scrollTo(0, scrollY + court.getBoundingClientRect().top - before);
+    const then = afterIn; afterIn = null; then?.();
+  }
+  // The hanging sign: unfold the street above the courtyard, then walk back out through the door.
+  function stepOut() {
+    if (walking) return;
+    if (inside) { const y = scrollY; inside = false; hv.classList.remove("inside"); layoutA(); scrollTo(0, sceneEnd() + y); pv = 1; }
+    walking = "out"; tween(0, RM ? 0 : 2000, () => { walking = false; $<HTMLButtonElement>(".enter").focus({ preventScroll: true }); });
+  }
+  door.addEventListener("click", () => enter(), on); $(".enter").addEventListener("click", () => enter(), on); $(".street-sign").addEventListener("click", stepOut, on);
   if (!RM) {
     const inScene = () => scrollY < sceneEnd() - 2;
     const stop = (e: Event) => { if (e.cancelable) e.preventDefault(); };
@@ -277,16 +324,23 @@ export function runHaveli(A: HTMLElement): () => void {
 
   function tickA(now: number) {
     const vh = innerHeight; par.x += (par.tx - par.x) * 0.06; par.y += (par.ty - par.y) * 0.06;
-    const sr = scene.getBoundingClientRect(), sp = RM ? 0 : clamp(-sr.top / Math.max(1, sr.height - vh));
+    const sr = scene.getBoundingClientRect(), sp = inside ? 1 : RM ? 0 : clamp(-sr.top / Math.max(1, Math.floor(sr.height - vh))); // floor: the page scrolls in whole pixels, so 1905 must count as the end of 1905.2
     // The walk chases the scroll position with a short lag, so a quick scroll still plays it instead of jumping.
     const dt = Math.min(100, lastNow ? now - lastNow : 0); lastNow = now;
     pv = pv < 0 ? sp : pv + (sp - pv) * (1 - Math.exp(-dt / 220)); if (Math.abs(sp - pv) < 0.0005) pv = sp;
     const p = pv;
-    if (sr.bottom > -60) {
-      const ps = pin.style, z = p * p * (3 - 2 * p);
-      ps.setProperty("--px", RM ? "0" : par.x.toFixed(3)); ps.setProperty("--py", RM ? "0" : par.y.toFixed(3)); ps.setProperty("--zoom", (z * 0.9).toFixed(4));
+    // You are in as soon as the street has faded out (98%, see opacity below). Waiting for exactly 100% left a second and
+    // more while p crept up, and a quick scroll up in that gap walked you back out to the street.
+    if (!RM && !inside && walking !== "out" && sp >= 1 && p >= 0.98) goInside();
+    if (!inside && sr.bottom > -60) {
+      const ps = pin.style, w = clamp(p / 0.86), e = w * w * (3 - 2 * w);
+      // Size grows as 1 / distance, so the door swells faster the closer you get, like a real approach. Full size by 86% of the walk.
+      const wall = 1 / (1 - (1 - 1 / walkScale) * e);
+      ps.setProperty("--px", RM ? "0" : par.x.toFixed(3)); ps.setProperty("--py", RM ? "0" : par.y.toFixed(3)); ps.setProperty("--zoom", ((wall - 1) / 1.7).toFixed(4)); // 1.7 is the wall layer's --zk in markup.ts
       ps.setProperty("--fade", clamp(1 - p * 3).toFixed(3));
-      ps.setProperty("--flash", Math.pow(clamp((p - 0.66) / 0.34), 1.7).toFixed(4)); // late in the walk, the doorway light opens onto the courtyard
+      // Stepping into the doorway light dazzles for a moment, the way eyes do coming in from the dark; then the courtyard settles in.
+      ps.setProperty("--glare", Math.pow(clamp((p - 0.72) / 0.14), 1.6).toFixed(3));
+      ps.opacity = p > 0.86 ? clamp(1 - (p - 0.86) / 0.12).toFixed(3) : "";
       ps.visibility = p >= 0.999 ? "hidden" : "";
       const target = Math.max(clamp(p / 0.4), dHover ? 1 : 0, clamp((now - shownAt - 600) / 900) * 0.3); // ajar on arrival, wide open as you walk in
       dO = RM ? target : dO + (target - dO) * 0.1; leafL.style.transform = leafR.style.transform = `scaleX(${(1 - 0.82 * dO).toFixed(3)})`; tickRain(); tickLamp();
@@ -301,6 +355,7 @@ export function runHaveli(A: HTMLElement): () => void {
   // In-page links (#how, #exp, #work, #contact) scroll to the matching [data-sec] section.
   function goSec(name: string) {
     const el = $(`[data-sec=${name}]`); if (!el) return;
+    if (!inside) { enter(() => goSec(name)); return; } // from the street, walk in first
     scrollTo({ top: el.getBoundingClientRect().top + scrollY, behavior: RM ? "auto" : "smooth" });
   }
   A.addEventListener("click", (e) => {
