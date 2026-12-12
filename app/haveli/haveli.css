@@ -1,0 +1,223 @@
+/* Haveli view, ported from docs/haveli-reference.html.
+   Every selector is prefixed with #view-haveli: Next keeps a route's CSS loaded
+   after you navigate away, so unscoped rules would leak into the home page. */
+
+/* Base rules from the prototype, scoped. */
+html:has(#view-haveli){-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){#view-haveli *,#view-haveli *::before,#view-haveli *::after{animation:none!important;transition:none!important}}
+#view-haveli a{color:inherit}
+#view-haveli>div{padding-bottom:96px}
+#view-haveli :focus-visible{outline:3px solid #F3B33D;outline-offset:3px}
+
+/* Undo the app/globals.css resets the prototype never had, so the haveli starts
+   from the browser's own defaults like the prototype did. `revert` rolls a
+   property back to the browser default. These selectors are weaker than any
+   class rule below, so the prototype's own rules still win. */
+body:has(#view-haveli){background:#B5463F;-webkit-font-smoothing:auto}
+#view-haveli *{margin:revert}
+#view-haveli ul,#view-haveli ol{list-style:revert;padding:revert}
+#view-haveli button{font:revert;color:revert;background:revert;border:revert;cursor:revert}
+#view-haveli a{text-decoration:revert}
+#view-haveli *::before,#view-haveli *::after{box-sizing:revert}
+
+/* A, Haveli. Depth comes from stacked layers that move at different speeds.
+   Every colour is a registered property, so pulling the bell rope fades the whole house from day to night. */
+@property --wall{syntax:'<color>';inherits:true;initial-value:#B5463F}
+@property --wall-hi{syntax:'<color>';inherits:true;initial-value:#C95A4F}
+@property --wall-deep{syntax:'<color>';inherits:true;initial-value:#8F3232}
+@property --court{syntax:'<color>';inherits:true;initial-value:#F7DFCC}
+@property --court-ink{syntax:'<color>';inherits:true;initial-value:#4A1B1B}
+@property --ink{syntax:'<color>';inherits:true;initial-value:#FFF4E4}
+@property --trim{syntax:'<color>';inherits:true;initial-value:#FFD9C4}
+@property --door{syntax:'<color>';inherits:true;initial-value:#1E2A5A}
+@property --door2{syntax:'<color>';inherits:true;initial-value:#26346E}
+@property --sky-a{syntax:'<color>';inherits:true;initial-value:#6FB1EC}
+@property --sky-b{syntax:'<color>';inherits:true;initial-value:#FCE8CF}
+@property --hill1{syntax:'<color>';inherits:true;initial-value:#DDA898}
+@property --hill2{syntax:'<color>';inherits:true;initial-value:#C67E70}
+@property --sun{syntax:'<color>';inherits:true;initial-value:#FFF1B8}
+@property --win{syntax:'<color>';inherits:true;initial-value:#1E2A5A}
+@property --win-ink{syntax:'<color>';inherits:true;initial-value:#FFF4E4}
+@property --win-h{syntax:'<color>';inherits:true;initial-value:#F3B33D}
+@property --tile-a{syntax:'<color>';inherits:true;initial-value:#E7BFA8}
+@property --leaf{syntax:'<color>';inherits:true;initial-value:#3E7A4E}
+@property --night{syntax:'<number>';inherits:true;initial-value:0}
+#view-haveli .hv{--ink:#FFF4E4;--gold:#F3B33D;position:relative;color:var(--ink);font:400 18px/1.55 'Hanken Grotesk',system-ui,sans-serif;background:var(--court);--cloud:#fff;
+  transition:--wall .9s,--wall-hi .9s,--wall-deep .9s,--court .9s,--court-ink .9s,--ink .9s,--trim .9s,--door .9s,--door2 .9s,--sky-a .9s,--sky-b .9s,--hill1 .9s,--hill2 .9s,--sun .9s,--win .9s,--win-ink .9s,--win-h .9s,--tile-a .9s,--leaf .9s,--night .9s}
+#view-haveli .hv.t-night{--wall:#2B2356;--wall-hi:#3A2F70;--wall-deep:#1C1740;--court:#231D48;--court-ink:#FFEEDD;--ink:#FFF1DC;--trim:#9C8BD0;--door:#10132E;--door2:#181C40;--sky-a:#060A22;--sky-b:#2A2F6E;--hill1:#1E2254;--hill2:#15183C;--sun:#F4EFE0;--win:#F7C873;--win-ink:#2A1840;--win-h:#6E1D2A;--tile-a:#2E2760;--leaf:#1F4A3A;--night:1}
+#view-haveli .hv h1,#view-haveli .hv h2,#view-haveli .hv h3{font-family:'Rozha One',Georgia,serif;font-weight:400;margin:0;text-wrap:balance}
+#view-haveli .hv h2{font-size:clamp(38px,4.4vw,62px);line-height:1.02}
+#view-haveli .hv p{margin:0}
+#view-haveli .hv-wrap{max-width:1200px;margin:0 auto;padding:0 48px;position:relative;z-index:2}
+#view-haveli .f-wall{fill:var(--wall)}#view-haveli .f-wallhi{fill:var(--wall-hi)}#view-haveli .f-deep{fill:var(--wall-deep)}#view-haveli .f-trim{fill:var(--trim)}#view-haveli .f-door{fill:var(--door)}#view-haveli .f-door2{fill:var(--door2)}#view-haveli .f-ink{fill:var(--ink)}#view-haveli .f-gold{fill:#F3B33D}#view-haveli .f-h1{fill:var(--hill1)}#view-haveli .f-h2{fill:var(--hill2)}#view-haveli .f-leaf{fill:var(--leaf)}
+#view-haveli .s-ink{fill:none;stroke:var(--ink)}#view-haveli .s-trim{fill:none;stroke:var(--trim)}
+#view-haveli .hv-btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;font:600 18px/1 'Hanken Grotesk',system-ui,sans-serif;text-decoration:none;border-radius:26px 26px 4px 4px;border:2px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer}
+#view-haveli .hv-btn.gold{background:#F3B33D;border-color:#F3B33D;color:#1E2A5A}
+
+/* the layered arrival */
+#view-haveli .hv.t-morning{--sky-a:#9CC7F0;--sky-b:#FCE3CF;--hill1:#E3B3A4;--hill2:#CC8A7C;--sun:#FFF1B8}
+#view-haveli .hv.t-noon{--sky-a:#4E9FE8;--sky-b:#CFE9FF;--sun:#FFFBE6}
+#view-haveli .hv.t-evening{--wall:#A53C3A;--wall-hi:#BD5247;--wall-deep:#7F2B30;--court:#F4D3BC;--sky-a:#5B3A8C;--sky-b:#F79A5A;--hill1:#B0647A;--hill2:#8E4560;--sun:#FF9A4A;--night:.45;--cloud:#FFD3B8}
+#view-haveli .hv.t-night{--cloud:#4A4F8A}
+#view-haveli .hv-scene{height:215vh;position:relative;z-index:4;pointer-events:none}
+#view-haveli .hv-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;pointer-events:auto;-webkit-mask-image:radial-gradient(circle at var(--ox) var(--oy),transparent calc(var(--flash)*165vmax - 1px),#000 calc(var(--flash)*165vmax));mask-image:radial-gradient(circle at var(--ox) var(--oy),transparent calc(var(--flash)*165vmax - 1px),#000 calc(var(--flash)*165vmax));--px:0;--py:0;--zoom:0;--fade:1;--flash:0;--ox:70%;--oy:62%}
+#view-haveli .l{position:absolute;inset:0;--d:0;--zk:0;transform-origin:var(--ox) var(--oy);transform:translate3d(calc(var(--px)*var(--d)*-1px),calc(var(--py)*var(--d)*-.6px),0) scale(calc(1 + var(--zoom)*var(--zk)));will-change:transform;pointer-events:none}
+#view-haveli .l>*{pointer-events:auto}
+#view-haveli .l-sky{background:linear-gradient(var(--sky-a),var(--sky-b) 46%)}
+#view-haveli .l-sky .sun{position:absolute;left:var(--sun-x,30%);top:var(--sun-y,10vh);transform:translate(-50%,-50%);width:clamp(64px,8vw,108px);aspect-ratio:1;border-radius:50%;background:var(--sun);box-shadow:0 0 70px 24px color-mix(in srgb,var(--sun) 45%,transparent);transition:left 1.2s cubic-bezier(.4,0,.2,1),top 1.2s cubic-bezier(.4,0,.2,1)}
+#view-haveli .hv.t-night .sun{box-shadow:inset -16px -8px 0 0 rgba(110,112,160,.4),0 0 50px 12px color-mix(in srgb,var(--sun) 30%,transparent)}
+#view-haveli .cloud{position:absolute;height:30px;border-radius:999px;background:var(--cloud);opacity:0;transition:opacity 1.2s;animation:drift 70s linear infinite}
+#view-haveli .cloud::before,#view-haveli .cloud::after{content:"";position:absolute;border-radius:50%;background:inherit}
+#view-haveli .cloud::before{left:18%;bottom:8px;width:38%;height:44px}#view-haveli .cloud::after{left:46%;bottom:6px;width:32%;height:34px}
+#view-haveli .c1{left:6%;top:7vh;width:190px}#view-haveli .c2{left:38%;top:3vh;width:150px;animation-duration:90s}#view-haveli .c3{left:62%;top:11vh;width:230px;animation-duration:110s}#view-haveli .c4{left:84%;top:5vh;width:140px;animation-duration:80s}
+@keyframes drift{0%{transform:translateX(-12vw)}100%{transform:translateX(18vw)}}
+#view-haveli .hv[data-w=clouds] .cloud,#view-haveli .hv[data-w=rain] .cloud{opacity:.94}#view-haveli .hv[data-w=mist] .c1,#view-haveli .hv[data-w=mist] .c3{opacity:.55}
+#view-haveli .hv[data-w=rain] .l-sky::after{content:"";position:absolute;inset:0;background:rgba(36,46,78,.38)}
+#view-haveli .mist{position:absolute;left:0;right:0;top:9vh;height:30vh;background:linear-gradient(transparent,rgba(255,255,255,.8) 55%,rgba(255,255,255,.35));opacity:0;transition:opacity 1.2s}
+#view-haveli .hv[data-w=mist] .mist{opacity:1}
+#view-haveli .l-hills svg,#view-haveli .l-city svg{pointer-events:none}
+#view-haveli .rain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .8s}
+#view-haveli .hv[data-w=rain] .rain{opacity:1}
+#view-haveli .hv-id{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#view-haveli .hv-id>*{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;border:0;margin:0;font:600 14px/1 'Hanken Grotesk',system-ui,sans-serif;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.14)}
+#view-haveli .hv-id b{font:400 20px/1 'Rozha One',Georgia,serif;color:var(--ink);background:var(--wall-deep)}
+#view-haveli .hv-id span{background:#FFF4E4;color:#1E2A5A}
+#view-haveli .hv-id button i{font-style:normal}
+#view-haveli .hv-id button{background:#1E2A5A;color:#FFF4E4;cursor:pointer}#view-haveli .hv-id button[hidden]{display:none}
+#view-haveli .l-sky canvas{position:absolute;inset:0;width:100%;height:46%;opacity:var(--night)}
+#view-haveli .kite{position:absolute;width:44px;opacity:calc(1 - var(--night));animation:kite 9s ease-in-out infinite}
+#view-haveli .kite:nth-of-type(2){animation-duration:12s;animation-delay:-4s}#view-haveli .kite:nth-of-type(3){animation-duration:10s;animation-delay:-7s}
+@keyframes kite{0%,100%{transform:translate(0,0) rotate(-8deg)}50%{transform:translate(26px,-18px) rotate(9deg)}}
+#view-haveli .l-hills svg{position:absolute;left:-3%;width:106%;top:5vh;height:30vh}
+#view-haveli .l-city svg{position:absolute;left:-3%;width:106%;top:17vh;height:19vh}
+#view-haveli .wallbox{position:absolute;left:-6%;right:-6%;top:33vh;bottom:-10%;background:linear-gradient(rgba(0,0,0,.0),rgba(0,0,0,.14)),var(--wall)}
+#view-haveli .wallbox::before{content:"";position:absolute;left:0;right:0;top:-27px;height:28px;background:radial-gradient(circle at 50% 100%,var(--wall) 0 26px,transparent 27px) 0 0/54px 28px repeat-x}
+#view-haveli .wallbox::after{content:"";position:absolute;left:0;right:0;top:26px;height:14px;border-block:3px solid var(--wall-hi)}
+#view-haveli .plinth{position:absolute;left:0;right:0;bottom:9%;height:11vh;background:var(--wall-deep)}
+#view-haveli .hv-nav{position:absolute;z-index:3;top:66px;left:max(24px,5vw);right:max(130px,11vw);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px 24px;opacity:var(--fade)}
+#view-haveli .hv-nav nav{display:flex;align-items:center;gap:2px;height:40px;background:var(--wall-deep);border-radius:999px;padding:0 5px}
+#view-haveli .hv-nav a{font-weight:500;font-size:15px;line-height:1;text-decoration:none;padding:8px 13px;border-radius:999px}
+#view-haveli .hv-nav a:hover{background:rgba(255,255,255,.14)}
+#view-haveli .hero-copy{position:absolute;left:max(24px,5vw);top:39vh;width:min(580px,46vw);display:flex;flex-direction:column;gap:18px;opacity:var(--fade)}
+#view-haveli .hero-copy h1{font-size:clamp(54px,8.4vw,128px);line-height:.92;letter-spacing:-.01em}
+#view-haveli .hero-copy .lede{font-size:clamp(17px,1.5vw,21px);max-width:30em}
+#view-haveli .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+#view-haveli .doorbox{position:absolute;right:9%;bottom:0;height:66vh;aspect-ratio:520/680}
+#view-haveli .doorbox svg{width:100%;height:100%;overflow:visible;cursor:pointer;filter:drop-shadow(-14px 10px 0 rgba(0,0,0,.14))}
+#view-haveli .leafL,#view-haveli .leafR{transform-box:fill-box}#view-haveli .leafL{transform-origin:0 50%}#view-haveli .leafR{transform-origin:100% 50%}
+#view-haveli .toran{transform-box:fill-box;transform-origin:50% 0;animation:sway 5s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-1.3deg)}50%{transform:rotate(1.3deg)}}
+#view-haveli .l-fore{opacity:calc(1 - var(--zoom)*2.2)}
+#view-haveli .valance{position:absolute;left:-8%;right:-8%;top:0;height:60px;background:linear-gradient(var(--wall-deep) 0 22px,transparent 22px),radial-gradient(circle at 50% 22px,var(--wall-deep) 0 34px,transparent 35px) 0 0/72px 60px repeat-x;filter:drop-shadow(0 10px 12px rgba(0,0,0,.28))}
+#view-haveli .plant{position:absolute;bottom:-2%;width:clamp(120px,15vw,230px)}
+#view-haveli .plant.pl{display:none;right:calc(9% + 47vh);width:clamp(90px,9vw,150px)}#view-haveli .plant.pr{right:-3%;transform:scaleX(-1)}
+@media (min-width:1240px){#view-haveli .plant.pl{display:block}}
+#view-haveli .lamp{position:absolute;z-index:6;top:0;right:max(14px,3.2vw);width:90px;height:320px;padding:0;border:0;background:none;cursor:grab;touch-action:none;opacity:var(--fade)}
+#view-haveli .lamp svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 10px rgba(0,0,0,.3))}
+#view-haveli .lamp-rod{stroke:#8A5510;stroke-width:4}#view-haveli .lamp-pull{stroke:#F6E3C8;stroke-width:3;stroke-dasharray:2 5;stroke-linecap:round}
+#view-haveli .lamp-ring{fill:none;stroke:#F3B33D;stroke-width:4;transition:stroke .2s,stroke-width .2s}
+#view-haveli .lamp:hover .lamp-ring,#view-haveli .lamp:focus-visible .lamp-ring{stroke:#FFD27A;stroke-width:6}
+#view-haveli .lamp-glass{fill:#FFD27A;opacity:calc(.28 + var(--night)*.72)}#view-haveli .lamp-halo{fill:#FFC766;opacity:calc(var(--night)*.3)}
+#view-haveli .hv-cue{position:absolute;left:0;right:0;bottom:84px;text-align:center;font-weight:600;font-size:15px;opacity:var(--fade);pointer-events:none}
+@media (max-width:820px){
+  #view-haveli .wallbox{top:21vh}#view-haveli .l-hills svg{top:1vh;height:22vh}#view-haveli .l-city svg{top:9vh;height:14vh}#view-haveli .l-sky .sun{top:5vh;left:66%}
+  #view-haveli .hv-nav{top:74px;right:84px}#view-haveli .hv-nav nav{display:none}#view-haveli .lamp{width:70px;height:250px;right:6px}#view-haveli .kite:first-of-type{display:none}#view-haveli .hv-id>*{height:34px;padding:0 12px;font-size:12px}#view-haveli .hv-id b{font-size:17px;margin-right:40%}#view-haveli .hv-id button i{display:none}
+  #view-haveli .hero-copy{top:24vh;width:auto;right:24px;gap:12px}#view-haveli .hero-copy h1{font-size:clamp(46px,13.5vw,64px)}
+  #view-haveli .doorbox{right:50%;transform:translateX(50%);height:37vh}#view-haveli .plant{width:96px}#view-haveli .hv-cue{display:none}
+  #view-haveli .hv-pin{--ox:50%;--oy:80%}
+}
+@media (prefers-reduced-motion:reduce){#view-haveli .hv-scene{height:auto}#view-haveli .hv-pin{position:relative;-webkit-mask-image:none;mask-image:none}#view-haveli .hv-court{margin-top:0!important}}
+
+/* the courtyard */
+#view-haveli .hv-court>.hv-wrap{opacity:var(--arrive,1);transform:translateY(calc((1 - var(--arrive,1))*36px))}
+#view-haveli .hv-court{position:relative;z-index:1;margin-top:-100vh;background:var(--court);color:var(--court-ink);padding:150px 0 0;overflow:hidden}
+#view-haveli .arcade{position:absolute;left:-4%;right:-4%;top:0;height:92px;background:linear-gradient(var(--wall) 0 30px,transparent 30px),radial-gradient(circle at 50% 100%,transparent 0 60px,var(--wall) 61px) 0 0/150px 92px repeat-x;filter:drop-shadow(0 12px 14px rgba(0,0,0,.2))}
+#view-haveli .lantern{position:absolute;top:0;width:46px;z-index:1;filter:drop-shadow(0 0 calc(var(--night)*16px) rgba(255,199,102,.95))}
+#view-haveli .lantern.la{left:calc(50% - 560px)}#view-haveli .lantern.lb{right:calc(50% - 560px)}
+#view-haveli .lantern .flame{fill:#FFD27A;opacity:calc(.3 + var(--night)*.7)}
+@media (max-width:1240px){#view-haveli .lantern.la{left:40px}#view-haveli .lantern.lb{right:40px}}
+#view-haveli .why{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px 72px;align-items:start;margin-bottom:104px}
+#view-haveli .why-text{display:flex;flex-direction:column;gap:22px}
+#view-haveli .why p{font-size:20px;max-width:34em}
+#view-haveli .plan{display:flex;flex-direction:column;border-top:2px solid var(--court-ink)}
+#view-haveli .plan p{font-size:15px;font-weight:600;padding:12px 0;margin:0}
+#view-haveli .plan a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 4px;border-top:1px solid color-mix(in srgb,var(--court-ink) 35%,transparent);text-decoration:none;transition:padding .25s,background .25s}
+#view-haveli .plan a:hover{background:color-mix(in srgb,var(--court-ink) 10%,transparent);padding-inline:14px}
+#view-haveli .plan b{font:400 24px/1.1 'Rozha One',Georgia,serif}
+#view-haveli .plan span{font-size:16px;text-align:right}
+#view-haveli .court-head{display:flex;flex-wrap:wrap;gap:20px 64px;align-items:flex-end;margin-bottom:40px}
+#view-haveli .court-head h2{flex:1 1 460px}#view-haveli .court-head p{flex:1 1 360px;max-width:32em}
+#view-haveli .facets{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:center}
+#view-haveli .gems{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 14px}
+#view-haveli .gem{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;padding:14px 6px;border:0;background:none;color:inherit;font:600 16px/1.2 'Hanken Grotesk',system-ui,sans-serif;cursor:pointer;border-radius:16px}
+#view-haveli .gem svg{width:clamp(70px,8vw,104px);transition:transform .55s cubic-bezier(.3,1.7,.4,1),filter .3s;filter:drop-shadow(0 6px 6px rgba(0,0,0,.18))}
+#view-haveli .gem:hover svg{transform:rotate(-10deg) scale(1.08)}
+#view-haveli .gem[aria-selected=true] svg{transform:scale(1.26) rotate(9deg);filter:drop-shadow(0 14px 14px rgba(0,0,0,.3))}
+#view-haveli .gem::after{content:"";position:absolute;top:6px;left:calc(50% + 18px);width:18px;height:18px;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:0}
+#view-haveli .gem[aria-selected=true]::after{animation:twinkle 1.7s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(45deg)}}
+#view-haveli .gem-card{min-height:330px;display:flex;flex-direction:column;justify-content:center;gap:12px;text-align:center;padding:110px 40px 44px;background:var(--win);color:var(--win-ink);border:4px solid var(--wall);border-radius:220px 220px 6px 6px;box-shadow:14px 14px 0 rgba(0,0,0,.12)}
+#view-haveli .gem-card h3{font-size:34px;line-height:1.05;color:var(--win-h)}#view-haveli .gem-card p{font-size:19px}
+#view-haveli .gem-card.swap h3,#view-haveli .gem-card.swap p{animation:swap .45s ease both}
+@keyframes swap{from{opacity:0;transform:translateY(10px)}}
+@media (max-width:820px){#view-haveli .why,#view-haveli .facets{grid-template-columns:1fr}#view-haveli .why{margin-bottom:72px}#view-haveli .gem-card{min-height:0;padding:90px 26px 34px}}
+#view-haveli .floorbox{height:170px;margin-top:70px;overflow:hidden;perspective:520px}
+#view-haveli .floor{height:340px;margin:0 -30%;transform:rotateX(62deg);transform-origin:50% 0;background:repeating-conic-gradient(var(--tile-a) 0 25%,var(--court) 0 50%) 0 0/110px 110px}
+
+/* the rooftop */
+#view-haveli .hv-roof{position:relative;background:var(--wall);padding:110px 0 120px}
+#view-haveli .hv-roof::before,#view-haveli .hv-work::before{content:"";position:absolute;left:0;right:0;top:-27px;height:28px;background:radial-gradient(circle at 50% 100%,var(--edge) 0 26px,transparent 27px) 0 0/54px 28px repeat-x;z-index:3}
+#view-haveli .hv-roof{--edge:var(--wall)}#view-haveli .hv-work{--edge:var(--wall-deep)}
+#view-haveli .roof-grid{display:flex;flex-wrap:wrap;gap:40px 56px;align-items:center}
+#view-haveli .fort{flex:1 1 440px;min-width:0;max-width:600px;height:auto;filter:drop-shadow(16px 14px 0 rgba(0,0,0,.14));touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#view-haveli .ele{cursor:grab;touch-action:none}#view-haveli .fort.dragging .ele{cursor:grabbing}
+#view-haveli .ele-ring{fill:rgba(255,244,228,.16);stroke:#FFF4E4;stroke-width:2;stroke-dasharray:5 6;transform-box:fill-box;transform-origin:center;animation:ering 2.4s ease-in-out infinite}
+#view-haveli .fort.used .ele-ring{display:none}
+@keyframes ering{0%,100%{transform:scale(.82);opacity:.5}50%{transform:scale(1.08);opacity:1}}
+#view-haveli .gates g{cursor:pointer}#view-haveli .gates g.on path{fill:#F3B33D}
+#view-haveli .role-side{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:18px}
+#view-haveli .gate-pick{display:flex;flex-wrap:wrap;gap:8px}
+#view-haveli .gate-pick button{font:600 16px/1 'Hanken Grotesk',system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:transparent;border:2px solid var(--wall-hi);border-radius:16px 16px 3px 3px;padding:11px 16px;cursor:pointer}
+#view-haveli .gate-pick button[aria-selected=true]{background:#F3B33D;border-color:#F3B33D;color:#1E2A5A}
+#view-haveli .role-card{background:rgba(0,0,0,.2);box-shadow:inset 6px 0 0 #F3B33D;padding:30px 30px 34px 36px;min-height:300px}
+#view-haveli .rc{display:flex;flex-direction:column;gap:8px}#view-haveli .rc[hidden]{display:none}
+#view-haveli .rc.swap{animation:swap .45s ease both}
+#view-haveli .rc-when{font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+#view-haveli .rc h3{font-size:clamp(28px,3vw,40px);line-height:1.05}
+#view-haveli .rc-co{font-weight:500}#view-haveli .rc-what{margin-top:8px!important;max-width:34em}
+
+/* the five doors and the rooms behind them */
+#view-haveli .hv-work{position:relative;background:var(--wall-deep);padding:110px 0 130px}
+#view-haveli .work-head{display:flex;flex-wrap:wrap;gap:16px 64px;align-items:flex-end;margin-bottom:48px}
+#view-haveli .pdoors{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}
+#view-haveli .pdoor{position:relative;display:block;width:100%;aspect-ratio:3/5;padding:0;border:4px solid var(--trim);border-bottom-width:10px;border-radius:999px 999px 0 0;overflow:hidden;background:var(--pc);cursor:pointer;box-shadow:12px 12px 0 rgba(0,0,0,.18)}
+#view-haveli .pdoor canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#view-haveli .pdoor i{position:absolute;top:0;bottom:0;width:50.5%;background:linear-gradient(90deg,rgba(255,255,255,.06),transparent 30%),var(--door);transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+#view-haveli .pdoor i::before{content:"";position:absolute;inset:30% 20% 7%;border:2px solid var(--door2);border-radius:2px}
+#view-haveli .pdoor i::after{content:"";position:absolute;top:52%;width:12px;height:12px;border-radius:50%;background:#F3B33D}
+#view-haveli .pdoor .pdL{left:0;transform-origin:left;border-right:2px solid var(--door2)}#view-haveli .pdoor .pdL::after{right:10px}
+#view-haveli .pdoor .pdR{right:0;transform-origin:right;border-left:2px solid var(--door2)}#view-haveli .pdoor .pdR::after{left:10px}
+#view-haveli .pdoor:hover i,#view-haveli .pdoor:focus-visible i{transform:scaleX(.16)}
+#view-haveli .pd-name{margin-top:16px!important;font:400 22px/1.15 'Rozha One',Georgia,serif;text-align:center}
+#view-haveli .pd-meta{font-size:15px;text-align:center;opacity:.9}
+@media (max-width:900px){#view-haveli .pdoors{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+#view-haveli .room{position:fixed;inset:0;z-index:70;background:var(--pc,#1E2A5A);color:#FFF4E4;clip-path:circle(0 at var(--rx,50%) var(--ry,50%));transition:clip-path .85s cubic-bezier(.5,0,.2,1);display:flex;align-items:flex-end;font:400 18px/1.55 'Hanken Grotesk',system-ui,sans-serif}
+#view-haveli .room[hidden]{display:none}
+#view-haveli .room.open{clip-path:circle(160vmax at var(--rx,50%) var(--ry,50%))}
+#view-haveli .room canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#view-haveli .room::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,8,30,.2),rgba(10,8,30,.9) 64%)}
+#view-haveli .room-in{position:relative;z-index:2;width:100%;max-width:1200px;margin:0 auto;padding:0 48px 110px;display:flex;flex-direction:column;gap:14px;opacity:0;transform:translateY(24px);transition:opacity .5s .45s,transform .6s .45s}
+#view-haveli .room.open .room-in{opacity:1;transform:none}
+#view-haveli .room h2{font:400 clamp(48px,8vw,120px)/.95 'Rozha One',Georgia,serif;margin:0}
+#view-haveli .room p{margin:0;max-width:34em;font-size:21px}
+#view-haveli .room-act{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+#view-haveli .room .hv-btn{color:#FFF4E4;border-color:#FFF4E4}#view-haveli .room .hv-btn.gold{color:#1E2A5A;border-color:#F3B33D}
+
+/* the gate */
+#view-haveli .hv-gate{position:relative;background:var(--door);padding:130px 0 150px}
+#view-haveli .gate-toran{position:absolute;left:0;right:0;top:-34px;width:100%;height:120px;z-index:3;pointer-events:none}
+#view-haveli .hv-gate h2{font-size:clamp(56px,7.6vw,112px);line-height:.96}
+#view-haveli .hv-gate .hv-wrap{display:flex;flex-direction:column;gap:22px}
+#view-haveli .gate-mail{font:400 clamp(26px,3vw,42px)/1.1 'Rozha One',Georgia,serif;color:#F3B33D!important;overflow-wrap:anywhere}
+#view-haveli .gate-links{display:flex;flex-wrap:wrap;gap:28px;font-weight:600}
+@media (max-width:820px){#view-haveli .lantern.la{display:none}#view-haveli .lantern.lb{width:38px;right:24px}#view-haveli .hv-wrap{padding:0 24px}#view-haveli .room-in{padding:0 24px 100px}}
