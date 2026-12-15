@@ -6,72 +6,9 @@
 //    so leaving the page (or React's development double mount) leaves nothing running;
 //  - the two DOM insertions (gem pictures, gate beads) are safe to run twice.
 
-type Painter = (x: CanvasRenderingContext2D, w: number, h: number) => void;
+import { ART, rnd } from "./art";
 
 const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-const rnd = (s: number) => () => (s = (s * 16807) % 2147483647) / 2147483647;
-
-const ART: Record<string, Painter> = {
-  qualix(x, w, h) {
-    const r = rnd(7);
-    const g = x.createLinearGradient(0, 0, w, h); g.addColorStop(0, "#0a1470"); g.addColorStop(1, "#1f3cff"); x.fillStyle = g; x.fillRect(0, 0, w, h);
-    x.lineWidth = 2;
-    for (let i = 0; i < 34; i++) {
-      let px = r() * w, py = r() * h; x.strokeStyle = "rgba(127,227,255,.4)"; x.beginPath(); x.moveTo(px, py);
-      for (let j = 0; j < 4; j++) { if (j % 2) py += (r() - 0.5) * 220; else px += (r() - 0.5) * 280; x.lineTo(px, py); }
-      x.stroke(); x.fillStyle = "#7fe3ff"; x.fillRect(px - 4, py - 4, 8, 8);
-    }
-    x.fillStyle = "#060b3a"; x.fillRect(w * 0.34, h * 0.12, w * 0.32, h * 0.76); x.strokeStyle = "#7fe3ff"; x.lineWidth = 3; x.strokeRect(w * 0.34, h * 0.12, w * 0.32, h * 0.76);
-    [0.28, 0.5, 0.72].forEach((f, n) => {
-      const cx = w * 0.5, cy = h * f, R = h * 0.085; x.strokeStyle = ["#7fe3ff", "#ff5fd2", "#ffd35f"][n]; x.lineWidth = 5; x.beginPath(); x.arc(cx, cy, R, 0, 7); x.stroke();
-      for (let b = 0; b < 6; b++) { x.beginPath(); x.moveTo(cx, cy); x.arc(cx, cy, R * 0.82, b * 1.047, b * 1.047 + 0.5); x.closePath(); x.globalAlpha = 0.55; x.fillStyle = x.strokeStyle; x.fill(); x.globalAlpha = 1; }
-    });
-  },
-  match(x, w, h) {
-    x.fillStyle = "#00774f"; x.fillRect(0, 0, w, h); const r = rnd(11), cs = w / 9;
-    for (let i = 0; i < 9; i++) for (let j = 0; j < 7; j++) {
-      x.fillStyle = "rgba(255,255,255,.1)"; x.beginPath(); x.roundRect(i * cs + 6, j * cs + 6, cs - 12, cs - 12, 10); x.fill();
-      const q = r(); if (q > 0.62) { x.fillStyle = q > 0.82 ? "#ff4b2b" : "#ffd23f"; x.beginPath(); x.arc(i * cs + cs / 2, j * cs + cs / 2, cs * 0.26, 0, 7); x.fill(); }
-    }
-    [-0.28, 0, 0.28].forEach((a, n) => {
-      x.save(); x.translate(w * 0.5, h * 0.92); x.rotate(a); x.fillStyle = "#fff"; x.shadowColor = "rgba(0,0,0,.4)"; x.shadowBlur = 24; x.beginPath(); x.roundRect(-70, -330, 140, 200, 14); x.fill();
-      x.shadowBlur = 0; x.fillStyle = ["#ff4b2b", "#0a0a0a", "#1f3cff"][n]; x.beginPath(); x.arc(0, -230, 30, 0, 7); x.fill(); x.restore();
-    });
-  },
-  mehfil(x, w, h) {
-    const g = x.createRadialGradient(w * 0.5, h * 0.5, 20, w * 0.5, h * 0.5, w * 0.7); g.addColorStop(0, "#ff3d9a"); g.addColorStop(1, "#7a003d"); x.fillStyle = g; x.fillRect(0, 0, w, h);
-    const cx = w * 0.5, cy = h * 0.5;
-    for (let i = 0; i < 40; i++) { const a = (i / 40) * 6.283; x.fillStyle = i % 2 ? "#ffd35f" : "#fff6d6"; x.beginPath(); x.arc(cx + Math.cos(a) * h * 0.44, cy + Math.sin(a) * h * 0.44, 7, 0, 7); x.fill(); }
-    x.fillStyle = "#14060d"; x.beginPath(); x.arc(cx, cy, h * 0.36, 0, 7); x.fill(); x.strokeStyle = "rgba(255,255,255,.14)"; x.lineWidth = 1.5;
-    for (let R = h * 0.13; R < h * 0.35; R += 7) { x.beginPath(); x.arc(cx, cy, R, 0, 7); x.stroke(); }
-    x.fillStyle = "#ffd35f"; x.beginPath(); x.arc(cx, cy, h * 0.11, 0, 7); x.fill(); x.fillStyle = "#14060d"; x.beginPath(); x.arc(cx, cy, 8, 0, 7); x.fill();
-  },
-  carto(x, w, h) {
-    x.fillStyle = "#0a1040"; x.fillRect(0, 0, w, h); const cx = w * 0.5, cy = h * 0.52, R = h * 0.38, r = rnd(23);
-    x.strokeStyle = "rgba(127,227,255,.55)"; x.lineWidth = 1.6; x.beginPath(); x.arc(cx, cy, R, 0, 7); x.stroke();
-    for (let i = 1; i < 6; i++) {
-      x.beginPath(); x.ellipse(cx, cy, (R * i) / 6, R, 0, 0, 7); x.stroke(); const yy = R * (i / 6); const rr = Math.sqrt(R * R - yy * yy);
-      x.beginPath(); x.ellipse(cx, cy - yy, rr, rr * 0.16, 0, 0, 7); x.stroke(); x.beginPath(); x.ellipse(cx, cy + yy, rr, rr * 0.16, 0, 0, 7); x.stroke();
-    }
-    const pins: [number, number][] = [];
-    for (let i = 0; i < 7; i++) { const a = r() * 6.283, d = r() * R * 0.8; pins.push([cx + Math.cos(a) * d, cy + Math.sin(a) * d]); }
-    x.strokeStyle = "#ffd35f"; x.lineWidth = 2;
-    pins.forEach((p, i) => { if (i) { const q = pins[i - 1]; x.beginPath(); x.moveTo(q[0], q[1]); x.quadraticCurveTo((p[0] + q[0]) / 2, Math.min(p[1], q[1]) - 60, p[0], p[1]); x.stroke(); } });
-    pins.forEach((p) => { x.fillStyle = "rgba(255,211,95,.25)"; x.beginPath(); x.arc(p[0], p[1], 14, 0, 7); x.fill(); x.fillStyle = "#ffd35f"; x.beginPath(); x.arc(p[0], p[1], 5, 0, 7); x.fill(); });
-  },
-  letshang(x, w, h) { // a calendar that fills up: two or three events a week at the top, one or two a day by the bottom
-    const g = x.createLinearGradient(0, 0, w, h); g.addColorStop(0, "#7A1620"); g.addColorStop(1, "#F0553A"); x.fillStyle = g; x.fillRect(0, 0, w, h);
-    const r = rnd(11), cell = Math.max(34, Math.min(w, h) / 8.2), rows = Math.ceil(h / cell) + 1, x0 = (w % cell) / 2 - cell / 2;
-    for (let j = 0; j < rows; j++) {
-      const fill = 0.22 + 0.78 * Math.pow(j / (rows - 1), 1.25);
-      for (let i = 0; i * cell < w + cell; i++) {
-        const cx = x0 + i * cell + cell / 2, cy = j * cell + cell * 0.35, on = r() < fill;
-        x.beginPath(); x.arc(cx, cy, cell * 0.3, 0, 7);
-        if (on) { x.fillStyle = r() < 0.22 ? "#F3B33D" : "#FFF4E4"; x.fill(); } else { x.strokeStyle = "rgba(255,244,228,.3)"; x.lineWidth = 2; x.stroke(); }
-      }
-    }
-  },
-};
 
 /* My Jaipur: a map with north at the top that fills the page under the sky. Places sit roughly where they are in the city. Distances are squeezed so the far ones fit, but every direction is true. Roads join the places, and the rickshaw drives along them. */
 const NODES: Record<string, [number, number]> = {sagar:[1000,108],amber:[1058,170],jal:[922,238],ngate:[890,300],garh:[792,246],mid:[890,338],govind:[840,338],bc:[890,366],cp:[780,366],sgate:[890,420],johri:[890,396],mi0:[890,446],mi1:[790,446],gh:[700,440],xav:[670,405],native:[530,392],aj1:[580,452],meraaki:[415,452],cpw:[680,330],sik:[530,245],school:[390,150],stat:[700,500],half:[625,520],nat:[500,548],opera:[740,548],cpark:[840,520],s2:[890,484],raja:[1004,512],jhalana:[1132,566],
@@ -138,6 +75,22 @@ export function runHaveli(A: HTMLElement): () => void {
   const hv = $(".hv"), scene = $(".hv-scene"), pin = $(".hv-pin"), doorbox = $(".doorbox"), door = $<SVGSVGElement>(".door"), leafL = $<SVGGElement>(".leafL"), leafR = $<SVGGElement>(".leafR"), wallbox = $(".wallbox");
   const lans = $$<SVGSVGElement>(".lantern"), court = $(".hv-court");
   let dO = 0, dHover = false, lastArrive = "", pv = -1, lastNow = 0, walkScale = 2.5, inside = false, afterIn: (() => void) | null = null; const par = { x: 0, y: 0, tx: 0, ty: 0 };
+  // Knock on the door: any [data-bell] asks for the contact form. HaveliView listens and opens BellModal.
+  // detail.kind is "bell" (the front door) or "call" (inside the house); detail.el gets focus back on close.
+  const openBell = (b: HTMLElement) => window.dispatchEvent(new CustomEvent("haveli:bell", { detail: { el: b, kind: b.dataset.bell } }));
+  let knockT = 0;
+  // At the front door the ring on the door (the kundi) knocks twice, and then the form opens. Clicks during the knock do nothing.
+  const knock = (b: HTMLElement) => {
+    if (knockT) return;
+    const seen = doorbox.offsetHeight >= 90 && dO < 0.6 && pin.style.visibility !== "hidden"; // no door on screen, or the door already wide open: no knock
+    if (RM || !seen) return openBell(b);
+    door.classList.remove("knock"); door.getBoundingClientRect(); door.classList.add("knock");
+    knockT = later(() => { knockT = 0; door.classList.remove("knock"); openBell(b); }, 660);
+  };
+  $$("[data-bell]").forEach((b) => b.addEventListener("click", (e) => {
+    e.preventDefault();
+    if (b.dataset.bell === "bell") knock(b); else openBell(b);
+  }, on));
   addEventListener("pointermove", (e) => { par.tx = (e.clientX / innerWidth) * 2 - 1; par.ty = (e.clientY / innerHeight) * 2 - 1; }, { passive: true, signal: ac.signal });
   ((c: HTMLCanvasElement) => { const x = c.getContext("2d")!, r = rnd(5); x.clearRect(0, 0, c.width, c.height); x.fillStyle = "#fff"; for (let i = 0; i < 150; i++) { x.globalAlpha = 0.35 + r() * 0.65; x.beginPath(); x.arc(r() * 1200, r() * 420, r() * 1.6 + 0.4, 0, 7); x.fill(); } })($<HTMLCanvasElement>(".stars"));
 
@@ -350,14 +303,32 @@ export function runHaveli(A: HTMLElement): () => void {
   type Drive = { to: string; end: Pt; pts: Pt[]; cum: number[]; len: number; t0: number; dur: number };
   let mpAt = "gh", mpPos: Pt = [...NODES.gh], mpSel = -1, mpDrive: Drive | null = null, mpTour = -1, mpWait = 0;
   const TOUR = ["sagar", "garh", "govind", "johri", "school", "native", "xav", "meraaki", "nat", "half", "cpark", "raja", "jhalana"].map((k) => PLACES.findIndex((p) => p.node === k)); // one loop of the city, north to south
+  // Choose your ride. Each one has its own drawing, its own pace and its own words. Drawings face right and stand on the line y=20
+  type Ride = { name: string; go: string; speed: number; max: number; k: number; art: string };
+  const RIDES: Record<string, Ride> = {
+  auto:{name:'Auto',go:'the auto drives you there',speed:330,max:2.6,k:.78,art:`<circle cx="-15" cy="14" r="6.5" fill="#1E2A5A"/><circle cx="15" cy="14" r="6.5" fill="#1E2A5A"/><path d="M-24 12V0q0-4 4-4H18l8 8v8z" fill="#1F7A55"/><path d="M-24 -4v-10q0-6 6-6H10q6 0 9 6l5 10z" fill="#F3B33D"/><path d="M2 -16h8q3 0 5 4l3 6H2z" fill="#CFE6F5"/><circle cx="25" cy="6" r="2.5" fill="#FFF4E4"/><circle cx="-15" cy="14" r="2" fill="#FFF4E4"/><circle cx="15" cy="14" r="2" fill="#FFF4E4"/>`},
+  elephant:{name:'Elephant',go:'the elephant carries you there',speed:175,max:4.4,k:.8,art:`<path d="M-24 -6q-4 3-3 9" fill="none" stroke="#6F7391" stroke-width="2.4" stroke-linecap="round"/><path class="lgB" d="M-19 2h8v18h-8z" fill="#6F7391"/><path class="lgA" d="M3 2h8v18h-8z" fill="#6F7391"/><path d="M-24 4v-10q0-13 15-13h9q14 0 14 13v10z" fill="#8A8EAA"/><path class="lgA" d="M-13 2h8v18h-8z" fill="#8A8EAA"/><path class="lgB" d="M9 2h8v18h-8z" fill="#8A8EAA"/><path d="M-14 -19h17v15h-17z" fill="#B5463F"/><path d="M-14 -6.5h17" stroke="#F3B33D" stroke-width="3"/><path d="M-14 -16h17" stroke="#F3B33D" stroke-width="1.6"/><circle cx="17" cy="-8" r="10.5" fill="#8A8EAA"/><path d="M23 -3q7 3 5 15q-.5 3-4 2" fill="none" stroke="#8A8EAA" stroke-width="5.4" stroke-linecap="round"/><path d="M12 -16q-9 0-8 10q5 6 10 1z" fill="#A8ABC6"/><path d="M21 1q4 3 7 1" fill="none" stroke="#FFF4E4" stroke-width="2.2" stroke-linecap="round"/><circle cx="20.5" cy="-10" r="1.6" fill="#1E2A5A"/>`},
+  car:{name:'Car',go:'the car drives you there',speed:470,max:2,k:.78,art:`<circle cx="-15" cy="14" r="6.5" fill="#1E2A5A"/><circle cx="16" cy="14" r="6.5" fill="#1E2A5A"/><path d="M-28 13v-9q0-4 4-4h4l6-10q1-3 5-3h13q4 0 6 3l7 10h7q4 0 4 4v9z" fill="#2F6FB7"/><path d="M-12 -1l4-7q1-2 3-2h4v9zM3 -10h6q2 0 3 2l5 7H3z" fill="#CFE6F5"/><path d="M-28 6h56" stroke="#FFF4E4" stroke-width="2"/><circle cx="26" cy="3" r="2.2" fill="#FFE7B0"/><circle cx="-15" cy="14" r="2.2" fill="#FFF4E4"/><circle cx="16" cy="14" r="2.2" fill="#FFF4E4"/>`},
+  walk:{name:'Walk',go:'we walk there together',speed:135,max:5,k:.92,art:`<path class="lgB" d="M0 2v17" fill="none" stroke="#A93A27" stroke-width="5" stroke-linecap="round"/><path d="M1 -8l-8 9" fill="none" stroke="#C2452F" stroke-width="4" stroke-linecap="round"/><path d="M-7 -10h7v11h-7z" fill="#FFF4E4" transform="rotate(-6 -3 -4)"/><path d="M1 -9v11" fill="none" stroke="#E8604C" stroke-width="8" stroke-linecap="round"/><path class="lgA" d="M1 2v17" fill="none" stroke="#C2452F" stroke-width="5" stroke-linecap="round"/><path d="M1 -8l8 8" fill="none" stroke="#E8604C" stroke-width="4" stroke-linecap="round"/><circle cx="2" cy="-18" r="5.6" fill="#E9B48C"/><path d="M-3.6 -20q5.6-7 11.2 0q-5.6-2.4-11.2 0z" fill="#3A1612"/>`}};
+  let ride = "auto"; try { const s = localStorage.getItem("aj-ride"); if (s && RIDES[s]) ride = s; } catch {}
+  const mpRideBox = $(".mp-ride-opts");
+  mpRideBox.innerHTML = Object.keys(RIDES).map((k) => `<button type="button" role="radio" data-ride="${k}" aria-label="${RIDES[k].name}" title="${RIDES[k].name}"><svg viewBox="-32 -27 64 50" aria-hidden="true"><g class="ride-${k}">${RIDES[k].art}</g></svg></button>`).join("");
+  function setRide(k: string, quiet?: boolean) {
+    ride = k; const r = RIDES[k]; mpAutoIn.innerHTML = `<g class="ride-${k}" transform="scale(${r.k})">${r.art}</g>`;
+    $$<HTMLButtonElement>("button", mpRideBox).forEach((b) => { const sel = b.dataset.ride === k; b.setAttribute("aria-checked", String(sel)); b.tabIndex = sel ? 0 : -1; });
+    if (!quiet) { try { localStorage.setItem("aj-ride", k); } catch {} if (mpSel < 0) mpShow(-1); } // the intro line names the ride, so it is rewritten when nothing else is open
+  }
+  mpRideBox.addEventListener("click", (e) => { const b = (e.target as Element).closest<HTMLElement>("button"); if (b) setRide(b.dataset.ride!); }, on);
+  mpRideBox.addEventListener("keydown", (e) => { const d = ({ ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 } as Record<string, number>)[e.key]; if (!d) return; e.preventDefault(); const ks = Object.keys(RIDES), k = ks[(ks.indexOf(ride) + d + ks.length) % ks.length]; setRide(k); $<HTMLButtonElement>(`[data-ride="${k}"]`, mpRideBox).focus(); }, on); // arrow keys move through the four, like any group of radio buttons
+  const mpPace = (len: number) => clamp(len / RIDES[ride].speed, 0.6, RIDES[ride].max) * 1000;
   const mpPut = (x: number, y: number, left?: boolean | null) => { mpAuto.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`); if (left != null) mpAutoIn.setAttribute("transform", `scale(${left ? -1 : 1} 1)`); };
   const mpLine = (ids: string[]) => { let line: Pt[] = [NODES[ids[0]]]; for (let k = 1; k < ids.length; k++) line = line.concat(mpGeo[ids[k - 1] + "|" + ids[k]].pts.slice(1)); return line; };
-  const mpDriveAlong = (to: string, pts: Pt[]): Drive => { let len = 0; const cum = [0]; for (let k = 1; k < pts.length; k++) { len += Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]); cum.push(len); } return { to, end: pts[pts.length - 1], pts, cum, len, t0: performance.now(), dur: clamp(len / 330, 0.6, 2.6) * 1000 }; };
+  const mpDriveAlong = (to: string, pts: Pt[]): Drive => { let len = 0; const cum = [0]; for (let k = 1; k < pts.length; k++) { len += Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]); cum.push(len); } return { to, end: pts[pts.length - 1], pts, cum, len, t0: performance.now(), dur: mpPace(len) }; };
   const mpCentre = (x: number) => { if (mpFrame.scrollWidth > mpFrame.clientWidth) mpFrame.scrollTo({ left: (x / MW) * mpIn.offsetWidth - mpFrame.clientWidth / 2, behavior: RM ? "auto" : "smooth" }); };
   const mpPark = () => { if (mpDrive) { mpPos = mpDrive.end; mpAt = mpDrive.to; mpDrive = null; mpPut(mpPos[0], mpPos[1]); } }; // a drive cut short finishes at once
   function mpShow(i: number) {
     const p = PLACES[i];
-    $(".mp-kind", mpNote).textContent = p ? p.k : ""; $("h3", mpNote).textContent = p ? p.n : ""; $(".mp-line", mpNote).textContent = p ? p.t : "I skipped the obvious on purpose. These are the places I go to. Pick one and the rickshaw drives you there, or take the tour.";
+    $(".mp-kind", mpNote).textContent = p ? p.k : ""; $("h3", mpNote).textContent = p ? p.n : ""; $(".mp-line", mpNote).textContent = p ? p.t : "I skipped the obvious on purpose. These are the places I go to. Pick one and " + RIDES[ride].go + ", or take the tour.";
     mpBack.hidden = !p; // the U-turn shows only while a place is open
     mpNote.classList.remove("swap"); void mpNote.offsetWidth; mpNote.classList.add("swap");
   }
@@ -378,6 +349,7 @@ export function runHaveli(A: HTMLElement): () => void {
     mpDrive = mpDriveAlong(p.node, pts);
   }
   function tickMap(now: number) {
+    mpAuto.classList.toggle("go", !!mpDrive); // legs move only while travelling
     if (!mpDrive) return;
     const d = mpDrive, u = clamp((now - d.t0) / d.dur), e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2, s = e * d.len; let k = 1; while (k < d.cum.length - 1 && d.cum[k] < s) k++;
     const a = d.pts[k - 1], b = d.pts[k], g = clamp((s - d.cum[k - 1]) / Math.max(0.01, d.cum[k] - d.cum[k - 1]));
@@ -400,7 +372,7 @@ export function runHaveli(A: HTMLElement): () => void {
     mpDrive = mpDriveAlong("gh", pts);
   }
   mpBack.addEventListener("click", () => { mpHome(); mpTourBtn.focus({ preventScroll: true }); }, on);
-  mpPut(mpPos[0], mpPos[1], false); mpShow(-1);
+  setRide(ride, true); mpPut(mpPos[0], mpPos[1], false); mpShow(-1);
 
   /* The sky over the terrace is the same sky as the front of the house. Its pieces are moved here while the terrace is open and put back on the way out. */
   const trClip = $(".tr-sky-clip"), trSky = $(".tr-sky"), trBar = $(".tr-bar"), terrace = $(".hv-terrace");
@@ -637,8 +609,18 @@ export function runHaveli(A: HTMLElement): () => void {
   }, on);
   let rz = 0; addEventListener("resize", () => { clearTimeout(rz); rz = window.setTimeout(() => { layoutA(); layoutMap(); }, 120); }, on);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (alive) { layoutA(); layoutMap(); } });
+  // Scrolling past either end of the page (the bounce on a trackpad or a phone) opens a gap that shows the body's colour.
+  // So the body takes the colour of the edge you are nearer. At the top: the street's awning, the courtyard's arcade once
+  // you are inside, the sky on the terrace. At the bottom: the gate, or the terrace's own floor. Read every frame, so it
+  // follows the 0.9s change of time.
+  const hvStyle = getComputedStyle(hv); let edge = "";
+  function paintEdge() {
+    const low = scrollY * 2 > root.scrollHeight - innerHeight;
+    const c = hvStyle.getPropertyValue(low ? (onTerrace ? "--court" : "--door") : onTerrace ? "--sky-a" : inside ? "--wall" : "--wall-deep");
+    if (c !== edge) document.body.style.backgroundColor = edge = c;
+  }
   let raf = 0;
-  function frame(now: number) { if (onTerrace) tickTerrace(now); else tickA(now); raf = requestAnimationFrame(frame); }
+  function frame(now: number) { if (onTerrace) tickTerrace(now); else tickA(now); paintEdge(); raf = requestAnimationFrame(frame); }
   // A link straight to the terrace or the courtyard opens it, with no climb and no walk in.
   layoutA(); const startAt = urlView();
   if (startAt === "terrace") { setTerrace(true); scrollTo({ top: 0, behavior: "instant" }); }
@@ -655,5 +637,6 @@ export function runHaveli(A: HTMLElement): () => void {
     timers.forEach(clearTimeout);
     climbRest(); if (onTerrace) { moveSky(false); hv.classList.remove("on-terrace"); } // leave the markup as it came: a dev remount runs on the same nodes
     root.style.overflow = "";
+    document.body.style.backgroundColor = ""; // the Resume page keeps its own white
   };
 }

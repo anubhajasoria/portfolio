@@ -3,27 +3,16 @@
 // this DOM directly, exactly as in the prototype, and React never re-renders it.
 // Only the doors, the role cards and the contact links are built from lib/data.ts.
 import { PROGRAMS, PROJECTS, SITE } from "@/lib/data";
+import { lookFor, projectHref } from "./art";
 
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-// The look of each door: colour, canvas painter and button text, from the prototype.
-// Keyed by project name so a reordered PROJECTS list keeps each door's look.
-const DOOR_LOOK: Record<string, { pc: string; art: string; cta: string }> = {
-  "Let's Hang": { pc: "#C2362B", art: "letshang", cta: "Open Let's Hang" },
-  "Qualix IT Solutions": { pc: "#1F3CFF", art: "qualix", cta: "Open the site" },
-  "Match & Set": { pc: "#00775A", art: "match", cta: "View on GitHub" },
-  "Bollywood Mehfil": { pc: "#A8125E", art: "mehfil", cta: "Play the game" },
-  Cartographia: { pc: "#1E2A5A", art: "carto", cta: "View on GitHub" },
-};
-const FALLBACK_LOOK = { pc: "#1E2A5A", art: "carto", cta: "See all work" };
-
 const doors = PROJECTS.map((p) => {
-  const look = DOOR_LOOK[p.name] ?? FALLBACK_LOOK;
+  const look = lookFor(p.name);
   const name = esc(p.name);
   const meta = esc([p.category, p.status].filter(Boolean).map((t) => t + ".").join(" "));
-  // A door opens the live site; with no live site yet, its code on GitHub; with neither, the full work page.
-  const href = esc(p.url || p.repo || "/work");
+  const href = esc(projectHref(p));
   return `<div><button type="button" class="pdoor" style="--pc:${look.pc}" aria-label="Open ${name}" data-pc="${look.pc}" data-art="${look.art}" data-name="${name}" data-meta="${meta}" data-desc="${esc(p.desc)}" data-href="${href}" data-cta="${esc(look.cta)}" data-role="${esc(p.role ?? "")}" data-stack="${esc(p.stack ?? "")}" data-result="${esc(p.result ?? "")}"><canvas data-art="${look.art}" width="360" height="600"></canvas><i class="pdL"></i><i class="pdR"></i></button><p class="pd-name">${name}</p><p class="pd-meta">${meta}</p></div>`;
 }).join("");
 
@@ -40,18 +29,16 @@ const FRAME_ART: Record<string, { n: number; art: string }> = {
   "Quantum Dynamics": { n: 4, art: `<span class="pf-mat"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="100" fill="#F3E2C4"/><rect x="12" y="14" width="76" height="46" rx="3" fill="#FBF1DC" stroke="#4A2E1F" stroke-width="2.4"/><path d="M37.5 16V58M62.5 16V58" stroke="#C9A27A" stroke-width="1.5"/><g><rect x="17" y="20" width="15" height="9" fill="#F3B33D"/><rect x="17" y="32" width="15" height="9" fill="#2FA9C7"/><rect x="17" y="44" width="15" height="9" fill="#D0314B"/><rect x="42.5" y="20" width="15" height="9" fill="#2FA9C7"/><rect x="42.5" y="32" width="15" height="9" fill="#F3B33D"/><rect x="67.5" y="20" width="15" height="9" fill="#1F9D6B"/></g><g><circle cx="26" cy="74" r="7" fill="#8A5A3C"/><path d="M12 100a14 14 0 0 1 28 0z" fill="#8A5A3C"/><circle cx="74" cy="74" r="7" fill="#8A5A3C"/><path d="M60 100a14 14 0 0 1 28 0z" fill="#8A5A3C"/><circle cx="50" cy="70" r="8.5" fill="#4A2E1F"/><path d="M33 100a17 17 0 0 1 34 0z" fill="#4A2E1F"/><circle cx="43.5" cy="65" r="4" fill="#4A2E1F"/></g><g fill="#A9744E"><circle cx="9" cy="82" r="5"/><circle cx="91" cy="82" r="5"/></g><path d="M50 49.5l2.3 4.7l5.2.7l-3.8 3.6l.9 5.1l-4.6-2.5l-4.6 2.5l.9-5.1l-3.8-3.6l5.2-.7z" fill="#F3B33D" stroke="#4A2E1F" stroke-width="1.2" stroke-linejoin="round"/></svg></span>` },
   "Vyral": { n: 5, art: `<span class="pf-mat"><svg viewBox="0 0 130 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="130" height="96" fill="#F3E2C4"/><rect y="80" width="130" height="16" fill="#C9A27A"/><rect x="20" y="10" width="42" height="74" rx="7" fill="#4A2E1F"/><rect x="23.5" y="16" width="35" height="62" rx="2" fill="#FBF1DC"/><rect x="26.5" y="20" width="29" height="24" rx="3" fill="#D0314B"/><rect x="29.5" y="24" width="11" height="13" rx="1.5" fill="#FBF1DC"/><rect x="29.5" y="24" width="11" height="4" rx="1.5" fill="#F3B33D"/><rect x="43.5" y="26" width="9" height="2.5" fill="#FBF1DC"/><rect x="43.5" y="31" width="7" height="2.5" fill="#FBF1DC"/><rect x="26.5" y="48" width="29" height="11" rx="3" fill="#F3B33D"/><rect x="26.5" y="63" width="29" height="11" rx="3" fill="#2FA9C7"/><g fill="#1E2A5A"><rect x="74" y="64" width="9" height="16"/><rect x="87" y="54" width="9" height="26"/><rect x="100" y="42" width="9" height="38"/></g><rect x="113" y="28" width="9" height="52" fill="#F3B33D"/><path d="M74 54L94 42L104 32L119 16" fill="none" stroke="#D0314B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 15.5l8-1l-1.5 8" fill="none" stroke="#D0314B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="78" cy="20" r="2" fill="#1F9D6B"/><circle cx="90" cy="14" r="1.6" fill="#F3B33D"/><circle cx="70" cy="34" r="1.6" fill="#8A4FD0"/><g font-family="Hanken Grotesk, sans-serif" font-weight="700" font-size="7" fill="#4A2E1F"><text x="80" y="89.5" text-anchor="middle" font-size="6.6">2 a week</text><text x="113.5" y="89.5" text-anchor="middle" font-size="6.6">2 a day</text></g></svg></span>` },
 };
-// Screen readers say "→" as "right arrow", so the frame's label reads the role title as words.
-const spoken = (s: string) => s.replace(/ → /g, ", then ").replace(/ · /g, ", ");
 const frames = oldestFirst
   .map((p, i) => {
     const f = FRAME_ART[p.plate] ?? { n: 1, art: '<span class="pf-mat"></span>' };
-    return `<button type="button" role="tab" class="pf pf-${f.n}" data-k="${i}" aria-label="${esc(`${year(p.when)}, ${spoken(p.name)}, ${p.plate}`)}"><i class="pf-cord"></i><i class="pf-lamp"></i><span class="pf-frame">${f.art}</span><span class="pf-plate"><b>${year(p.when)}</b><span>${esc(p.plate)}</span></span></button>`;
+    return `<button type="button" role="tab" class="pf pf-${f.n}" data-k="${i}" aria-label="${esc(`${year(p.when)}, ${p.name}, ${p.plate}`)}"><i class="pf-cord"></i><i class="pf-lamp"></i><span class="pf-frame">${f.art}</span><span class="pf-plate"><b>${year(p.when)}</b><span>${esc(p.plate)}</span></span></button>`;
   })
   .join("");
 const roles = oldestFirst
   .map(
     (p) =>
-      `<article class="rc" hidden><p class="rc-when">${esc(p.when)}</p><h3>${esc(p.name)}</h3><p class="rc-co">${esc(p.company)}</p><p class="rc-what">${esc(p.desc)}</p></article>`,
+      `<article class="rc" hidden><p class="rc-when">${esc(p.when)}</p><h3>${esc(p.name)}</h3><p class="rc-co">${esc(`${p.org} · ${p.place}`)}</p><p class="rc-what">${esc(p.desc)}</p></article>`,
   )
   .join("");
 
@@ -70,15 +57,15 @@ export const HAVELI_MARKUP = `<div class="hv">
 <p style="font-weight:500">Full stack developer and team lead, Jaipur</p>
 <h1>Anubha Jasoria</h1>
 <p class="lede">I take an idea from blank canvas to a live, polished product in React, React Native, Next.js and Firebase.</p>
-<div class="hero-cta"><button type="button" class="hv-btn gold enter">Come in</button><a class="hv-btn" href="#contact">Get in touch</a></div>
+<div class="hero-cta"><button type="button" class="hv-btn gold enter">Come in</button><button type="button" class="hv-btn" data-bell="bell">Knock on the door</button></div>
 </div>
 <div class="doorbox"><svg class="door" viewBox="0 0 520 680" role="img" aria-label="An arched door. Click it to walk in.">
 <defs><clipPath id="arch"><path d="M90 680V300A40 40 0 0 1 104 238A38 38 0 0 1 140 190A40 40 0 0 1 196 160A42 42 0 0 1 260 140A42 42 0 0 1 324 160A40 40 0 0 1 380 190A38 38 0 0 1 416 238A40 40 0 0 1 430 300V680Z"/></clipPath><radialGradient id="glow" cx="0.5" cy="0.62" r="0.7"><stop offset="0" stop-color="#FFF6DC"/><stop offset="0.5" stop-color="#F7C873"/><stop offset="1" stop-color="#C9742B"/></radialGradient></defs>
 <rect class="f-wallhi" x="46" y="96" width="428" height="584"/><rect class="s-trim" x="46" y="96" width="428" height="584" stroke-width="3"/>
 <g clip-path="url(#arch)"><rect x="80" y="120" width="360" height="560" fill="url(#glow)"/>
 <g fill="#B5651D" opacity="0.5"><path d="M122 680V540a38 38 0 0 1 76 0V680Z"/><path d="M222 680V540a38 38 0 0 1 76 0V680Z"/><path d="M322 680V540a38 38 0 0 1 76 0V680Z"/><rect x="80" y="470" width="360" height="14"/></g>
-<g class="leafL"><rect class="f-door" x="80" y="120" width="180" height="560"/><g fill="none" stroke="#4455A0" stroke-width="3"><rect x="106" y="320" width="126" height="130"/><rect x="106" y="476" width="126" height="170"/></g><g class="f-gold"><circle cx="124" cy="296" r="5"/><circle cx="169" cy="296" r="5"/><circle cx="214" cy="296" r="5"/><circle cx="242" cy="468" r="9"/></g></g>
-<g class="leafR"><rect class="f-door2" x="260" y="120" width="180" height="560"/><g fill="none" stroke="#4455A0" stroke-width="3"><rect x="288" y="320" width="126" height="130"/><rect x="288" y="476" width="126" height="170"/></g><g class="f-gold"><circle cx="306" cy="296" r="5"/><circle cx="351" cy="296" r="5"/><circle cx="396" cy="296" r="5"/><circle cx="278" cy="468" r="9"/></g></g></g>
+<g class="leafL"><rect class="f-door" x="80" y="120" width="180" height="560"/><g fill="none" stroke="#4455A0" stroke-width="3"><rect x="106" y="320" width="126" height="130"/><rect x="106" y="476" width="126" height="170"/></g><g class="kn"><circle cx="228" cy="506" r="30" fill="none" stroke="#7A4A12" stroke-width="13"/><circle cx="228" cy="506" r="30" fill="none" stroke="#F3B33D" stroke-width="8"/></g><g class="f-gold"><circle cx="124" cy="296" r="5"/><circle cx="169" cy="296" r="5"/><circle cx="214" cy="296" r="5"/><circle cx="228" cy="468" r="11"/></g></g>
+<g class="leafR"><rect class="f-door2" x="260" y="120" width="180" height="560"/><g fill="none" stroke="#4455A0" stroke-width="3"><rect x="288" y="320" width="126" height="130"/><rect x="288" y="476" width="126" height="170"/></g><g class="kn"><circle cx="292" cy="506" r="30" fill="none" stroke="#7A4A12" stroke-width="13"/><circle cx="292" cy="506" r="30" fill="none" stroke="#F3B33D" stroke-width="8"/></g><g class="f-gold"><circle cx="306" cy="296" r="5"/><circle cx="351" cy="296" r="5"/><circle cx="396" cy="296" r="5"/><circle cx="292" cy="468" r="11"/></g></g></g>
 <path class="s-ink" stroke-width="7" d="M90 680V300A40 40 0 0 1 104 238A38 38 0 0 1 140 190A40 40 0 0 1 196 160A42 42 0 0 1 260 140A42 42 0 0 1 324 160A40 40 0 0 1 380 190A38 38 0 0 1 416 238A40 40 0 0 1 430 300V680"/>
 <g class="f-trim"><circle cx="92" cy="150" r="14"/><circle cx="428" cy="150" r="14"/></g><g class="f-wall"><circle cx="92" cy="150" r="6"/><circle cx="428" cy="150" r="6"/></g>
 <g class="toran"><path d="M40 70Q260 150 480 70" fill="none" stroke="#3E7A4E" stroke-width="3"/><g class="f-gold"><circle cx="70" cy="80" r="10"/><circle cx="112" cy="92" r="10"/><circle cx="156" cy="101" r="10"/><circle cx="202" cy="107" r="10"/><circle cx="260" cy="110" r="12"/><circle cx="318" cy="107" r="10"/><circle cx="364" cy="101" r="10"/><circle cx="408" cy="92" r="10"/><circle cx="450" cy="80" r="10"/></g><g fill="#F58A2C"><circle cx="91" cy="86" r="7"/><circle cx="134" cy="97" r="7"/><circle cx="179" cy="104" r="7"/><circle cx="231" cy="109" r="7"/><circle cx="289" cy="109" r="7"/><circle cx="341" cy="104" r="7"/><circle cx="386" cy="97" r="7"/><circle cx="429" cy="86" r="7"/></g></g>
@@ -94,7 +81,6 @@ export const HAVELI_MARKUP = `<div class="hv">
 
 </button>
 
-<p class="hv-cue">Click the door, or scroll, to walk in</p>
 </div></section>
 
 <section class="hv-court" data-sec="how">
@@ -185,7 +171,7 @@ export const HAVELI_MARKUP = `<div class="hv">
 <div class="mp-marks"></div>
 <svg class="mp-top" viewBox="0 0 1500 640" aria-hidden="true" focusable="false"><g class="mp-auto"><g class="mp-auto-in"><g transform="scale(.78)"><circle cx="-15" cy="14" r="6.5" fill="#1E2A5A"/><circle cx="15" cy="14" r="6.5" fill="#1E2A5A"/><path d="M-24 12V0q0-4 4-4H18l8 8v8z" fill="#1F7A55"/><path d="M-24 -4v-10q0-6 6-6H10q6 0 9 6l5 10z" fill="#F3B33D"/><path d="M2 -16h8q3 0 5 4l3 6H2z" fill="#CFE6F5"/><circle cx="25" cy="6" r="2.5" fill="#FFF4E4"/><circle cx="-15" cy="14" r="2" fill="#FFF4E4"/><circle cx="15" cy="14" r="2" fill="#FFF4E4"/></g></g></g></svg>
 </div></div>
-<div class="mp-tip"><h2 class="mp-title">My Jaipur</h2><div class="mp-note" aria-live="polite"><p class="mp-kind"></p><h3></h3><p class="mp-line"></p></div><div class="mp-acts"><button type="button" class="mp-tour" aria-pressed="false">Take the tour</button><button type="button" class="mp-back" aria-label="U-turn. Back to the start of the map" title="Back to the start" hidden><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4.5 14V6.5a3.25 3.25 0 0 1 6.5 0v4M8.4 8.2l2.6 2.7 2.6-2.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>U-turn</button></div></div>
+<div class="mp-tip"><div class="mp-head"><h2 class="mp-title">My Jaipur</h2><div class="mp-ride" role="radiogroup" aria-labelledby="mp-ride-lab"><span class="mp-ride-lab" id="mp-ride-lab">Choose your ride</span><span class="mp-ride-opts"></span></div></div><div class="mp-note" aria-live="polite"><p class="mp-kind"></p><h3></h3><p class="mp-line"></p></div><div class="mp-acts"><button type="button" class="mp-tour" aria-pressed="false">Take the tour</button><button type="button" class="mp-back" aria-label="U-turn. Back to the start of the map" title="Back to the start" hidden><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4.5 14V6.5a3.25 3.25 0 0 1 6.5 0v4M8.4 8.2l2.6 2.7 2.6-2.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>U-turn</button></div></div>
 </div>
 <div class="hv-wrap">
 <div class="tr-ask"><div><h3>Coming to Jaipur?</h3><p>Tell me when, and I will tell you where to go, where to eat, what to skip and when to go.</p></div><a class="hv-btn gold" href="mailto:${esc(SITE.email)}?subject=Coming%20to%20Jaipur">Tell me when</a></div>
@@ -207,6 +193,7 @@ export const HAVELI_MARKUP = `<div class="hv">
 <div class="hv-wrap">
 <h2>The door is open.</h2>
 <p style="max-width:34em;font-size:calc(21*var(--u))">Open to freelance projects and full-time roles. Based in India, working remote.</p>
+<div><button type="button" class="hv-btn gold" data-bell="call">Call me over</button></div>
 <a class="gate-mail" href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>
 <div class="gate-links"><a href="${esc(SITE.linkedin)}" target="_blank" rel="noopener">LinkedIn</a><a href="${esc(SITE.github)}" target="_blank" rel="noopener">GitHub</a><a href="${esc(SITE.resumeUrl)}" target="_blank" rel="noopener">Résumé</a></div>
 </div>

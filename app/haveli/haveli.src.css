@@ -9,7 +9,6 @@ html:has(#view-haveli){-webkit-text-size-adjust:100%}
 @media (min-width:1500px){html:has(#view-haveli){--u:clamp(1px,min(calc(100vw/1500),calc(100vh/844)),2.6px)}}
 @media (prefers-reduced-motion:reduce){#view-haveli *,#view-haveli *::before,#view-haveli *::after{animation:none!important;transition:none!important}}
 #view-haveli a{color:inherit}
-#view-haveli>div{padding-bottom:96px}
 #view-haveli :focus-visible{outline:3px solid #F3B33D;outline-offset:3px}
 
 /* Undo the app/globals.css resets the prototype never had, so the haveli starts
@@ -131,12 +130,11 @@ body:has(#view-haveli){background:#B5463F;-webkit-font-smoothing:auto}
 #view-haveli .lamp-ring{fill:none;stroke:#F3B33D;stroke-width:4;transition:stroke .2s,stroke-width .2s}
 #view-haveli .lamp:hover .lamp-ring,#view-haveli .lamp:focus-visible .lamp-ring{stroke:#FFD27A;stroke-width:6}
 #view-haveli .lamp-glass{fill:#FFD27A;opacity:calc(.28 + var(--night)*.72)}#view-haveli .lamp-halo{fill:#FFC766;opacity:calc(var(--night)*.3);pointer-events:none}
-#view-haveli .hv-cue{position:absolute;left:0;right:0;bottom:84px;text-align:center;font-weight:600;font-size:15px;opacity:var(--fade);pointer-events:none}
 @media (max-width:820px){
   #view-haveli .wallbox{top:21vh}#view-haveli .l-hills svg{top:1vh;height:22vh}#view-haveli .l-city svg{top:9vh;height:14vh}#view-haveli .l-sky .sun{top:5vh;left:66%}#view-haveli .l-sky .moon{top:6vh;left:30%}
   #view-haveli .hv-nav{top:74px;right:84px}#view-haveli .hv-nav nav{display:none}#view-haveli .lamp{width:70px;height:250px;right:6px}#view-haveli .kite:first-of-type{display:none}#view-haveli .hv-id>*{height:34px;padding:0 12px;font-size:12px}#view-haveli .hv-id button i{display:none}
   #view-haveli .hero-copy{top:max(24vh,162px);width:auto;right:24px;gap:12px}#view-haveli .hero-copy>p:first-child{padding-right:54px}#view-haveli .hero-copy h1{font-size:clamp(46px,13.5vw,64px)}
-  #view-haveli .doorbox{right:50%;transform:translateX(50%);height:37vh}#view-haveli .plant{width:96px}#view-haveli .hv-cue{display:none}
+  #view-haveli .doorbox{right:50%;transform:translateX(50%);height:37vh}#view-haveli .plant{width:96px}
   #view-haveli .hv-pin{--ox:50%;--oy:80%;--stack:1} /* stacked: text above, door below. The script reads this and fits the door into the space that is left */
 }
 /* short upright phones, and tall ones with the browser bars showing: the type steps down so the door keeps its place */
@@ -152,12 +150,8 @@ body:has(#view-haveli){background:#B5463F;-webkit-font-smoothing:auto}
   #view-haveli .hero-cta .hv-btn{min-height:44px;padding:0 22px;font-size:16px}
   #view-haveli .doorbox{right:9%;transform:none;height:60vh}
   #view-haveli .lamp{width:max(44px,13vh);height:46vh}
-  #view-haveli .hv-cue{display:none}
 }
 @media (max-height:360px) and (orientation:landscape){#view-haveli .hero-copy .lede{display:none}}
-/* between a tablet and a small laptop the door reaches the middle of the screen, so the hint ends just before it */
-@media (min-width:821px) and (max-width:1239px){#view-haveli .hv-cue{left:auto;right:calc(max(var(--gut),9%) + min(66vh,49.7vw)*.765 + 22px);text-align:right}}
-@media (min-width:1240px){#view-haveli .hv-cue{left:auto;right:calc(max(var(--gut),9%) + 47vh + clamp(90px,9vw,150px) + 18px);text-align:right}}
 @media (prefers-reduced-motion:reduce){#view-haveli .hv-scene{height:auto}#view-haveli .hv-pin{position:relative}#view-haveli .hv-court{margin-top:0!important}}
 
 /* the courtyard */
@@ -440,7 +434,6 @@ body:has(#view-haveli){background:#B5463F;-webkit-font-smoothing:auto}
 #view-haveli .rl-ball{fill:#F3B33D}
 #view-haveli .rl-shine{fill:var(--trim);opacity:.75}
 #view-haveli .rl-base{fill:var(--wall-deep)}
-#view-haveli>.hv.on-terrace{padding-bottom:0} /* the railing is the last thing on the page, and the switch sits over its base */
 @media (max-width:820px){#view-haveli .tr-rail{margin-top:60px}}
 /* My Jaipur is a map that fills the page under the sky. North is at the top, places sit where they are in the city, and roads join them. */
 #view-haveli .mp-box{position:relative}
@@ -477,7 +470,23 @@ body:has(#view-haveli){background:#B5463F;-webkit-font-smoothing:auto}
 #view-haveli .mk.on{z-index:3}#view-haveli .mk.on .mk-art{transform:scale(1.22);border-color:#F3B33D}#view-haveli .mk.on .mk-name{opacity:1;visibility:visible}
 /* the title plate of the map. It names the map, tells the story of the picked place and starts the tour */
 #view-haveli .mp-tip{margin:28px var(--gut) 0;padding:18px 20px 20px;background:#1E2A5A;color:#FFF4E4;border:2px solid #F3B33D;border-radius:10px;box-shadow:6px 6px 0 rgba(0,0,0,.2);display:flex;flex-direction:column;gap:10px}
-#view-haveli .mp-tip .mp-title{font-size:30px;line-height:1;padding-bottom:10px;border-bottom:2px solid rgba(243,179,61,.5)}
+#view-haveli .mp-tip .mp-title{font-size:30px;line-height:1}
+#view-haveli .mp-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;padding-bottom:12px;border-bottom:2px solid rgba(243,179,61,.5)}
+/* choose your ride: four small picture buttons. The chosen one is lifted and ringed in gold */
+#view-haveli .mp-ride{display:flex;flex-direction:column;gap:6px}
+#view-haveli .mp-ride-lab{font-size:13px;font-weight:600;color:#F3B33D}
+#view-haveli .mp-ride-opts{display:flex;gap:6px}
+#view-haveli .mp-ride-opts button{width:46px;height:40px;display:grid;place-items:center;padding:0;border:2px solid transparent;border-radius:8px;background:#FFF4E4;opacity:.62;cursor:pointer;transition:opacity .2s,transform .2s cubic-bezier(.3,1.5,.4,1),border-color .2s}
+#view-haveli .mp-ride-opts button svg{width:36px;height:30px;display:block}
+#view-haveli .mp-ride-opts button:hover{opacity:1}
+#view-haveli .mp-ride-opts button[aria-checked=true]{opacity:1;border-color:#F3B33D;transform:translateY(-3px);box-shadow:0 3px 0 rgba(0,0,0,.3)}
+/* the walker and the elephant move their legs while they travel */
+#view-haveli .ride-walk .lgA,#view-haveli .ride-walk .lgB,#view-haveli .ride-elephant .lgA,#view-haveli .ride-elephant .lgB{transform-box:fill-box;transform-origin:50% 0}
+#view-haveli .ride-walk .lgA{transform:rotate(-20deg)}#view-haveli .ride-walk .lgB{transform:rotate(20deg)}
+#view-haveli .mp-auto.go .ride-walk .lgA{animation:stepA .36s ease-in-out infinite alternate}#view-haveli .mp-auto.go .ride-walk .lgB{animation:stepB .36s ease-in-out infinite alternate}
+#view-haveli .mp-auto.go .ride-elephant .lgA{animation:plodA .55s ease-in-out infinite alternate}#view-haveli .mp-auto.go .ride-elephant .lgB{animation:plodB .55s ease-in-out infinite alternate}
+@keyframes stepA{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}@keyframes stepB{from{transform:rotate(24deg)}to{transform:rotate(-24deg)}}
+@keyframes plodA{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}@keyframes plodB{from{transform:rotate(9deg)}to{transform:rotate(-9deg)}}
 #view-haveli .mp-note{display:flex;flex-direction:column;gap:4px;min-height:98px}
 #view-haveli .mp-kind{font-weight:600;font-size:14px;color:#F3B33D}#view-haveli .mp-kind:empty,#view-haveli .mp-note h3:empty{display:none}
 #view-haveli .mp-tip .mp-note h3{font-size:22px;line-height:1.12}
@@ -497,7 +506,7 @@ body:has(#view-haveli){background:#B5463F;-webkit-font-smoothing:auto}
 #view-haveli .mp-tip{scroll-margin-bottom:76px} /* when the page scrolls the plate into view it stops above the view switch */
 @media (min-width:900px){
   #view-haveli .mp-tip{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 28px;padding:20px 26px}
-  #view-haveli .mp-tip .mp-title{padding:6px 28px 6px 0;border-bottom:0;border-right:2px solid rgba(243,179,61,.5);align-self:stretch;display:flex;align-items:center}
+  #view-haveli .mp-head{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;justify-content:center;gap:12px;padding:2px 28px 2px 0;border-bottom:0;border-right:2px solid rgba(243,179,61,.5);align-self:stretch}
   #view-haveli .mp-note{min-height:128px;justify-content:center}
 }
 @media (min-width:1200px){#view-haveli .mp-note{min-height:104px}} /* tall enough for the longest place line, so the plate never changes height */
@@ -509,3 +518,60 @@ body:has(#view-haveli){background:#B5463F;-webkit-font-smoothing:auto}
   #view-haveli .mp-tip{margin:22px 24px 0}#view-haveli .mp-note{min-height:0}
 }
 @media (max-width:820px){#view-haveli .lantern.la{display:none}#view-haveli .lantern.lb{width:38px;right:24px}#view-haveli .room-in{padding:64px 24px 100px;gap:12px}#view-haveli .room h2{font-size:clamp(38px,11vw,48px)}#view-haveli .room p{font-size:18px}} /* a room with a lot to say scrolls inside itself on a small screen, so its title is never cut off */
+
+/* ---- Knock on the door: the contact form (BellModal.tsx), from docs/haveli-prototype.css. A large navy panel over the page: the door ring and the title on the left, the form on the right */
+#view-haveli .bell{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:24px;overflow:auto;background:rgba(10,14,36,.8);opacity:0;transition:opacity .25s;font:400 18px/1.5 'Hanken Grotesk',system-ui,sans-serif}
+#view-haveli .bell[hidden]{display:none}#view-haveli .bell.open{opacity:1}
+#view-haveli .bell-card{position:relative;width:min(1040px,100%);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:56px;padding:88px 56px 52px;background:var(--door);color:#FFF4E4;border:2px solid #F3B33D;border-radius:18px;box-shadow:10px 10px 0 rgba(0,0,0,.4);overflow:hidden;transform:translateY(16px);transition:transform .3s cubic-bezier(.3,1.3,.5,1)}
+#view-haveli .bell.open .bell-card{transform:none}
+/* the top edge is a scalloped canopy, the same row of half circles that hangs over the first screen */
+#view-haveli .bell-card::before{content:"";position:absolute;left:0;right:0;top:0;height:26px;background:#B5463F;pointer-events:none}
+#view-haveli .bell-card::after{content:"";position:absolute;left:0;right:0;top:25px;height:18px;pointer-events:none;background:radial-gradient(circle at 17px 0,#B5463F 16.4px,transparent 17px) 0 0/34px 18px repeat-x}
+#view-haveli .bell-side,#view-haveli .bell-main{position:relative}
+#view-haveli .bell-side{display:flex;flex-direction:column;justify-content:flex-end;min-height:430px}
+/* the kundi: a brass ring on a studded door panel. It knocks twice as the form opens */
+#view-haveli .bell-knock{position:absolute;left:0;top:-22px;width:156px;height:195px;display:block}
+#view-haveli .bell-ring,#view-haveli .kn{transform-box:fill-box;transform-origin:50% 0}
+#view-haveli .bell.open .bell-ring{animation:kundi .66s .3s ease-in}
+@keyframes kundi{0%,46%,54%,90%,100%{transform:rotate(0)}28%{transform:rotate(-30deg)}76%{transform:rotate(-20deg)}}
+/* the same knock on the front door, before the form opens: the ring on the right leaf swings and the door takes two small hits */
+#view-haveli .door.knock .leafR .kn{animation:kundi .62s ease-in}
+#view-haveli .door.knock{animation:doorKnock .62s linear}
+@keyframes doorKnock{0%,44%,56%,88%,100%{transform:none}48%{transform:translateX(2px)}92%{transform:translateX(1.5px)}}
+#view-haveli .bell-say{display:none;position:absolute;left:0;top:16px;width:128px;height:115px}
+#view-haveli .bell-card.call .bell-knock{display:none}#view-haveli .bell-card.call .bell-say{display:block} /* inside the house nobody knocks: a speech bubble takes the ring's place */
+#view-haveli .hv .bell h2{font-size:80px;line-height:.92;color:#FFF4E4}
+#view-haveli .hv .bell-card:not(.call) h2{font-size:min(80px,7.3vw)} /* "Knock on" has to fit the left column on one line */
+#view-haveli .bell-sub{margin-top:20px!important;max-width:17em;font-size:21px;color:#F6DCCB}
+#view-haveli .bell-x{position:absolute;z-index:2;top:58px;right:18px;width:44px;height:44px;display:grid;place-items:center;padding:0;border:2px solid rgba(255,244,228,.45);border-radius:50%;background:transparent;color:#FFF4E4;cursor:pointer;transition:background .2s,color .2s}
+#view-haveli .bell-x:hover{background:#FFF4E4;border-color:#FFF4E4;color:#1E2A5A}
+#view-haveli .bell-form{display:grid}
+#view-haveli .bell-form label{margin:14px 0 8px;font-weight:600;font-size:17px}#view-haveli .bell-form label:first-child{margin-top:0}
+#view-haveli .bell-form input,#view-haveli .bell-form textarea{width:100%;padding:16px 18px;font:inherit;color:#1E2A5A;background:#FFF4E4;border:2px solid #FFF4E4;border-radius:10px}
+#view-haveli .bell-form textarea{min-height:132px;resize:vertical}
+#view-haveli .bell-form ::placeholder{color:#7C7890}
+#view-haveli .bell-form input:focus-visible,#view-haveli .bell-form textarea:focus-visible{outline:3px solid #F3B33D;outline-offset:2px}
+#view-haveli .bell-form [aria-invalid=true]{border-color:#FF8A7A}
+#view-haveli .bell-msg{font-size:15px;color:#FFB4A8}#view-haveli .bell-msg:not(:empty){margin-top:6px!important}
+#view-haveli .bell-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px}
+#view-haveli .bell .hv-btn{color:#FFF4E4;border-color:#FFF4E4}#view-haveli .bell .hv-btn.gold{color:#1E2A5A;border-color:#F3B33D}
+#view-haveli .bell .hv-btn:not(.gold):hover{background:#FFF4E4;color:#1E2A5A}
+#view-haveli .bell-done{display:grid;gap:12px;justify-items:start;align-content:center;min-height:100%}#view-haveli .bell-done[hidden],#view-haveli .bell-form[hidden]{display:none}
+#view-haveli .hv .bell-done h3{font-size:44px;line-height:1;color:#F3B33D;outline:0}
+#view-haveli .bell-thanks{font-size:21px}
+#view-haveli .bell-done .hv-btn{margin-top:10px}
+@media (max-width:860px){
+  #view-haveli .bell{padding:14px;place-items:start center}
+  #view-haveli .bell-card{grid-template-columns:1fr;gap:22px;padding:60px 22px 26px}
+  #view-haveli .bell-card::before{height:20px}#view-haveli .bell-card::after{top:19px;height:14px;background:radial-gradient(circle at 13px 0,#B5463F 12.4px,transparent 13px) 0 0/26px 14px repeat-x}
+  #view-haveli .bell-x{top:44px;right:14px}
+  #view-haveli .bell-side{min-height:0}
+  #view-haveli .bell-knock{top:0;width:52px;height:65px}
+  #view-haveli .bell-say{top:2px;width:60px;height:54px}
+  #view-haveli .hv .bell h2{font-size:40px;line-height:1;min-height:66px;padding:0 44px 0 68px;display:flex;align-items:center}#view-haveli .hv .bell-card:not(.call) h2{font-size:min(40px,8.4vw)}#view-haveli .bell-sub{margin-top:12px!important;max-width:none;font-size:17px}
+  #view-haveli .bell-form input,#view-haveli .bell-form textarea{padding:13px 14px}#view-haveli .bell-form textarea{min-height:104px}
+  #view-haveli .bell-row .hv-btn{flex:1 1 auto;justify-content:center}
+  #view-haveli .hv .bell-done h3{font-size:32px}#view-haveli .bell-thanks{font-size:18px}
+  #view-haveli .bell-done .hv-btn{padding:0 18px;font-size:16px} /* "Keep roaming the courtyard" stays on one line on a phone */
+}
+@media (prefers-reduced-motion:reduce){#view-haveli .bell,#view-haveli .bell-card{transition:none}#view-haveli .bell.open .bell-ring,#view-haveli .door.knock,#view-haveli .door.knock .leafR .kn{animation:none}}
