@@ -12,9 +12,9 @@ const esc = (s: string) =>
 const DOOR_LOOK: Record<string, { pc: string; art: string; cta: string }> = {
   "Let's Hang": { pc: "#C2362B", art: "letshang", cta: "Open Let's Hang" },
   "Qualix IT Solutions": { pc: "#1F3CFF", art: "qualix", cta: "Open the site" },
-  "Match & Set": { pc: "#00775A", art: "match", cta: "See all work" },
+  "Match & Set": { pc: "#00775A", art: "match", cta: "View on GitHub" },
   "Bollywood Mehfil": { pc: "#A8125E", art: "mehfil", cta: "Play the game" },
-  Cartographia: { pc: "#1E2A5A", art: "carto", cta: "See all work" },
+  Cartographia: { pc: "#1E2A5A", art: "carto", cta: "View on GitHub" },
 };
 const FALLBACK_LOOK = { pc: "#1E2A5A", art: "carto", cta: "See all work" };
 
@@ -22,8 +22,8 @@ const doors = PROJECTS.map((p) => {
   const look = DOOR_LOOK[p.name] ?? FALLBACK_LOOK;
   const name = esc(p.name);
   const meta = esc([p.category, p.status].filter(Boolean).map((t) => t + ".").join(" "));
-  // The prototype sends doors without a live site to the full work page.
-  const href = esc(p.url || "/work");
+  // A door opens the live site; with no live site yet, its code on GitHub; with neither, the full work page.
+  const href = esc(p.url || p.repo || "/work");
   return `<div><button type="button" class="pdoor" style="--pc:${look.pc}" aria-label="Open ${name}" data-pc="${look.pc}" data-art="${look.art}" data-name="${name}" data-meta="${meta}" data-desc="${esc(p.desc)}" data-href="${href}" data-cta="${esc(look.cta)}" data-role="${esc(p.role ?? "")}" data-stack="${esc(p.stack ?? "")}" data-result="${esc(p.result ?? "")}"><canvas data-art="${look.art}" width="360" height="600"></canvas><i class="pdL"></i><i class="pdR"></i></button><p class="pd-name">${name}</p><p class="pd-meta">${meta}</p></div>`;
 }).join("");
 
@@ -45,7 +45,7 @@ const spoken = (s: string) => s.replace(/ → /g, ", then ").replace(/ · /g, ",
 const frames = oldestFirst
   .map((p, i) => {
     const f = FRAME_ART[p.plate] ?? { n: 1, art: '<span class="pf-mat"></span>' };
-    return `<button type="button" role="tab" class="pf pf-${f.n}" data-k="${i}" aria-label="${esc(`${year(p.when)}, ${spoken(p.name)}, ${p.plate}`)}"><i class="pf-cord"></i><i class="pf-lamp"></i><span class="pf-frame">${f.art}</span><span class="pf-plate"><b>${year(p.when)}</b><span>${esc(p.plate)}</span><i>${esc(p.fact)}</i></span></button>`;
+    return `<button type="button" role="tab" class="pf pf-${f.n}" data-k="${i}" aria-label="${esc(`${year(p.when)}, ${spoken(p.name)}, ${p.plate}`)}"><i class="pf-cord"></i><i class="pf-lamp"></i><span class="pf-frame">${f.art}</span><span class="pf-plate"><b>${year(p.when)}</b><span>${esc(p.plate)}</span></span></button>`;
   })
   .join("");
 const roles = oldestFirst

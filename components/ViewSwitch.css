@@ -5,7 +5,7 @@
    and on the home page. app/haveli/haveli.src.css makes it grow above 1500 wide while the haveli is shown */
 :root{--u:1px}
 .vsw{position:fixed;z-index:60;bottom:calc(14*var(--u));left:50%;transform:translateX(-50%);display:flex;gap:calc(2*var(--u));padding:calc(5*var(--u));border-radius:calc(999*var(--u));background:#1E2A5A;border:calc(2*var(--u)) solid #FFF4E4;box-shadow:0 calc(10*var(--u)) calc(30*var(--u)) rgba(0,0,0,.3)}
-.vsw button{display:inline-flex;align-items:center;gap:calc(9*var(--u));min-height:calc(40*var(--u));padding:0 calc(18*var(--u));border:0;border-radius:calc(999*var(--u));background:transparent;color:#FFF4E4;font:600 calc(16*var(--u))/1 'Hanken Grotesk',system-ui,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.vsw button{display:inline-flex;align-items:center;gap:calc(9*var(--u));min-height:calc(40*var(--u));padding:0 calc(18*var(--u));border:0;border-radius:calc(999*var(--u));background:transparent;color:#FFF4E4;font:600 calc(16*var(--u))/1 'Hanken Grotesk',system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s} /* nowrap: centred with left:50%, the switch only gets half the screen to size itself in, and "Walking tour" would break in two on a phone */
 .vsw button:hover{background:rgba(255,255,255,.14)}
 .vsw button[aria-pressed=true]{background:#F3B33D;color:#1E2A5A}
 .vsw button:focus-visible{outline:calc(3*var(--u)) solid #F3B33D;outline-offset:calc(3*var(--u))}

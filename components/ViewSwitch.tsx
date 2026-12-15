@@ -10,7 +10,7 @@ import "./ViewSwitch.css";
 // It lives in the root layout, so it (and the leaves) survive the route change.
 const VIEWS = [
   { href: "/", label: "Resume", icon: "ic-r" },
-  { href: "/haveli", label: "Haveli", icon: "ic-h" },
+  { href: "/haveli", label: "Walking tour", icon: "ic-h" },
 ] as const;
 
 export default function ViewSwitch() {

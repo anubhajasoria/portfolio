@@ -4,7 +4,7 @@
    and on the home page. app/haveli/haveli.src.css makes it grow above 1500 wide while the haveli is shown */
 :root{--u:1px}
 .vsw{position:fixed;z-index:60;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:2px;padding:5px;border-radius:999px;background:#1E2A5A;border:2px solid #FFF4E4;box-shadow:0 10px 30px rgba(0,0,0,.3)}
-.vsw button{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:#FFF4E4;font:600 16px/1 'Hanken Grotesk',system-ui,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.vsw button{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:#FFF4E4;font:600 16px/1 'Hanken Grotesk',system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s} /* nowrap: centred with left:50%, the switch only gets half the screen to size itself in, and "Walking tour" would break in two on a phone */
 .vsw button:hover{background:rgba(255,255,255,.14)}
 .vsw button[aria-pressed=true]{background:#F3B33D;color:#1E2A5A}
 .vsw button:focus-visible{outline:3px solid #F3B33D;outline-offset:3px}
