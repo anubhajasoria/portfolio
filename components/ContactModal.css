@@ -1,5 +1,5 @@
 /* The Resume page's contact form ("Get in touch"). It wears the haveli bell form's
-   look (app/haveli/haveli.src.css, .bell-card), so both views' contact forms match:
+   look (app/(haveli)/haveli/haveli.src.css, .bell-card), so both views' contact forms match:
    a navy card with a gold edge, cream fields, a gold button, the Rozha One heading.
    Everything is scoped to .modal, so none of it reaches the resume or the haveli. */
 

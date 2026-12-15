@@ -6,7 +6,9 @@
 //    so leaving the page (or React's development double mount) leaves nothing running;
 //  - the two DOM insertions (gem pictures, gate beads) are safe to run twice.
 
+import { JAIPUR_PLACES } from "@/lib/data";
 import { ART, rnd } from "./art";
+import { mapIntro } from "./markup";
 
 const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 
@@ -17,21 +19,7 @@ const NODES: Record<string, [number, number]> = {sagar:[1000,108],amber:[1058,17
 const ROADS: [string, string, number, number?][] = [['sagar','amber',0],['amber','jal',0],['jal','ngate',0],['amber','delhi',0,0],['ngate','mid',1,0],['ngate','garh',1],['mid','govind',1,0],['mid','bc',1,0],['bc','cp',1,0],['bc','east',1,0],['bc','johri',1,0],['johri','sgate',1,0],['sgate','mi0',1,0],['mi0','mi1',0,.04],['mi1','gh',0,-.04],['mi0','agra',0,.05],
   ['gh','xav',1],['xav','native',1],['gh','aj1',0,.05],['aj1','meraaki',0,-.04],['meraaki','west',0,.05],['cp','cpw',0],['cpw','sik',0],['sik','school',0],['school','sikar',0],['native','sik',1],['cpw','gh',1],
   ['gh','stat',0,0],['stat','tonk',0,.03],['stat','half',1],['half','nat',1],['stat','cpark',1],['cpark','s2',1],['s2','raja',1],['raja','jhalana',1],['s2','mi0',1,0]];
-const PLACES: { n: string; k: string; node: string; art: string; t: string }[] = [
-  {n:'Sagar',k:'Lake, north east',node:'sagar',art:'sagar',t:'A serene lake behind Amber Fort. People often miss it.'},
-  {n:'Garh Ganesh Temple',k:'Temple and hike, north',node:'garh',art:'garh',t:'A morning hike, with a panoramic view of Jaipur at the top.'},
-  {n:'Maheshwari Girls Public School',k:'Where I studied, north west',node:'school',art:'school',t:'I spent 11 years here. It introduced me to my creative side.'},
-  {n:'Govind Dev Ji',k:'Temple, old city',node:'govind',art:'govind',t:"People say Jaipur runs on Thakur ji's blessing. The chants mesmerise everyone, and you meet the most devoted people here."},
-  {n:'The Johri',k:'Restaurant, old city',node:'johri',art:'johri',t:'The hotel it sits in holds a Michelin Key. Dinner here gives you a hint why.'},
-  {n:'Native Cocktail Room',k:'Cocktail bar',node:'native',art:'native',t:'The best cocktails in the city, and the best place for a date night.'},
-  {n:"St. Xavier's College",k:'Where I studied',node:'xav',art:'xavier',t:'It kickstarted my career. I found my best people here, including my husband.'},
-  {n:'Meraaki Kitchen',k:'Restaurant, west',node:'meraaki',art:'meraaki',t:'My go to place for family dinners, and the best vegetarian restaurant in Jaipur.'},
-  {n:'Half Light Coffee Roasters',k:'Coffee',node:'half',art:'coffee',t:'I come for the smell of freshly roasted coffee, and I stay for the vibe.'},
-  {n:"Natural's Ice Cream",k:'Ice cream, south west',node:'nat',art:'ice',t:'Nothing beats this ice cream. It is light, and one scoop is never enough for me.'},
-  {n:'Central Park',k:'Park',node:'cpark',art:'park',t:'Joggers, walkers, laughing clubs, golfers, picnics and a book club. It has it all, to the sound of birds.'},
-  {n:'Raja Park',k:'Street food, south east',node:'raja',art:'raja',t:'A street food haul. Every cuisine has a spot here.'},
-  {n:'Jhalana Leopard Safari',k:'Wildlife, south east',node:'jhalana',art:'jhalana',t:'Jaipur has leopards for neighbours. Go at dawn, before the city wakes up, and say hello.'}
-];
+const PLACES = JAIPUR_PLACES; // kind, name and line are shown in the map's plate; node and art place and draw the marker
 const hall = (bg: string, roof: string, flag: string) =>`<rect width="100" height="120" fill="${bg}"/><path d="M50 44v-16" stroke="#1E2A5A" stroke-width="2"/><path d="M50 28h13l-3 4l3 4h-13z" fill="${flag}"/><rect x="18" y="66" width="64" height="44" fill="#FFF4E4"/><path d="M14 66L50 42L86 66Z" fill="${roof}"/><path d="M26 72h6v32h-6zM40 72h6v32h-6zM54 72h6v32h-6zM68 72h6v32h-6z" fill="#D9C9B0"/><path d="M45 110v-14a5 5 0 0 1 10 0v14z" fill="#8A4B2A"/><rect x="10" y="110" width="80" height="6" fill="#D9C9B0"/>`;
 const steam='<path d="M38 34q-5-6 0-12M50 32q-5-6 0-12M62 34q-5-6 0-12" fill="none" stroke="#C2504A" stroke-width="3" stroke-linecap="round"/>';
 const STOP_ART: Record<string, string> = {
@@ -51,7 +39,9 @@ const STOP_ART: Record<string, string> = {
   park:'<rect width="100" height="120" fill="#BFE0F2"/><path d="M0 120V90Q50 78 100 90V120Z" fill="#5DA877"/><path d="M26 96V70M74 100V78" stroke="#8A4B2A" stroke-width="4" stroke-linecap="round"/><circle cx="26" cy="62" r="15" fill="#3E8A55"/><circle cx="74" cy="72" r="12" fill="#3E8A55"/><path d="M52 98V20" stroke="#1E2A5A" stroke-width="2.5"/><path d="M52 20h22v5H52z" fill="#E8641E"/><path d="M52 25h22v5H52z" fill="#FFF4E4"/><path d="M52 30h22v5H52z" fill="#3E8A55"/>'
 };
 
-export function runHaveli(A: HTMLElement): () => void {
+// showJaipur moves the address to /jaipur through the Next.js router, which also brings the page's own head tags.
+// It is used when the roof was opened from an older link; ordinary moves change the address directly (see note below).
+export function runHaveli(A: HTMLElement, showJaipur: () => void): () => void {
   const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = A) => r.querySelector(s) as T;
   const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = A) => [...r.querySelectorAll<T>(s)];
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -291,7 +281,7 @@ export function runHaveli(A: HTMLElement): () => void {
     let rose = ""; for (let k = 0; k < 16; k++) { const a = (k * Math.PI) / 8, r1 = k % 4 ? 55 : 51; rose += `<path d="M${f(Math.sin(a) * r1)} ${f(-Math.cos(a) * r1)}L${f(Math.sin(a) * 60)} ${f(-Math.cos(a) * 60)}" stroke="var(--m-label)" stroke-width="${k % 4 ? 1.2 : 2.2}"/>`; }
     s += `<g class="mp-rose" transform="translate(1404 548)"><circle r="68" fill="var(--m-land)" stroke="var(--m-label)" stroke-width="2"/>${rose}<path d="M0 -20L5.5 -5.5L20 0L5.5 5.5L0 20L-5.5 5.5L-20 0L-5.5 -5.5Z" fill="var(--m-kerb)" stroke="var(--m-label)" stroke-width="1.2" transform="rotate(45)"/><path d="M0 -34L7 -7L34 0L7 7L0 34L-7 7L-34 0L-7 -7Z" fill="var(--m-label)"/><path d="M0 -34L7 -7H-7Z" fill="#D0314B"/><text y="-39" text-anchor="middle">N</text><text x="46" y="7" text-anchor="middle">E</text><text y="52" text-anchor="middle">S</text><text x="-46" y="7" text-anchor="middle">W</text></g>`;
     mpMap.innerHTML = s;
-    mpMarks.innerHTML = PLACES.map((p, i) => { const n = NODES[p.node]; return `<button type="button" class="mk" data-i="${i}" style="left:${((n[0] / MW) * 100).toFixed(3)}%;top:${((n[1] / MH) * 100).toFixed(3)}%" aria-label="${p.n}. ${p.k}"><span class="mk-art"><svg viewBox="0 0 100 120" aria-hidden="true">${STOP_ART[p.art]}</svg></span><span class="mk-name">${p.n}</span></button>`; }).join("");
+    mpMarks.innerHTML = PLACES.map((p, i) => { const n = NODES[p.node]; return `<button type="button" class="mk" data-i="${i}" style="left:${((n[0] / MW) * 100).toFixed(3)}%;top:${((n[1] / MH) * 100).toFixed(3)}%" aria-label="${p.name}. ${p.kind}"><span class="mk-art"><svg viewBox="0 0 100 120" aria-hidden="true">${STOP_ART[p.art]}</svg></span><span class="mk-name">${p.name}</span></button>`; }).join("");
   })();
   const mpRoute = $<SVGPathElement>(".mp-route", mpMap), mks = $$<HTMLButtonElement>(".mk", mpMarks);
   function mpPath(from: string, to: string) { // shortest way along the roads
@@ -326,9 +316,11 @@ export function runHaveli(A: HTMLElement): () => void {
   const mpDriveAlong = (to: string, pts: Pt[]): Drive => { let len = 0; const cum = [0]; for (let k = 1; k < pts.length; k++) { len += Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]); cum.push(len); } return { to, end: pts[pts.length - 1], pts, cum, len, t0: performance.now(), dur: mpPace(len) }; };
   const mpCentre = (x: number) => { if (mpFrame.scrollWidth > mpFrame.clientWidth) mpFrame.scrollTo({ left: (x / MW) * mpIn.offsetWidth - mpFrame.clientWidth / 2, behavior: RM ? "auto" : "smooth" }); };
   const mpPark = () => { if (mpDrive) { mpPos = mpDrive.end; mpAt = mpDrive.to; mpDrive = null; mpPut(mpPos[0], mpPos[1]); } }; // a drive cut short finishes at once
+  const mpPls = $$(".mp-pl", mpNote); // the intro, then one block per place, all already in the page
   function mpShow(i: number) {
     const p = PLACES[i];
-    $(".mp-kind", mpNote).textContent = p ? p.k : ""; $("h3", mpNote).textContent = p ? p.n : ""; $(".mp-line", mpNote).textContent = p ? p.t : "I skipped the obvious on purpose. These are the places I go to. Pick one and " + RIDES[ride].go + ", or take the tour.";
+    if (!p) $(".mp-line", mpPls[0]).textContent = mapIntro(RIDES[ride].go);
+    mpPls.forEach((el, k) => (el.hidden = k !== i + 1));
     mpBack.hidden = !p; // the U-turn shows only while a place is open
     mpNote.classList.remove("swap"); void mpNote.offsetWidth; mpNote.classList.add("swap");
   }
@@ -418,11 +410,20 @@ export function runHaveli(A: HTMLElement): () => void {
     const step = (now: number) => { if (!alive) return; const k = clamp((now - t0) / ms), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; scrollTo(0, from + (to - from) * e); if (k < 1) requestAnimationFrame(step); else done?.(); };
     requestAnimationFrame(step);
   }
-  // The address says where you are: ?view=courtyard inside, ?view=terrace on the roof, and plain /haveli out on the street.
-  const urlView = () => new URLSearchParams(location.search).get("view");
+  // The address says where you are: /jaipur on the roof, /haveli?view=courtyard inside, and plain /haveli out on the street.
+  // Coming down from the roof also lands inside on plain /haveli; that history entry keeps { hv: "courtyard" } in its state,
+  // so back, forward and a reload still know you are inside. Older links (/haveli?view=terrace, /haveli#jaipur) mean the roof.
+  const urlView = (): string | null =>
+    location.pathname === "/jaipur" || location.hash === "#jaipur" ? "terrace" : new URLSearchParams(location.search).get("view") ?? history.state?.hv ?? null;
   // A move you make yourself adds a new address to the history, so the back button undoes it. A move made by the back button
   // finds the address already right, and adds nothing.
-  const note = (view: string | null) => { if (urlView() !== view) history.pushState(null, "", view ? "?view=" + view : location.pathname); };
+  const note = (view: string | null, down = false) => {
+    if (urlView() === view) return;
+    if (view === "terrace") history.pushState(null, "", "/jaipur");
+    else if (down) history.pushState({ hv: "courtyard" }, "", "/haveli");
+    else history.pushState(null, "", view ? "/haveli?view=" + view : "/haveli");
+  };
+  const toJaipur = () => { if (location.pathname !== "/jaipur") showJaipur(); }; // an older roof link shows the roof's own address
   // Walk through the door. While the walk plays, scroll input is held so a fast flick cannot skip it.
   const sceneEnd = () => scene.getBoundingClientRect().top + scrollY + scene.offsetHeight - innerHeight;
   let walking: false | "in" | "out" = false;
@@ -466,24 +467,19 @@ export function runHaveli(A: HTMLElement): () => void {
 
   /* Project doors open into rooms: a circle grows from the door you clicked until the room fills the screen. */
   const room = $(".room"), roomCv = $<HTMLCanvasElement>("canvas", room), roomBack = $<HTMLButtonElement>(".room-back", room); let roomFrom: HTMLElement | null = null;
+  const pdoors = $$<HTMLButtonElement>(".pdoor"), roomPls = $$(".room-pl", room), roomLinks = $$(".room-link", room);
   function openRoom(btn: HTMLButtonElement) {
-    const r = btn.getBoundingClientRect(), d = btn.dataset, a = $<HTMLAnchorElement>(".room-link", room); roomFrom = btn;
+    const r = btn.getBoundingClientRect(), d = btn.dataset, i = pdoors.indexOf(btn); roomFrom = btn;
     room.style.setProperty("--rx", r.left + r.width / 2 + "px"); room.style.setProperty("--ry", r.top + r.height / 2 + "px"); room.style.setProperty("--pc", d.pc!);
     try { ART[d.art!](roomCv.getContext("2d")!, 1200, 800); } catch {}
-    $(".room-meta", room).textContent = d.meta!; $("#room-title").textContent = d.name!; $(".room-desc", room).textContent = d.desc!; a.href = d.href!; a.textContent = d.cta!;
-    // The proof for this project, when there is some.
-    const rf = $(".room-facts", room); rf.textContent = "";
-    ([["Role", d.role], ["Built with", d.stack], ["Result", d.result]] as const).forEach(([k, v]) => {
-      if (!v) return; const dt = document.createElement("dt"), dd = document.createElement("dd"); dt.textContent = k; dd.textContent = v; rf.append(dt, dd);
-    });
-    rf.hidden = !rf.children.length;
+    roomPls.forEach((el, k) => (el.hidden = k !== i)); roomLinks.forEach((el, k) => (el.hidden = k !== i)); room.setAttribute("aria-labelledby", "room-title-" + i);
     room.hidden = false; room.getBoundingClientRect(); room.classList.add("open"); root.style.overflow = "hidden"; roomBack.focus({ preventScroll: true });
   }
   function closeRoom() {
     if (room.hidden || !room.classList.contains("open")) return; room.classList.remove("open"); root.style.overflow = "";
     later(() => { room.hidden = true; if (roomFrom) roomFrom.focus({ preventScroll: true }); }, RM ? 0 : 870);
   }
-  $$<HTMLButtonElement>(".pdoor").forEach((b) => b.addEventListener("click", () => openRoom(b), on)); roomBack.addEventListener("click", closeRoom, on);
+  pdoors.forEach((b) => b.addEventListener("click", () => openRoom(b), on)); roomBack.addEventListener("click", closeRoom, on);
   addEventListener("keydown", (e) => { if (e.key === "Escape") closeRoom(); }, on);
 
   function tickA(now: number) {
@@ -515,7 +511,7 @@ export function runHaveli(A: HTMLElement): () => void {
     const ct = court.getBoundingClientRect().top; lans.forEach((l, i) => (l.style.transform = RM ? "" : `translateY(${clamp(-ct * (i ? 0.03 : 0.05), -12, 26).toFixed(1)}px)`)); // a small drift only, so the lanterns stay up in the arches and never cross the text
   }
 
-  /* My Jaipur is a page of its own inside the haveli. It has its own address, /haveli?view=terrace, and the browser's back button leaves it. */
+  /* My Jaipur is a page of its own inside the haveli. It has its own address, /jaipur, and the browser's back button leaves it. */
   let onTerrace = false, busy = false;
   function setTerrace(up: boolean) {
     onTerrace = up; hv.classList.toggle("on-terrace", up); moveSky(up); layoutMap();
@@ -587,7 +583,7 @@ export function runHaveli(A: HTMLElement): () => void {
   // Takes you to wherever the address says. Each move ends by calling it again, so a quick double back press still ends up right.
   function route() {
     const want = urlView();
-    if (want === "terrace") goTerrace(true);
+    if (want === "terrace") { toJaipur(); goTerrace(true); }
     else if (onTerrace) goTerrace(false);
     else if (want === "courtyard") enter();
     else if (inside) stepOut();
@@ -603,8 +599,9 @@ export function runHaveli(A: HTMLElement): () => void {
   A.addEventListener("click", (e) => {
     const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"], a.stairs, a.tr-back'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // a new tab gets the real link
     e.preventDefault();
-    // The stairs and the way down change the address first (their href says to where), then route() climbs.
-    if (a === stairs || a.classList.contains("tr-back")) { note(new URL(a.href).searchParams.get("view")); route(); }
+    // The stairs and the way down change the address first, then route() climbs.
+    if (a === stairs) { note("terrace"); route(); }
+    else if (a.classList.contains("tr-back")) { note("courtyard", true); route(); }
     else goSec(a.getAttribute("href")!.slice(1));
   }, on);
   let rz = 0; addEventListener("resize", () => { clearTimeout(rz); rz = window.setTimeout(() => { layoutA(); layoutMap(); }, 120); }, on);
@@ -623,7 +620,7 @@ export function runHaveli(A: HTMLElement): () => void {
   function frame(now: number) { if (onTerrace) tickTerrace(now); else tickA(now); paintEdge(); raf = requestAnimationFrame(frame); }
   // A link straight to the terrace or the courtyard opens it, with no climb and no walk in.
   layoutA(); const startAt = urlView();
-  if (startAt === "terrace") { setTerrace(true); scrollTo({ top: 0, behavior: "instant" }); }
+  if (startAt === "terrace") { toJaipur(); setTerrace(true); scrollTo({ top: 0, behavior: "instant" }); }
   else if (startAt === "courtyard") { goInside(false); layoutA(); scrollTo({ top: court.getBoundingClientRect().top + scrollY + 2, behavior: "instant" }); }
   raf = requestAnimationFrame(frame);
 

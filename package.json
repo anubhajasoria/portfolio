@@ -8,7 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "css": "node docs/scale-px.js app/haveli/haveli.src.css app/haveli/haveli.css && node docs/scale-px.js components/ViewSwitch.src.css components/ViewSwitch.css"
+    "css": "node docs/scale-px.js \"app/(haveli)/haveli/haveli.src.css\" \"app/(haveli)/haveli/haveli.css\" && node docs/scale-px.js components/ViewSwitch.src.css components/ViewSwitch.css"
   },
   "dependencies": {
     "lenis": "1.1.18",

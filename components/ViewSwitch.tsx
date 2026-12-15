@@ -14,7 +14,7 @@ const VIEWS = [
 ] as const;
 
 export default function ViewSwitch() {
-  const pathname = usePathname();
+  const at = usePathname(), pathname = at === "/jaipur" ? "/haveli" : at; // /jaipur is the haveli's terrace, so the switch reads it as the Walking tour
   const router = useRouter();
   const leaves = useRef<HTMLDivElement>(null);
   const pending = useRef<string | null>(null);

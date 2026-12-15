@@ -1,5 +1,5 @@
 /* Shared by both views. Each view brings its own styles:
-   components/resume/resume.css (scoped to .rv) and app/haveli/haveli.css (scoped to #view-haveli). */
+   components/resume/resume.css (scoped to .rv) and app/(haveli)/haveli/haveli.css (scoped to #view-haveli). */
 *,*::before,*::after{box-sizing:border-box;}
 *{margin:0;}
 ul,ol{list-style:none;padding:0;}

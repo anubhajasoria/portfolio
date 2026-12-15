@@ -7,7 +7,7 @@ import { reducedMotion } from "@/lib/motion";
 import { SITE } from "@/lib/data";
 
 // Knock on the door: the haveli's contact form, ported from docs/haveli-prototype.html.
-// It sends through the same hook as the main site's ContactModal. Styles live in app/haveli/haveli.src.css.
+// It sends through the same hook as the main site's ContactModal. Styles live in app/(haveli)/haveli/haveli.src.css.
 
 export type BellKind = "bell" | "call";
 

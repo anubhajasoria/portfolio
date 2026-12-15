@@ -1,20 +1,43 @@
 // The haveli's markup, copied from docs/haveli-reference.html (lines 306-429).
 // It stays an HTML string on purpose: the ported script in HaveliView.tsx drives
 // this DOM directly, exactly as in the prototype, and React never re-renders it.
-// Only the doors, the role cards and the contact links are built from lib/data.ts.
-import { PROGRAMS, PROJECTS, SITE } from "@/lib/data";
+// Only the doors, the rooms behind them, the role cards, the places on the map and the contact links are built from lib/data.ts.
+// The text a click shows is already in the page, hidden until it is picked, so search engines and the first paint get it too.
+import { JAIPUR_PLACES, PROGRAMS, PROJECTS, SITE } from "@/lib/data";
 import { lookFor, projectHref } from "./art";
 
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-const doors = PROJECTS.map((p) => {
-  const look = lookFor(p.name);
-  const name = esc(p.name);
-  const meta = esc([p.category, p.status].filter(Boolean).map((t) => t + ".").join(" "));
-  const href = esc(projectHref(p));
-  return `<div><button type="button" class="pdoor" style="--pc:${look.pc}" aria-label="Open ${name}" data-pc="${look.pc}" data-art="${look.art}" data-name="${name}" data-meta="${meta}" data-desc="${esc(p.desc)}" data-href="${href}" data-cta="${esc(look.cta)}" data-role="${esc(p.role ?? "")}" data-stack="${esc(p.stack ?? "")}" data-result="${esc(p.result ?? "")}"><canvas data-art="${look.art}" width="360" height="600"></canvas><i class="pdL"></i><i class="pdR"></i></button><p class="pd-name">${name}</p><p class="pd-meta">${meta}</p></div>`;
+const projects = PROJECTS.map((p) => ({
+  p,
+  look: lookFor(p.name),
+  name: esc(p.name),
+  meta: esc([p.category, p.status].filter(Boolean).map((t) => t + ".").join(" ")),
+  href: esc(projectHref(p)),
+}));
+
+// The door only carries its colour and its painting; the room's words are in the room below.
+const doors = projects.map(({ look, name, meta }) => {
+  return `<div><button type="button" class="pdoor" style="--pc:${look.pc}" aria-label="Open ${name}" data-pc="${look.pc}" data-art="${look.art}"><canvas data-art="${look.art}" width="360" height="600" role="img" aria-label="The painting on the ${name} door"></canvas><i class="pdL"></i><i class="pdR"></i></button><p class="pd-name">${name}</p><p class="pd-meta">${meta}</p></div>`;
 }).join("");
+
+// One room per door, all hidden; opening a door shows its room. The proof (role, stack, result) shows when there is some.
+const rooms = projects.map(({ p, name, meta }, i) => {
+  const facts = ([["Role", p.role], ["Built with", p.stack], ["Result", p.result]] as const)
+    .filter(([, v]) => v).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v!)}</dd>`).join("");
+  return `<div class="room-pl" hidden><p class="room-meta">${meta}</p><h2 id="room-title-${i}">${name}</h2><p class="room-desc">${esc(p.desc)}</p><dl class="room-facts"${facts ? "" : " hidden"}>${facts}</dl></div>`;
+}).join("");
+const roomLinks = projects.map(({ look, href }) => `<a class="hv-btn gold room-link" href="${href}" target="_blank" rel="noopener" hidden>${esc(look.cta)}</a>`).join("");
+
+// The words on the map's plate before a place is picked. It names the ride, so the script rewrites it when the ride changes;
+// the page starts with the auto, the script's default ride.
+export const mapIntro = (go: string) => `I skipped the obvious on purpose. These are the places I go to. Pick one and ${go}, or take the tour.`;
+// The haveli is one page at /haveli and its terrace is a page of its own at /jaipur. Each page has one main heading (h1):
+// the name on /haveli, the map's title on /jaipur. The headings under the map's title step down with it.
+type Page = "haveli" | "jaipur";
+const places = (sub: string) => JAIPUR_PLACES.map((p) =>
+  `<div class="mp-pl" hidden><p class="mp-kind">${esc(p.kind)}</p><${sub} class="mp-pn">${esc(p.name)}</${sub}><p class="mp-line">${esc(p.line)}</p></div>`).join("");
 
 // The picture wall hangs the oldest role on the left, so PROGRAMS (newest first) is reversed.
 const oldestFirst = [...PROGRAMS].reverse();
@@ -42,9 +65,11 @@ const roles = oldestFirst
   )
   .join("");
 
-export const HAVELI_MARKUP = `<div class="hv">
+export const haveliMarkup = (page: Page) => {
+  const [nameTag, mapTag, subTag] = page === "jaipur" ? ["p", "h1", "h2"] : ["h1", "h2", "h3"];
+  return `<div class="hv">
 <section class="hv-scene"><div class="hv-pin">
-<div class="l l-sky"><canvas class="stars" width="1200" height="420"></canvas><i class="sun"></i><svg class="moon" viewBox="-50 -50 100 100" aria-hidden="true"><circle class="moon-dark" r="50"/><path class="moon-lit"/></svg><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i><i class="cloud c4"></i>
+<div class="l l-sky"><canvas class="stars" width="1200" height="420" aria-hidden="true"></canvas><i class="sun"></i><svg class="moon" viewBox="-50 -50 100 100" aria-hidden="true"><circle class="moon-dark" r="50"/><path class="moon-lit"/></svg><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i><i class="cloud c4"></i>
 <svg class="kite" style="left:18%;top:8vh" viewBox="0 0 44 70" aria-hidden="true"><path d="M22 2L40 24L22 46L4 24Z" fill="#D0352B"/><path d="M22 2V46M4 24H40" stroke="#FFF4E4" stroke-width="1.5"/><path d="M22 46Q30 56 20 68" fill="none" stroke="#1E2A5A" stroke-width="1.5"/></svg>
 <svg class="kite" style="left:36%;top:4vh;width:calc(32*var(--u))" viewBox="0 0 44 70" aria-hidden="true"><path d="M22 2L40 24L22 46L4 24Z" fill="#1E2A5A"/><path d="M22 2V46M4 24H40" stroke="#F3B33D" stroke-width="1.5"/><path d="M22 46Q14 56 24 68" fill="none" stroke="#1E2A5A" stroke-width="1.5"/></svg>
 <svg class="kite" style="left:82%;top:15vh;width:calc(36*var(--u))" viewBox="0 0 44 70" aria-hidden="true"><path d="M22 2L40 24L22 46L4 24Z" fill="#F3B33D"/><path d="M22 2V46M4 24H40" stroke="#D0352B" stroke-width="1.5"/><path d="M22 46Q30 56 20 68" fill="none" stroke="#1E2A5A" stroke-width="1.5"/></svg>
@@ -55,7 +80,7 @@ export const HAVELI_MARKUP = `<div class="hv">
 <div class="hv-nav"><div class="hv-id"><span class="now-time">Jaipur</span><button type="button" class="now-w" aria-label="Weather. Press to preview another kind of weather.">Clear</button><button type="button" class="now-reset" hidden>Back to now</button></div><nav aria-label="Sections"><a href="#how">How I work</a><a href="#exp">Experience</a><a href="#work">Work</a><a href="#contact">Contact</a></nav></div>
 <div class="hero-copy">
 <p style="font-weight:500">Full stack developer and team lead, Jaipur</p>
-<h1>Anubha Jasoria</h1>
+<${nameTag} class="hero-name">Anubha Jasoria</${nameTag}>
 <p class="lede">I take an idea from blank canvas to a live, polished product in React, React Native, Next.js and Firebase.</p>
 <div class="hero-cta"><button type="button" class="hv-btn gold enter">Come in</button><button type="button" class="hv-btn" data-bell="bell">Knock on the door</button></div>
 </div>
@@ -105,7 +130,7 @@ export const HAVELI_MARKUP = `<div class="hv">
 <a href="#work"><b>The five doors</b><span>What I've built</span></a>
 <a href="#contact"><b>The gate</b><span>Get in touch</span></a>
 </nav>
-<a class="gdoor stairs" href="?view=terrace" aria-label="Go to the terrace, my Jaipur"><span class="gd-arch"><svg class="st-art" viewBox="0 0 200 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+<a class="gdoor stairs" href="/jaipur" aria-label="Go to the terrace, my Jaipur"><span class="gd-arch"><svg class="st-art" viewBox="0 0 200 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
 <defs><linearGradient id="stSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky-a)"/><stop offset="1" stop-color="var(--sky-b)"/></linearGradient></defs>
 <rect class="st-hall" width="200" height="440"/>
 <path class="st-door" d="M150 184V144a22 22 0 0 1 44 0V184Z" fill="url(#stSky)"/><circle cx="181" cy="141" r="4.5" fill="#FFE9A8"/><path class="st-kite" d="M163 144l4 6l-4 6l-4-6z" fill="#D0314B"/>
@@ -122,7 +147,7 @@ export const HAVELI_MARKUP = `<div class="hv">
 <div class="cab-crown"><i></i></div>
 <div class="cab-top gem-card" role="tabpanel"><i class="cab-lamp"></i>
 <div class="gem-stage"><span class="gem-big"></span><i class="gem-stand"></i></div>
-<div class="tag-wrap"><div class="gem-tag"><h3></h3><p></p></div></div>
+<div class="tag-wrap"><div class="gem-tag"><h3>Relentless finisher</h3><p>I stay with a problem until it works. If it ships, it ships polished.</p></div></div>
 </div>
 <div class="cab-shelf"></div>
 <div class="case"><div class="gems" role="tablist" aria-label="Six facets of how I work">
@@ -164,17 +189,17 @@ export const HAVELI_MARKUP = `<div class="hv">
 </div></section>
 
 <section class="hv-terrace" data-sec="terrace">
-<div class="tr-sky"><div class="tr-sky-clip"></div><div class="tr-bar"><a class="tr-back" href="?view=courtyard">↓ Down to the courtyard</a></div></div>
+<div class="tr-sky"><div class="tr-sky-clip"></div><div class="tr-bar"><a class="tr-back" href="/haveli?view=courtyard">↓ Down to the courtyard</a></div></div>
 <div class="mp-box">
 <div class="mp-frame"><div class="mp-in">
 <svg class="mp-map" viewBox="0 0 1500 640" aria-hidden="true" focusable="false"></svg>
 <div class="mp-marks"></div>
 <svg class="mp-top" viewBox="0 0 1500 640" aria-hidden="true" focusable="false"><g class="mp-auto"><g class="mp-auto-in"><g transform="scale(.78)"><circle cx="-15" cy="14" r="6.5" fill="#1E2A5A"/><circle cx="15" cy="14" r="6.5" fill="#1E2A5A"/><path d="M-24 12V0q0-4 4-4H18l8 8v8z" fill="#1F7A55"/><path d="M-24 -4v-10q0-6 6-6H10q6 0 9 6l5 10z" fill="#F3B33D"/><path d="M2 -16h8q3 0 5 4l3 6H2z" fill="#CFE6F5"/><circle cx="25" cy="6" r="2.5" fill="#FFF4E4"/><circle cx="-15" cy="14" r="2" fill="#FFF4E4"/><circle cx="15" cy="14" r="2" fill="#FFF4E4"/></g></g></g></svg>
 </div></div>
-<div class="mp-tip"><div class="mp-head"><h2 class="mp-title">My Jaipur</h2><div class="mp-ride" role="radiogroup" aria-labelledby="mp-ride-lab"><span class="mp-ride-lab" id="mp-ride-lab">Choose your ride</span><span class="mp-ride-opts"></span></div></div><div class="mp-note" aria-live="polite"><p class="mp-kind"></p><h3></h3><p class="mp-line"></p></div><div class="mp-acts"><button type="button" class="mp-tour" aria-pressed="false">Take the tour</button><button type="button" class="mp-back" aria-label="U-turn. Back to the start of the map" title="Back to the start" hidden><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4.5 14V6.5a3.25 3.25 0 0 1 6.5 0v4M8.4 8.2l2.6 2.7 2.6-2.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>U-turn</button></div></div>
+<div class="mp-tip"><div class="mp-head"><${mapTag} class="mp-title">My Jaipur</${mapTag}><div class="mp-ride" role="radiogroup" aria-labelledby="mp-ride-lab"><span class="mp-ride-lab" id="mp-ride-lab">Choose your ride</span><span class="mp-ride-opts"></span></div></div><div class="mp-note" aria-live="polite"><div class="mp-pl"><p class="mp-line">${mapIntro("the auto drives you there")}</p></div>${places(subTag)}</div><div class="mp-acts"><button type="button" class="mp-tour" aria-pressed="false">Take the tour</button><button type="button" class="mp-back" aria-label="U-turn. Back to the start of the map" title="Back to the start" hidden><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4.5 14V6.5a3.25 3.25 0 0 1 6.5 0v4M8.4 8.2l2.6 2.7 2.6-2.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>U-turn</button></div></div>
 </div>
 <div class="hv-wrap">
-<div class="tr-ask"><div><h3>Coming to Jaipur?</h3><p>Tell me when, and I will tell you where to go, where to eat, what to skip and when to go.</p></div><a class="hv-btn gold" href="mailto:${esc(SITE.email)}?subject=Coming%20to%20Jaipur">Tell me when</a></div>
+<div class="tr-ask"><div><${subTag} class="tr-ask-h">Coming to Jaipur?</${subTag}><p>Tell me when, and I will tell you where to go, where to eat, what to skip and when to go.</p></div><a class="hv-btn gold" href="mailto:${esc(SITE.email)}?subject=Coming%20to%20Jaipur">Tell me when</a></div>
 </div>
 <svg class="tr-rail" aria-hidden="true" focusable="false"><defs>
 <pattern id="trBal" width="26" height="92" patternUnits="userSpaceOnUse"><path class="rl-bal" d="M7 0H19V5H16V12C22 22 22 44 16 62H18V67H16.5C19 73 19 79 16.5 84H20V92H6V84H9.5C7 79 7 73 9.5 67H8V62H10C4 44 4 22 10 12V5H7Z"/></pattern>
@@ -199,10 +224,11 @@ export const HAVELI_MARKUP = `<div class="hv">
 </div>
 </section>
 
-<div class="room" role="dialog" aria-modal="true" aria-labelledby="room-title" hidden>
+<div class="room" role="dialog" aria-modal="true" aria-labelledby="room-title-0" hidden>
 <canvas width="1200" height="800" aria-hidden="true"></canvas>
-<div class="room-in"><p class="room-meta"></p><h2 id="room-title"></h2><p class="room-desc"></p><dl class="room-facts"></dl>
-<div class="room-act"><a class="hv-btn gold room-link" target="_blank" rel="noopener"></a><button type="button" class="hv-btn room-back">Step back out</button></div></div>
+<div class="room-in">${rooms}
+<div class="room-act">${roomLinks}<button type="button" class="hv-btn room-back">Step back out</button></div></div>
 </div>
 </div>
 <div class="climb" aria-hidden="true"><div class="cl-door"></div><div class="cl-air"><div class="cl-stars"></div><i class="cl-shoot"></i><i class="cl-bird" style="--d:0s;--y:46%;--x:0vw;--z:1"></i><i class="cl-bird" style="--d:0.06s;--y:38%;--x:-5vw;--z:0.8"></i><i class="cl-bird" style="--d:0.1s;--y:54%;--x:-7vw;--z:0.9"></i><i class="cl-bird" style="--d:0.16s;--y:44%;--x:-12vw;--z:0.7"></i><i class="cl-bird" style="--d:0.2s;--y:60%;--x:-15vw;--z:0.8"></i><i class="cl-bird" style="--d:0.26s;--y:34%;--x:-18vw;--z:0.6"></i><i class="cl-bird" style="--d:0.32s;--y:50%;--x:-22vw;--z:0.7"></i></div></div>`;
+};
