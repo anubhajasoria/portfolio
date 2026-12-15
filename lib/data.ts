@@ -45,6 +45,10 @@ export const PAGES = {
   },
 } as const;
 
+// The ten skills named in the structured data (lib/seo.ts), the ones the jobs and projects below
+// lean on most. Each is in SKILLS below or, for Next.js, in the Resume page's projects.
+export const KNOWS_ABOUT = ["React", "React Native", "TypeScript", "JavaScript", "Next.js", "Firebase", "Node.js", "Tailwind CSS", "React Query", "Stripe"];
+
 // Experience, newest first. Titles, dates, places and points are copied from the PDF
 // résumé (public/Anubha-Jasoria-Resume.pdf): the Resume page lists them as they are there.
 // desc is the one-paragraph version on the haveli's role cards. plate is the short
