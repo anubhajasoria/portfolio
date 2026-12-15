@@ -141,17 +141,19 @@ export const ABOUT = {
 } as const;
 
 // Experience — numbered rows (résumé work history).
+// plate and fact are the brass plate under each frame on the haveli's picture wall: a short company name and one real fact from that job.
 export const PROGRAMS = [
-  { idx: "01", name: "Team Lead · Full Stack Developer", company: "Vyral LLC (USA · Remote)", when: "Aug 2024–Present", desc: "Promoted to team lead within a year; lead 6 engineers on a 14-person team building “Let’s Hang”, an events app in React, React Native & Firebase. Sped up event creation with request batching and caching — events grew from 2–3 a week to 1–2 a day.", href: "#experience" },
-  { idx: "02", name: "Frontend Developer → Team Lead", company: "Quantum Dynamics Corp (France · Remote)", when: "Feb 2023–May 2024", desc: "Promoted to team lead within 6 months; managed an 8–10 person team building Tirpost and Bansira (payments & banking, web + mobile) in React & React Native.", href: "#experience" },
-  { idx: "03", name: "Frontend Developer", company: "Innovana Thinklabs (Jaipur, Rajasthan, India)", when: "Feb 2022–Feb 2023", desc: "Sole frontend developer on a 6-person team; built the UI and API integrations for “Anytime Earn” and “Pixie Job” across web and mobile in React & React Native.", href: "#experience" },
-  { idx: "04", name: "Coding Instructor", company: "Cuemath (Global · Remote)", when: "Feb 2021–Feb 2022", desc: "The deliberate pivot from operations into engineering: taught JavaScript and Python to international students through COVID while retraining in frontend development; rated in the top 10% of teachers across Cuemath’s workforce.", href: "#experience" },
-  { idx: "05", name: "Operations Executive", company: "Infosys (Pune)", when: "Jan 2018–Jun 2019", desc: "Wrote Python automation scripts with the QA team for quality-assurance testing.", href: "#experience" },
+  { idx: "01", name: "Team Lead · Full Stack Developer", company: "Vyral LLC (USA · Remote)", when: "Aug 2024–Present", desc: "Promoted to team lead within a year; lead 6 engineers on a 14-person team building “Let’s Hang”, an events app in React, React Native & Firebase. Sped up event creation with request batching and caching — events grew from 2–3 a week to 1–2 a day.", href: "#experience", plate: "Vyral", fact: "2 a week to 2 a day" },
+  { idx: "02", name: "Frontend Developer → Team Lead", company: "Quantum Dynamics Corp (France · Remote)", when: "Feb 2023–May 2024", desc: "Promoted to team lead within 6 months; managed an 8–10 person team building Tirpost and Bansira (payments & banking, web + mobile) in React & React Native.", href: "#experience", plate: "Quantum Dynamics", fact: "Team lead in 6 months" },
+  { idx: "03", name: "Frontend Developer", company: "Innovana Thinklabs (Jaipur, Rajasthan, India)", when: "Feb 2022–Feb 2023", desc: "Sole frontend developer on a 6-person team; built the UI and API integrations for “Anytime Earn” and “Pixie Job” across web and mobile in React & React Native.", href: "#experience", plate: "Innovana Thinklabs", fact: "Sole frontend dev, team of 6" },
+  { idx: "04", name: "Coding Instructor", company: "Cuemath (Global · Remote)", when: "Feb 2021–Feb 2022", desc: "The deliberate pivot from operations into engineering: taught JavaScript and Python to international students through COVID while retraining in frontend development; rated in the top 10% of teachers across Cuemath’s workforce.", href: "#experience", plate: "Cuemath", fact: "Top 10% of teachers" },
+  { idx: "05", name: "Operations Executive", company: "Infosys (Pune)", when: "Jan 2018–Jun 2019", desc: "Wrote Python automation scripts with the QA team for quality-assurance testing.", href: "#experience", plate: "Infosys", fact: "Python test scripts" },
 ] as const;
 
-// Selected Work — full project list.
-// `tags` doubles as the tech stack. `role` and `result` are optional: a card
-// shows each one only when it has a value.
+// Selected Work — full project list. The haveli builds one door per project, in
+// this order, and its room line reads "category. status." — so keep both in that
+// shape. `tags` are the stack chips on the Resume cards; `stack`, `role` and
+// `result` are the room's facts. Each one shows only when it has a value.
 export type Project = {
   name: string;
   category: string;
@@ -163,66 +165,81 @@ export type Project = {
   img: string;
   alt: string;
   role?: string;
+  stack?: string;
   result?: string;
 };
 
 export const PROJECTS: Project[] = [
   {
+    name: "Let's Hang",
+    category: "Events app, web and mobile",
+    status: "Live",
+    desc: "A social events app for web and mobile.",
+    tags: ["React", "React Native", "Firebase"],
+    url: "https://letshang.co/",
+    repo: "",
+    img: "/images/letshang.svg",
+    alt: "Let's Hang — a calendar of dots that fills up from top to bottom",
+    role: "Team lead and full stack developer, leading 6 engineers",
+    stack: "React, React Native, Firebase",
+    result: "Events grew from 2 or 3 a week to 1 or 2 a day",
+  },
+  {
     name: "Qualix IT Solutions",
-    category: "E-commerce · Web",
+    category: "E-commerce, web",
     status: "In progress",
-    desc: "A custom PC builder and IT solutions storefront — gaming rigs, workstations, and enterprise systems, plus consultations and custom-quote booking.",
+    desc: "A full online store for computer hardware and accessories, built for a client.",
     tags: ["Next.js", "React", "TypeScript", "Firebase"],
     url: "https://qit-be--qualixit-website.asia-east1.hosted.app/",
     repo: "",
     img: "/images/qualixit.jpg",
     alt: "Qualix IT Solutions custom PC builder website",
-  },
-  {
-    name: "Match & Set",
-    category: "Game · Web",
-    status: "In progress",
-    desc: "An original five-in-a-row card-and-board game — play a card, drop a chip, race to build lines of five. Architected so accounts and online multiplayer can be added without a rewrite.",
-    tags: ["React", "TypeScript", "Vite", "Vitest"],
-    url: "",
-    repo: "https://github.com/anubhajasoria/match-and-set",
-    img: "/images/match-and-set.jpg",
-    alt: "Match & Set card-and-board game",
+    role: "Freelance developer for the client. I designed and built the storefront, the admin dashboard and the backend",
+    stack: "Next.js 14, React Query and Tailwind CSS, with Firebase Cloud Functions, Firestore and Razorpay payments",
+    result: "The client runs the whole shop without a developer. One dashboard handles sales, inventory and listings, the catalog uploads in bulk from a spreadsheet, and there is no limit on products",
   },
   {
     name: "Bollywood Mehfil",
-    category: "Game · Web",
+    category: "Game, web",
     status: "Live",
-    desc: "A pass-and-play Bollywood music party game for 2–8 players — 348 sing-and-name prompt cards across 12 themed categories and 21 artist decks, with a turn timer, three scoring modes and a light/dark theme.",
+    desc: "A new take on antakshari that I built to play with my family every day. It brings two generations to one table.",
     tags: ["React 19", "TypeScript", "Vite", "Tailwind"],
     url: "https://bollywood-mehfil.vercel.app/",
     repo: "https://github.com/anubhajasoria/bollywood-mehfil",
     img: "/images/bollywood-mehfil.jpg",
     alt: "Bollywood Mehfil musical card game",
+    role: "Designed and built it alone",
+    stack: "React 19, TypeScript, Vite and Tailwind CSS, hosted on Vercel",
+    result: "348 prompt cards across 12 categories and 21 artists, from 70s legends to today's stars. For 2 to 8 players",
   },
   {
     name: "Cartographia",
     category: "Game",
     status: "In progress",
-    desc: "A map-based geography exploration game with live multiplayer, rendered with D3 on real map data.",
+    desc: "Can you name every country on Earth? Type country names and watch the world map fill in. The idea came from an episode of Friends, and I set myself the challenge of building it.",
     tags: ["React", "D3", "Firebase", "Tailwind"],
     url: "",
     repo: "https://github.com/anubhajasoria/cartographia",
     img: "/images/cartographia.jpg",
     alt: "Cartographia — glowing wireframe world map with connected location pins",
+    role: "Designed and built it alone",
+    stack: "React 19, D3 and Tailwind CSS, with Firebase for live rooms",
+    result: "Friends join a room with a code and race in real time with live scores. It has hints, difficulty levels, a leaderboard, and a challenge mode that ends the round when you switch tabs",
   },
   {
-    name: "Silica Sand & Quartz Trading",
-    category: "Business · Web",
-    status: "",
-    desc: "A business information website for a silica sand and quartz trading company.",
-    tags: [],
+    name: "Match & Set",
+    category: "Game, web",
+    status: "In progress",
+    desc: "A five in a row card and board game for the browser. My siblings and cousins all live in different cities, and I am building it so we can play our favourite game together.",
+    tags: ["React", "TypeScript", "Vite", "Vitest"],
     url: "",
-    repo: "",
-    img: "/images/silica.jpg",
-    alt: "Silica sand pouring past raw quartz crystals",
+    repo: "https://github.com/anubhajasoria/match-and-set",
+    img: "/images/match-and-set.jpg",
+    alt: "Match & Set card-and-board game",
+    role: "Designed and built it alone",
+    stack: "React 18, TypeScript and Vite, with the rules engine tested in Vitest",
+    result: "Playable today against a computer opponent. The rules live apart from the screen, so online play for the family is the next step",
   },
- 
 ];
 
 // Stats band.
