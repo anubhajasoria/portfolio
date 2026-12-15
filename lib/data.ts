@@ -13,23 +13,37 @@ export const SITE = {
   linkedin: "https://www.linkedin.com/in/anubha-jasoria/",
   github: "https://github.com/anubhajasoria",
   resumeUrl: "/Anubha-Jasoria-Resume.pdf",
-
-  // SEO copy — shown to search engines and link previews, not on the page.
-  seoDescription:
-    "Anubha Jasoria is a full stack developer with 4+ years of experience building production web and mobile apps with React, React Native, Next.js, TypeScript and Firebase. Open to freelance projects and full-time roles.",
-  seoKeywords: [
-    "Anubha Jasoria",
-    "full stack developer",
-    "freelance web developer India",
-    "React developer",
-    "React Native developer",
-    "Next.js developer",
-    "TypeScript",
-    "Firebase",
-    "frontend developer portfolio",
-  ],
-
 };
+
+// The three pages search engines and link previews see. Shown in the browser tab and in
+// previews, never on the page itself. The head tags, the sitemap, the structured data,
+// the tab text the haveli sets when you climb to the terrace, and llms.txt all read
+// from here. image is the link-preview picture (1200 by 630).
+const OG_IMAGE = { url: "/og.png", alt: `${SITE.name} — ${SITE.role} portfolio` };
+export const PAGES = {
+  home: {
+    path: "/",
+    title: `${SITE.name} — ${SITE.role} | React, React Native & Next.js`,
+    ogTitle: `${SITE.name} — ${SITE.role}`,
+    description:
+      "Full stack developer in Jaipur, India. 4+ years building web and mobile apps in React, React Native, Next.js and Firebase. Open to freelance and full-time work.",
+    image: OG_IMAGE,
+  },
+  haveli: {
+    path: "/haveli",
+    title: "Anubha Jasoria | Portfolio built as a Jaipur haveli",
+    description:
+      "A portfolio you walk through like a haveli in Jaipur. I am a full stack developer and team lead building web and mobile apps in React, Next.js and Firebase.",
+    image: OG_IMAGE,
+  },
+  jaipur: {
+    path: "/jaipur",
+    title: "My Jaipur by Anubha Jasoria | A resident's map of the city",
+    description:
+      "I skipped the obvious on purpose. These are the places I go to in Jaipur. Coming to Jaipur? Tell me when, and I will tell you where to go, eat and what to skip.",
+    image: OG_IMAGE,
+  },
+} as const;
 
 // Experience, newest first. Titles, dates, places and points are copied from the PDF
 // résumé (public/Anubha-Jasoria-Resume.pdf): the Resume page lists them as they are there.

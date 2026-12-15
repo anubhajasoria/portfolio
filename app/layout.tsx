@@ -3,42 +3,13 @@ import "./globals.css";
 import { SITE, SKILLS } from "@/lib/data";
 import ViewSwitch from "@/components/ViewSwitch";
 
+// Only what every page shares. Each page brings its own title, description, canonical
+// address, robots rule and link preview (lib/seo.ts), so the 404 page gets none of
+// them and keeps only the noindex Next gives it.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: {
-    default: `${SITE.name} — ${SITE.role} | React, React Native & Next.js`,
-    template: `%s — ${SITE.name}`,
-  },
-  description: SITE.seoDescription,
-  keywords: [...SITE.seoKeywords],
   authors: [{ name: SITE.name, url: SITE.url }],
   creator: SITE.name,
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    url: SITE.url,
-    siteName: SITE.name,
-    title: `${SITE.name} — ${SITE.role}`,
-    description: SITE.seoDescription,
-    locale: "en_US",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: `${SITE.name} — ${SITE.role} portfolio` }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${SITE.name} — ${SITE.role}`,
-    description: SITE.seoDescription,
-    images: ["/og.png"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
 };
 
 // Structured data: tells Google exactly who this site is about, so searches for
