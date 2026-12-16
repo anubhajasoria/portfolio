@@ -125,7 +125,7 @@ export function runHaveli(A: HTMLElement, showJaipur: () => void): () => void {
     const hh = Math.floor(m / 60), t12 = ((hh + 11) % 12) + 1 + ":" + String(m % 60).padStart(2, "0") + (hh < 12 ? " am" : " pm");
     lamp.setAttribute("aria-label", "Lamp chain. Pull it for " + PNAME[PH[(PH.indexOf(ph) + 1) % 4]] + ".");
     nowTime.textContent = tOver ? "Showing: " + PNAME[ph] : (USE_VISITOR_TIME ? "Your time: " : "Jaipur, ") + t12;
-    const w = wOver || wNow; hv.dataset.w = w; nowW.innerHTML = WN[w] + (wOver || wLive ? "" : "<i>, usual for the season</i>"); nowReset.hidden = !(tOver || wOver);
+    const w = wOver || wNow; hv.dataset.w = w; nowW.innerHTML = WN[w] + (wOver || wLive ? "" : "<i>, usual for the season</i>"); nowW.setAttribute("aria-label", nowW.textContent + ". Press to preview another kind of weather."); nowReset.hidden = !(tOver || wOver);
   }
   (() => { const { m, mo } = clock(); wNow = mo >= 6 && mo <= 8 ? "rain" : mo === 5 ? "clouds" : (mo === 11 || mo === 0) && m > 300 && m < 540 ? "mist" : "clear"; })();
   fetch("https://api.open-meteo.com/v1/forecast?latitude=26.91&longitude=75.79&current=weather_code", { signal: ac.signal })
