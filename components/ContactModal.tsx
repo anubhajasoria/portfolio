@@ -88,7 +88,7 @@ export default function ContactModal({ open: modalOpen, onClose: closeModal }: {
   if (!mounted) return null;
 
   return createPortal(
-    <div className={`modal ${modalOpen ? "open" : ""}`} aria-hidden={!modalOpen}>
+    <div className={`modal ${modalOpen ? "open" : ""}`} aria-hidden={!modalOpen} inert={!modalOpen}>
       <div className="modal-backdrop" ref={backdropRef} onClick={closeModal} />
       <div className="modal-panel" role="dialog" aria-modal="true" aria-label="Get in touch" ref={panelRef}>
         <div className="modal-head">
