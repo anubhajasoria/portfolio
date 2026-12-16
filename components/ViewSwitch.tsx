@@ -41,15 +41,23 @@ export default function ViewSwitch() {
     }, 160);
   }, [pathname]);
 
+  // Each view opens at its top: the haveli on the street. The switch scrolls there itself and tells Next.js not to.
+  // Next's own scroll looks for the new page's first visible element, and the haveli page has none of its own
+  // (the house is in the shared layout), so it scrolled to a hidden element at the bottom, and the house walked you in.
+  const swap = (href: string) => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+    router.push(href, { scroll: false });
+  };
+
   const go = (href: string) => {
     if (href === pathname || pending.current) return;
-    if (reducedMotion()) return router.push(href);
+    if (reducedMotion()) return swap(href);
     const el = leaves.current!;
     pending.current = href;
     el.classList.add("on");
     el.getBoundingClientRect();
     el.classList.add("shut");
-    later(() => router.push(href), 480);
+    later(() => swap(href), 480);
   };
 
   if (!VIEWS.some((v) => v.href === pathname) && !pending.current) return null;
