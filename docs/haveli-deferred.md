@@ -113,7 +113,7 @@ Done on 16 December 2026. Kept here as a record.
 - Fonts: the site now serves its own copy of the two fonts, under the same names (Option B, not `next/font`). Nothing goes to Google. The look and the loading flash are unchanged.
 - Accessibility: 100 on all three pages.
 - Result: the right font shows sooner and nothing shifts as fonts arrive. The Lighthouse mobile score did not improve. My Jaipur reads 88, with its main content at about 3.6 s in the simulated test and about 1.6 s in the applied test.
-- One known pixel: on the terrace at 1920 wide, one pixel at the right edge of the skyline shades differently from run to run. The same shot already varied between two runs before any change. Accepted as drawing noise.
+- One known pixel: on the terrace at 1920 wide, one pixel at the right edge of the skyline shades slightly differently since the font change, in every run. The layout is identical to a thousandth of a pixel, so it is how Chrome draws that edge, not a shift. Accepted as drawing noise.
 
 ## 4. My Jaipur: show the terrace without waiting for the script
 
