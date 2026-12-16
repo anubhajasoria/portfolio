@@ -38,9 +38,9 @@ export const PAGES = {
   },
   jaipur: {
     path: "/jaipur",
-    title: "My Jaipur by Anubha Jasoria | A resident's map of the city",
+    title: "Offbeat Jaipur by a local | Places, food and things to do",
     description:
-      "I skipped the obvious on purpose. These are the places I go to in Jaipur. Coming to Jaipur? Tell me when, and I will tell you where to go, eat and what to skip.",
+      "A Jaipur resident picks the places worth your time: food, cafes, temples, a morning hike and a leopard safari. Coming to Jaipur? Tell me when and I will plan it.",
     image: OG_IMAGE,
   },
 } as const;
