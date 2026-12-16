@@ -1,0 +1,78 @@
+/* The Resume page's contact form ("Get in touch"). It wears the haveli bell form's
+   look (app/(haveli)/haveli/haveli.src.css, .bell-card), so both views' contact forms match:
+   a navy card with a gold edge, cream fields, a gold button, the Rozha One heading.
+   Everything is scoped to .modal, so none of it reaches the resume or the haveli. */
+
+/* The old adaptive rem grid. The form is sized in rem; the resume and the haveli use no rem, so this changes nothing there. */
+html{font-size:16px;}
+@media (max-width:1920px){ html{font-size:0.833333vw;} }
+@media (max-width:1440px){ html{font-size:1.111111vw;} }
+@media (max-width:1024px){ html{font-size:1.5625vw;} }
+@media (max-width:640px){ html{font-size:4.444444vw;} }
+html.locked{position:relative;overflow:hidden;height:100%;}
+
+.modal{
+  --navy:#1E2A5A; --night:#0A0E24; --gold:#F3B33D; --gold-hi:#F5C25E;
+  --cream:#FFF4E4; --cream-soft:#F6DCCB; --edge:rgba(255,244,228,.45); --hint:#7C7890; --error:#FFB4A8;
+  --radius-pill:62.5rem;
+  font-family:"Hanken Grotesk",system-ui,sans-serif;font-weight:400;line-height:1.5;
+}
+.modal :focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+
+/* reveal primitive used by the heading */
+.modal .clip-line{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:0.14em;}
+.modal .clip-line>span{display:inline-block;transform:translateY(115%);opacity:0;will-change:transform,opacity;}
+.modal .stack.in .clip-line>span{transform:translateY(0);opacity:1;}
+.modal .stack{display:block;}
+
+.modal .eyebrow{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.75rem;font-weight:600;
+  text-transform:uppercase;letter-spacing:0.22em;}
+.modal .eyebrow .dot{width:0.375rem;height:0.375rem;border-radius:var(--radius-pill);}
+.modal .eyebrow.dark{color:var(--gold);}
+.modal .eyebrow.dark .dot{background:var(--gold);}
+
+/* The success screen's "Done" button: the same gold pill as Send message. */
+.modal .pill{display:inline-flex;align-items:center;gap:0.5rem;border-radius:var(--radius-pill);
+  padding:0.875rem 1.75rem;font-size:1rem;font-weight:600;transition:background 200ms,color 200ms;}
+.modal .pill svg{width:1rem;height:1rem;}
+.modal .pill.solid{background:var(--gold);color:var(--navy);}
+.modal .pill.solid:hover{background:var(--gold-hi);}
+
+.modal{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center;
+  padding:0.75rem;pointer-events:none;}
+@media (min-width:640px){ .modal{align-items:center;padding:1.5rem;} }
+.modal.open{pointer-events:auto;}
+.modal-backdrop{position:absolute;inset:0;background:rgba(10,14,36,0.6);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;}
+.modal-panel{position:relative;width:100%;max-height:92svh;overflow-y:auto;
+  border:2px solid var(--gold);border-radius:18px;background:var(--navy);padding:1.5rem;
+  color:var(--cream);box-shadow:10px 10px 0 rgba(0,0,0,.4);opacity:0;will-change:transform,opacity;}
+@media (min-width:640px){ .modal-panel{padding:2rem;max-width:32rem;} }
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;}
+.modal-panel h2{font-family:"Rozha One",Georgia,serif;font-size:2.5rem;font-weight:400;line-height:1;margin-top:0.75rem;color:var(--cream);}
+@media (min-width:640px){ .modal-panel h2{font-size:3.25rem;} }
+.modal .icon-btn{width:2.75rem;height:2.75rem;flex:none;display:grid;place-items:center;
+  border:2px solid var(--edge);border-radius:var(--radius-pill);background:transparent;color:var(--cream);
+  transition:background 200ms,color 200ms,border-color 200ms;}
+.modal .icon-btn:hover{background:var(--cream);border-color:var(--cream);color:var(--navy);}
+.modal .icon-btn svg{width:1.25rem;height:1.25rem;}
+.modal form{margin-top:1.75rem;display:flex;flex-direction:column;gap:1rem;}
+.modal .field label{display:block;font-size:0.75rem;font-weight:600;text-transform:uppercase;
+  letter-spacing:0.18em;color:var(--cream-soft);margin-bottom:0.5rem;}
+.modal .field input,.modal .field textarea{width:100%;border-radius:10px;border:2px solid var(--cream);
+  background:var(--cream);color:var(--navy);padding:0.75rem 1rem;font:inherit;font-size:1rem;resize:vertical;}
+.modal .field ::placeholder{color:var(--hint);}
+.modal .field input:focus-visible,.modal .field textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+.modal .submit-btn{border-radius:var(--radius-pill);background:var(--gold);color:var(--navy);
+  padding:0.875rem 1.75rem;font-size:1rem;font-weight:600;transition:background 200ms;}
+.modal .submit-btn:hover{background:var(--gold-hi);}
+.modal .submit-btn:disabled{opacity:0.6;cursor:default;}
+.modal .form-error{font-size:0.875rem;color:var(--error);margin:0;}
+.modal .success{margin-top:2rem;border-radius:12px;background:rgba(255,244,228,.08);
+  padding:1.5rem;text-align:center;}
+.modal .success .check{width:3rem;height:3rem;margin:0 auto;border-radius:var(--radius-pill);
+  background:var(--gold);display:grid;place-items:center;}
+.modal .success .check svg{width:1.5rem;height:1.5rem;color:var(--navy);}
+.modal .success h3{font-family:"Rozha One",Georgia,serif;font-size:1.5rem;font-weight:400;margin-top:1rem;}
+.modal .success p{font-size:1rem;color:var(--cream-soft);margin-top:0.5rem;}
+.modal .success .pill{margin-top:1.25rem;}

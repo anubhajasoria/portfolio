@@ -1,83 +1,37 @@
 import type { Metadata } from "next";
+import "./fonts.css";
 import "./globals.css";
-import { SITE, SKILLS } from "@/lib/data";
+import { SITE } from "@/lib/data";
+import { siteJsonLd } from "@/lib/seo";
+import ViewSwitch from "@/components/ViewSwitch";
+import JsonLd from "@/components/JsonLd";
+import { preload } from "react-dom";
 
+// Only what every page shares. Each page brings its own title, description, canonical
+// address, robots rule and link preview (lib/seo.ts), so the 404 page gets none of
+// them and keeps only the noindex Next gives it.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: {
-    default: `${SITE.name} — ${SITE.role} | React, React Native & Next.js`,
-    template: `%s — ${SITE.name}`,
-  },
-  description: SITE.seoDescription,
-  keywords: [...SITE.seoKeywords],
   authors: [{ name: SITE.name, url: SITE.url }],
   creator: SITE.name,
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    url: SITE.url,
-    siteName: SITE.name,
-    title: `${SITE.name} — ${SITE.role}`,
-    description: SITE.seoDescription,
-    locale: "en_US",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: `${SITE.name} — ${SITE.role} portfolio` }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${SITE.name} — ${SITE.role}`,
-    description: SITE.seoDescription,
-    images: ["/og.png"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-};
-
-// Structured data: tells Google exactly who this site is about, so searches for
-// "Anubha Jasoria" surface a rich person result linked to the right profiles.
-const personJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: SITE.name,
-  jobTitle: SITE.role,
-  url: SITE.url,
-  email: `mailto:${SITE.email}`,
-  sameAs: [SITE.linkedin, SITE.github],
-  knowsAbout: SKILLS.flatMap((g) => [...g.items]),
-  address: { "@type": "PostalAddress", addressCountry: "IN" },
-};
-
-const websiteJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: `${SITE.name} — ${SITE.role}`,
-  url: SITE.url,
-  author: { "@type": "Person", name: SITE.name },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  // The fonts live on this site (app/fonts.css). Start fetching the Latin files at once, before
+  // the stylesheet says they are needed. React writes each <link rel="preload"> into <head> once
+  // (a hand-written <link> there came out twice). crossOrigin is required: fonts are always
+  // fetched in CORS mode, and a preload without it is thrown away and fetched again.
+  preload("/fonts/hanken-grotesk-v12-latin.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+  preload("/fonts/rozha-one-v17-latin.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   return (
     <html lang="en">
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&display=swap"
-          rel="stylesheet"
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify([personJsonLd, websiteJsonLd]) }}
-        />
+        <JsonLd data={siteJsonLd} />
       </head>
-      <body>{children}</body>
+      <body suppressHydrationWarning>
+        {children}
+        <ViewSwitch />
+      </body>
     </html>
   );
 }

@@ -1,0 +1,592 @@
+/* Prototype styles in plain pixels, before scale-px.js runs. Use this file to compare with app/(haveli)/haveli/haveli.css.
+   Part 1 is the page shell: the size unit, the view switch and the door leaves. Part 2 is the haveli itself. The resume view is left out. */
+
+/* ---------- Part 1: shell ---------- */
+/* --u is one design pixel. Every size on the page is written as a number of these. It stays 1px on laptops and phones */
+:root{--u:1px}
+/* big screens: above 1500 wide the unit grows with the screen, held back by the height so nothing outgrows a short window */
+@media (min-width:1500px){:root{--u:clamp(1px,min(calc(100vw/1500),calc(100vh/844)),2.6px)}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#B5463F}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.view[hidden]{display:none}
+.view a{color:inherit}
+#view-haveli>div{padding-bottom:96px}
+:focus-visible{outline:3px solid #F3B33D;outline-offset:3px}
+
+/* The one switch. It sits in the same place in both views and never scrolls away. */
+.vsw{position:fixed;z-index:60;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:2px;padding:5px;border-radius:999px;background:#1E2A5A;border:2px solid #FFF4E4;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.vsw button{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:#FFF4E4;font:600 16px/1 'Hanken Grotesk',system-ui,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.vsw button:hover{background:rgba(255,255,255,.14)}
+.vsw button[aria-pressed=true]{background:#F3B33D;color:#1E2A5A}
+.vsw i{flex:none;display:block;width:12px;height:15px}
+/* a phone on its side has very little height, so the switch shrinks and moves to the corner, clear of the text and buttons */
+@media (max-height:520px) and (orientation:landscape){.vsw{left:auto;right:max(10px,env(safe-area-inset-right));bottom:10px;transform:none;padding:3px;gap:0}.vsw button{min-height:36px;padding:0 12px;gap:6px;font-size:14px}}
+.ic-h{background:currentColor;border-radius:6px 6px 1px 1px}
+.ic-r{background:linear-gradient(currentColor 0 3px,transparent 3px 6px,currentColor 6px 9px,transparent 9px 12px,currentColor 12px 15px)}
+/* Switching views shuts a pair of door leaves, swaps the page behind them, then opens them again. */
+.leaves{position:fixed;inset:0;z-index:90;visibility:hidden;pointer-events:none}
+.leaves.on{visibility:visible;pointer-events:auto}
+.leaves i{position:absolute;top:0;bottom:0;width:50.2%;background:#1E2A5A;transition:transform .46s cubic-bezier(.6,0,.3,1)}
+.leaves i:first-child{left:0;transform:translateX(-101%);border-right:3px solid #121A40}
+.leaves i:last-child{right:0;transform:translateX(101%);border-left:3px solid #121A40}
+.leaves.shut i{transform:none}
+.leaves i::before{content:"";position:absolute;inset:14% 16% 8%;border:3px solid #2F3D7C;border-radius:999px 999px 0 0}
+.leaves i::after{content:"";position:absolute;top:calc(50% - 12px);width:24px;height:24px;border-radius:50%;background:#F3B33D}
+.leaves i:first-child::after{right:22px}.leaves i:last-child::after{left:22px}
+
+/* After the figure reaches the door on the staircase, that same door opens over the whole screen. Behind it is open sky: birds cross by day, a shooting star by night. Then the sky clears onto the terrace. Coming down runs it backwards. */
+.climb{position:fixed;inset:0;z-index:90;visibility:hidden;pointer-events:none;overflow:hidden}
+.climb.on{visibility:visible;pointer-events:auto}
+.cl-door{position:absolute;opacity:0;border-radius:999px 999px 0 0;background:linear-gradient(var(--c-sky-a),var(--c-sky-b));will-change:transform}
+.cl-air{position:absolute;inset:0;opacity:0;transition:opacity .2s;background:linear-gradient(var(--c-sky-a),var(--c-sky-b))}
+.climb.sky .cl-air{opacity:1}
+.climb.out .cl-air{opacity:0;transition:opacity .46s}
+.climb.quick.out .cl-air{transition:opacity .28s}
+.climb.cut .cl-air{transition:none}
+.cl-bird{position:absolute;left:var(--x);top:var(--y);width:30px;height:11px;opacity:0;transform:scale(var(--z))}
+.cl-bird::before,.cl-bird::after{content:"";position:absolute;top:0;width:52%;height:100%;border-top:3.5px solid rgba(30,42,90,.88);border-radius:50% 50% 0 0}
+.cl-bird::before{left:0;transform-origin:100% 100%}.cl-bird::after{right:0;transform-origin:0 100%}
+.cl-stars{position:absolute;inset:0;opacity:0;background:radial-gradient(circle,#FFF4E4 0 1.4px,transparent 2px) 0 0/190px 170px,radial-gradient(circle,#FFF4E4 0 1px,transparent 1.6px) 60px 90px/230px 210px,radial-gradient(circle,#FFE9A8 0 1.8px,transparent 2.4px) 130px 40px/310px 260px}
+.cl-shoot{position:absolute;left:0;top:24%;width:22vw;height:3px;border-radius:3px;opacity:0;background:linear-gradient(90deg,transparent,#FFF4E4)}
+.climb.night .cl-bird{display:none}
+.climb:not(.night) .cl-stars,.climb:not(.night) .cl-shoot{display:none}
+.climb.sky:not(.down) .cl-bird{animation:clFly .95s var(--d) linear forwards}
+.climb.sky:not(.down) .cl-bird::before{animation:clFlapL .2s ease-in-out infinite alternate}.climb.sky:not(.down) .cl-bird::after{animation:clFlapR .2s ease-in-out infinite alternate}
+.climb.sky .cl-stars{animation:clIn .3s .05s forwards}
+.climb.sky:not(.down) .cl-shoot{animation:clShoot .8s .2s ease-out forwards}
+@keyframes clIn{to{opacity:1}}
+@keyframes clFly{0%{opacity:0;transform:translate(-12vw,10vh) scale(var(--z))}12%{opacity:1}88%{opacity:1}100%{opacity:0;transform:translate(118vw,-22vh) scale(var(--z))}}
+@keyframes clFlapL{from{transform:rotate(-24deg)}to{transform:rotate(20deg)}}
+@keyframes clFlapR{from{transform:rotate(24deg)}to{transform:rotate(-20deg)}}
+@keyframes clShoot{0%{opacity:0;transform:translate(8vw,0) rotate(16deg)}18%{opacity:1}100%{opacity:0;transform:translate(78vw,20vh) rotate(16deg)}}
+
+/* ---------- Part 2: haveli ---------- */
+/* A, Haveli. Depth comes from stacked layers that move at different speeds.
+   Every colour is a registered property, so pulling the bell rope fades the whole house from day to night. */
+@property --wall{syntax:'<color>';inherits:true;initial-value:#B5463F}
+@property --wall-hi{syntax:'<color>';inherits:true;initial-value:#C95A4F}
+@property --wall-deep{syntax:'<color>';inherits:true;initial-value:#8F3232}
+@property --court{syntax:'<color>';inherits:true;initial-value:#F7DFCC}
+@property --court-ink{syntax:'<color>';inherits:true;initial-value:#4A1B1B}
+@property --ink{syntax:'<color>';inherits:true;initial-value:#FFF4E4}
+@property --trim{syntax:'<color>';inherits:true;initial-value:#FFD9C4}
+@property --door{syntax:'<color>';inherits:true;initial-value:#1E2A5A}
+@property --door2{syntax:'<color>';inherits:true;initial-value:#26346E}
+@property --sky-a{syntax:'<color>';inherits:true;initial-value:#6FB1EC}
+@property --sky-b{syntax:'<color>';inherits:true;initial-value:#FCE8CF}
+@property --hill1{syntax:'<color>';inherits:true;initial-value:#DDA898}
+@property --hill2{syntax:'<color>';inherits:true;initial-value:#C67E70}
+@property --sun{syntax:'<color>';inherits:true;initial-value:#FFF1B8}
+@property --win{syntax:'<color>';inherits:true;initial-value:#1E2A5A}
+@property --win-ink{syntax:'<color>';inherits:true;initial-value:#FFF4E4}
+@property --win-h{syntax:'<color>';inherits:true;initial-value:#F3B33D}
+@property --tile-a{syntax:'<color>';inherits:true;initial-value:#E7BFA8}
+@property --leaf{syntax:'<color>';inherits:true;initial-value:#3E7A4E}
+@property --night{syntax:'<number>';inherits:true;initial-value:0}
+.hv{--gold:#F3B33D;position:relative;color:var(--ink);font:400 18px/1.55 'Hanken Grotesk',system-ui,sans-serif;background:var(--court);--cloud:#fff;
+  transition:--wall .9s,--wall-hi .9s,--wall-deep .9s,--court .9s,--court-ink .9s,--ink .9s,--trim .9s,--door .9s,--door2 .9s,--sky-a .9s,--sky-b .9s,--hill1 .9s,--hill2 .9s,--sun .9s,--win .9s,--win-ink .9s,--win-h .9s,--tile-a .9s,--leaf .9s,--night .9s}
+.hv.t-night{--wall:#2B2356;--wall-hi:#3A2F70;--wall-deep:#1C1740;--court:#231D48;--court-ink:#FFEEDD;--ink:#FFF1DC;--trim:#9C8BD0;--door:#10132E;--door2:#181C40;--sky-a:#060A22;--sky-b:#2A2F6E;--hill1:#1E2254;--hill2:#15183C;--sun:#F4EFE0;--win:#F7C873;--win-ink:#2A1840;--win-h:#6E1D2A;--tile-a:#2E2760;--leaf:#1F4A3A;--night:1}
+.hv h1,.hv h2,.hv h3{font-family:'Rozha One',Georgia,serif;font-weight:400;margin:0;text-wrap:balance}
+.hv h2{font-size:clamp(38px,4.4vw,62px);line-height:1.02}
+.hv p{margin:0}
+/* one page gutter for every view. The text on the first screen, the columns inside the house, the terrace bar and the plate under the map, and the resume all start on this line.
+   It is the left edge of the text inside the 1200 wide column: 48 from the screen edge on a small laptop, 24 on a phone, more once the column is centred */
+:root{--pad:48px;--gut:max(var(--pad),calc((100% - 1200px)/2 + 48px))}
+@media (max-width:820px){:root{--pad:24px}}
+.hv-wrap{max-width:1200px;margin:0 auto;padding:0 var(--pad);position:relative;z-index:2}
+.f-wall{fill:var(--wall)}.f-wallhi{fill:var(--wall-hi)}.f-deep{fill:var(--wall-deep)}.f-trim{fill:var(--trim)}.f-door{fill:var(--door)}.f-door2{fill:var(--door2)}.f-ink{fill:var(--ink)}.f-gold{fill:#F3B33D}.f-h1{fill:var(--hill1)}.f-h2{fill:var(--hill2)}.f-leaf{fill:var(--leaf)}
+.s-ink{fill:none;stroke:var(--ink)}.s-trim{fill:none;stroke:var(--trim)}
+.hv-btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;font:600 18px/1 'Hanken Grotesk',system-ui,sans-serif;text-decoration:none;border-radius:26px 26px 4px 4px;border:2px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer}
+.hv-btn.gold{background:#F3B33D;border-color:#F3B33D;color:#1E2A5A}
+
+/* the layered arrival */
+.hv.t-morning{--sky-a:#9CC7F0;--sky-b:#FCE3CF;--hill1:#E3B3A4;--hill2:#CC8A7C;--sun:#FFF1B8}
+.hv.t-noon{--sky-a:#4E9FE8;--sky-b:#CFE9FF;--sun:#FFFBE6}
+.hv.t-evening{--wall:#A53C3A;--wall-hi:#BD5247;--wall-deep:#7F2B30;--court:#F4D3BC;--sky-a:#5B3A8C;--sky-b:#F79A5A;--hill1:#B0647A;--hill2:#8E4560;--sun:#FF9A4A;--night:.45;--cloud:#FFD3B8}
+.hv.t-night{--cloud:#4A4F8A}
+.hv-scene{height:215vh;position:relative;z-index:4;pointer-events:none}
+.hv-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;pointer-events:auto;-webkit-mask-image:radial-gradient(circle at var(--ox) var(--oy),transparent calc(var(--flash)*165vmax - 1px),#000 calc(var(--flash)*165vmax));mask-image:radial-gradient(circle at var(--ox) var(--oy),transparent calc(var(--flash)*165vmax - 1px),#000 calc(var(--flash)*165vmax));--px:0;--py:0;--zoom:0;--fade:1;--flash:0;--ox:70%;--oy:62%}
+.l{position:absolute;inset:0;--d:0;--zk:0;transform-origin:var(--ox) var(--oy);transform:translate3d(calc(var(--px)*var(--d)*-1px),calc(var(--py)*var(--d)*-.6px),0) scale(calc(1 + var(--zoom)*var(--zk)));will-change:transform;pointer-events:none}
+.l>*{pointer-events:auto}
+.l-sky{background:linear-gradient(var(--sky-a),var(--sky-b) 46%)}
+.l-sky .sun{position:absolute;left:var(--sun-x,30%);top:var(--sun-y,10vh);transform:translate(-50%,-50%);width:clamp(64px,8vw,108px);aspect-ratio:1;border-radius:50%;background:var(--sun);box-shadow:0 0 70px 24px color-mix(in srgb,var(--sun) 45%,transparent);transition:left 1.2s cubic-bezier(.4,0,.2,1),top 1.2s cubic-bezier(.4,0,.2,1)}
+.hv.t-night .sun{box-shadow:inset -16px -8px 0 0 rgba(110,112,160,.4),0 0 50px 12px color-mix(in srgb,var(--sun) 30%,transparent)}
+.cloud{position:absolute;height:30px;border-radius:999px;background:var(--cloud);opacity:0;transition:opacity 1.2s;animation:drift 70s linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;border-radius:50%;background:inherit}
+.cloud::before{left:18%;bottom:8px;width:38%;height:44px}.cloud::after{left:46%;bottom:6px;width:32%;height:34px}
+.c1{left:6%;top:7vh;width:190px}.c2{left:38%;top:3vh;width:150px;animation-duration:90s}.c3{left:62%;top:11vh;width:230px;animation-duration:110s}.c4{left:84%;top:5vh;width:140px;animation-duration:80s}
+@keyframes drift{0%{transform:translateX(-12vw)}100%{transform:translateX(18vw)}}
+.hv[data-w=clouds] .cloud,.hv[data-w=rain] .cloud{opacity:.94}.hv[data-w=mist] .c1,.hv[data-w=mist] .c3{opacity:.55}
+.hv[data-w=rain] .l-sky::after{content:"";position:absolute;inset:0;background:rgba(36,46,78,.38)}
+.mist{position:absolute;left:0;right:0;top:9vh;height:30vh;background:linear-gradient(transparent,rgba(255,255,255,.8) 55%,rgba(255,255,255,.35));opacity:0;transition:opacity 1.2s}
+.hv[data-w=mist] .mist{opacity:1}
+.l-hills svg,.l-city svg{pointer-events:none}
+.rain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .8s}
+.hv[data-w=rain] .rain{opacity:1}
+.hv-id{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.hv-id>*{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;border:0;margin:0;font:600 14px/1 'Hanken Grotesk',system-ui,sans-serif;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.14)}
+.hv-id b{font:400 20px/1 'Rozha One',Georgia,serif;color:var(--ink);background:var(--wall-deep)}
+.hv-id span{background:#FFF4E4;color:#1E2A5A}
+.hv-id button i{font-style:normal}
+.hv-id button{background:#1E2A5A;color:#FFF4E4;cursor:pointer}.hv-id button[hidden]{display:none}
+.l-sky canvas{position:absolute;inset:0;width:100%;height:46%;opacity:var(--night)}
+.kite{position:absolute;width:44px;opacity:calc(1 - var(--night));animation:kite 9s ease-in-out infinite}
+.kite:nth-of-type(2){animation-duration:12s;animation-delay:-4s}.kite:nth-of-type(3){animation-duration:10s;animation-delay:-7s}
+@keyframes kite{0%,100%{transform:translate(0,0) rotate(-8deg)}50%{transform:translate(26px,-18px) rotate(9deg)}}
+.l-hills svg{position:absolute;left:-3%;width:106%;top:5vh;height:30vh}
+.l-city svg{position:absolute;left:-3%;width:106%;top:17vh;height:19vh}
+.wallbox{position:absolute;left:-6%;right:-6%;top:33vh;bottom:-10%;background:linear-gradient(rgba(0,0,0,.0),rgba(0,0,0,.14)),var(--wall)}
+.wallbox::before{content:"";position:absolute;left:0;right:0;top:-27px;height:28px;background:radial-gradient(circle at 50% 100%,var(--wall) 0 26px,transparent 27px) 0 0/54px 28px repeat-x}
+.wallbox::after{content:"";position:absolute;left:0;right:0;top:26px;height:14px;border-block:3px solid var(--wall-hi)}
+.plinth{position:absolute;left:0;right:0;bottom:9%;height:11vh;background:var(--wall-deep)}
+.hv-nav{position:absolute;z-index:3;top:66px;left:var(--gut);right:max(var(--gut),calc(3.2vw + 104px));display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px 24px;opacity:var(--fade)}
+.hv-nav nav{display:flex;align-items:center;gap:2px;height:40px;background:var(--wall-deep);border-radius:999px;padding:0 5px}
+.hv-nav a{font-weight:500;font-size:15px;line-height:1;text-decoration:none;padding:8px 13px;border-radius:999px}
+.hv-nav a:hover{background:rgba(255,255,255,.14)}
+.hero-copy{position:absolute;left:var(--gut);top:39vh;width:min(580px,46vw);display:flex;flex-direction:column;gap:18px;opacity:var(--fade)}
+.hero-copy h1{font-size:clamp(54px,8.4vw,128px);line-height:.92;letter-spacing:-.01em}
+.hero-copy .lede{font-size:clamp(17px,1.5vw,21px);max-width:30em}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.doorbox{position:absolute;right:max(var(--gut),9%);bottom:0;height:min(66vh,49.7vw);aspect-ratio:520/680} /* never wider than the space beside the text, so a tall narrow screen keeps the name clear */
+.doorbox svg{width:100%;height:100%;overflow:visible;cursor:pointer;filter:drop-shadow(-14px 10px 0 rgba(0,0,0,.14))}
+.leafL,.leafR{transform-box:fill-box}.leafL{transform-origin:0 50%}.leafR{transform-origin:100% 50%}
+.toran{transform-box:fill-box;transform-origin:50% 0;animation:sway 5s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-1.3deg)}50%{transform:rotate(1.3deg)}}
+.l-fore{opacity:calc(1 - var(--zoom)*2.2)}
+.valance{position:absolute;left:-8%;right:-8%;top:0;height:60px;background:linear-gradient(var(--wall-deep) 0 22px,transparent 22px),radial-gradient(circle at 50% 22px,var(--wall-deep) 0 34px,transparent 35px) 0 0/72px 60px repeat-x;filter:drop-shadow(0 10px 12px rgba(0,0,0,.28))}
+.plant{position:absolute;bottom:-2%;width:clamp(120px,15vw,230px)}
+.plant.pl{display:none;right:calc(max(var(--gut),9%) + 47vh);width:clamp(90px,9vw,150px)}.plant.pr{right:-3%;transform:scaleX(-1)}
+@media (min-width:1240px){.plant.pl{display:block}}
+.lamp{position:absolute;z-index:6;top:0;right:max(14px,3.2vw);width:90px;height:320px;padding:0;border:0;background:none;cursor:grab;touch-action:none;opacity:var(--fade)}
+.lamp svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 10px rgba(0,0,0,.3))}
+.lamp-rod{stroke:#8A5510;stroke-width:4}.lamp-pull{stroke:#F6E3C8;stroke-width:3;stroke-dasharray:2 5;stroke-linecap:round}
+.lamp-ring{fill:none;stroke:#F3B33D;stroke-width:4;transition:stroke .2s,stroke-width .2s}
+.lamp:hover .lamp-ring,.lamp:focus-visible .lamp-ring{stroke:#FFD27A;stroke-width:6}
+.lamp-glass{fill:#FFD27A;opacity:calc(.28 + var(--night)*.72)}.lamp-halo{fill:#FFC766;opacity:calc(var(--night)*.3);pointer-events:none}
+.hv-cue{position:absolute;left:0;right:0;bottom:84px;text-align:center;font-weight:600;font-size:15px;opacity:var(--fade);pointer-events:none}
+@media (max-width:820px){
+  .wallbox{top:21vh}.l-hills svg{top:1vh;height:22vh}.l-city svg{top:9vh;height:14vh}.l-sky .sun{top:5vh;left:66%}
+  .hv-nav{top:74px;right:84px}.hv-nav nav{display:none}.lamp{width:70px;height:250px;right:6px}.kite:first-of-type{display:none}.hv-id>*{height:34px;padding:0 12px;font-size:12px}.hv-id b{font-size:17px;margin-right:40%}.hv-id button i{display:none}
+  .hero-copy{top:max(24vh,162px);width:auto;right:24px;gap:12px}.hero-copy>p:first-child{padding-right:54px}.hero-copy h1{font-size:clamp(46px,13.5vw,64px)}
+  .doorbox{right:50%;transform:translateX(50%);height:37vh}.plant{width:96px}.hv-cue{display:none}
+  .hv-pin{--ox:50%;--oy:80%;--stack:1} /* stacked: text above, door below. The script reads this and fits the door into the space that is left */
+}
+/* short upright phones, and tall ones with the browser bars showing: the type steps down so the door keeps its place */
+@media (max-width:820px) and (max-height:700px){.hero-copy{gap:10px}.hero-copy h1{font-size:clamp(40px,12vw,56px)}.hero-copy .lede{font-size:16px}.hero-copy>p:first-child{font-size:15px}}
+@media (max-width:360px){.hero-cta{gap:8px}.hero-cta .hv-btn{padding:0 18px;font-size:17px}}
+/* a phone on its side: text on the left, door on the right, all sized by the short height */
+@media (max-height:520px) and (orientation:landscape){
+  .hv-pin{--stack:0}
+  .hv-nav{top:64px}.hv-nav nav{display:none}.hv-id b{margin-right:0}
+  .hero-copy{top:112px;right:auto;width:52vw;gap:8px}.hero-copy>p:first-child{padding-right:0}
+  .hero-copy h1{font-size:clamp(30px,min(12vh,5.6vw),54px);line-height:1}
+  .hero-copy .lede{font-size:15px;line-height:1.4}.hero-copy>p:first-child{font-size:14px}
+  .hero-cta .hv-btn{min-height:44px;padding:0 22px;font-size:16px}
+  .doorbox{right:9%;transform:none;height:60vh}
+  .lamp{width:max(44px,13vh);height:46vh}
+  .hv-cue{display:none}
+}
+@media (max-height:360px) and (orientation:landscape){.hero-copy .lede{display:none}}
+/* between a tablet and a small laptop the door reaches the middle of the screen, so the hint ends just before it */
+@media (min-width:821px) and (max-width:1239px){.hv-cue{left:auto;right:calc(max(var(--gut),9%) + min(66vh,49.7vw)*.765 + 22px);text-align:right}}
+/* from a laptop up a plant stands left of the door, so the hint ends just before the plant */
+@media (min-width:1240px){.hv-cue{left:auto;right:calc(max(var(--gut),9%) + 47vh + clamp(90px,9vw,150px) + 18px);text-align:right}}
+@media (prefers-reduced-motion:reduce){.hv-scene{height:auto}.hv-pin{position:relative;-webkit-mask-image:none;mask-image:none}.hv-court{margin-top:0!important}}
+
+/* the courtyard */
+.hv-court>.hv-wrap{opacity:var(--arrive,1);transform:translateY(calc((1 - var(--arrive,1))*36px))}
+.hv-court{position:relative;z-index:1;margin-top:-100vh;background:var(--court);color:var(--court-ink);padding:150px 0 0;overflow:hidden}
+.arcade{position:absolute;left:-4%;right:-4%;top:0;height:92px;background:linear-gradient(var(--wall) 0 30px,transparent 30px),radial-gradient(circle at 50% 100%,transparent 0 60px,var(--wall) 61px) 0 0/150px 92px repeat-x;filter:drop-shadow(0 12px 14px rgba(0,0,0,.2))}
+.lantern{position:absolute;top:0;width:46px;z-index:1;filter:drop-shadow(0 0 calc(var(--night)*16px) rgba(255,199,102,.95))}
+.lantern.la{left:calc(50% - 560px)}.lantern.lb{right:calc(50% - 560px)}
+.lantern .flame{fill:#FFD27A;opacity:calc(.3 + var(--night)*.7)}
+@media (max-width:1240px){.lantern.la{left:40px}.lantern.lb{right:40px}}
+.why{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px 72px;align-items:start;margin-bottom:104px}
+.why-text{display:flex;flex-direction:column;gap:22px}
+.why p{font-size:20px;max-width:34em}
+.plan{display:flex;flex-direction:column;border-top:2px solid var(--court-ink)}
+.plan p{font-size:15px;font-weight:600;padding:12px 0;margin:0}
+.plan a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 4px;border-top:1px solid color-mix(in srgb,var(--court-ink) 35%,transparent);text-decoration:none;transition:padding .25s,background .25s}
+.plan a:hover{background:color-mix(in srgb,var(--court-ink) 10%,transparent);padding-inline:14px}
+.plan b{font:400 24px/1.1 'Rozha One',Georgia,serif}
+.plan span{font-size:16px;text-align:right}
+.court-head{display:flex;flex-wrap:wrap;gap:20px 64px;align-items:flex-end;margin-bottom:40px}
+.court-head h2{flex:1 1 460px}.court-head p{flex:1 1 360px;max-width:32em}
+.facets{position:relative;z-index:2;margin-bottom:-84px} /* the cabinet's feet come down onto the checked floor */
+/* The six gems live in one piece of furniture: a teak jeweller's cabinet that stands on the courtyard floor. The lower part is a velvet tray behind a sliding glass pane, with the six stones on cushions and a brass nameplate under each. The upper part is a lit display. Pick a stone and the glass slides aside, the stone rises out of the tray onto the stand under the lamp, and its paper tag swings in beside it. */
+.cab{--case:color-mix(in srgb,#7A4A2E calc(100% - var(--night)*52%),#1B1638);--case-hi:color-mix(in srgb,#A06A40 calc(100% - var(--night)*52%),#1B1638);--case-lo:color-mix(in srgb,#5A3420 calc(100% - var(--night)*52%),#1B1638);--gx:0;--gy:0;position:relative;max-width:880px;margin:0 auto;padding:0 16px 40px;filter:drop-shadow(16px 16px 0 rgba(0,0,0,.12))}
+.cab-crown{position:relative;height:54px;margin:0 -16px}
+.cab-crown::before{content:"";position:absolute;left:14%;right:14%;top:0;bottom:14px;border-radius:50% 50% 0 0/100% 100% 0 0;background:var(--case)} /* the arched pediment */
+.cab-crown::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;border-radius:8px 8px 2px 2px;background:linear-gradient(var(--case-hi) 0 4px,var(--case) 4px);box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
+.cab-crown i{position:absolute;left:50%;top:14px;z-index:1;width:22px;height:22px;margin-left:-11px;background:#F3B33D;transform:rotate(45deg);border-radius:3px;box-shadow:inset 0 0 0 2px rgba(60,36,8,.3)}
+.cab-top,.case{border:16px solid var(--case);border-width:0 16px;margin:0 -16px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.3),inset 0 9px 0 rgba(0,0,0,.2)}
+.cab-top{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:8px;min-height:268px;padding:22px 34px 0 16px;color:#3A1818;background:radial-gradient(46% 78% at 24% 0,rgba(255,224,160,calc(.36 + var(--night)*.3)),transparent 76%),linear-gradient(#2A3570,#1A2250 60%,#141B40)} /* the lamp throws a soft pool of light on the velvet. This one stays soft on purpose */
+.cab-lamp{position:absolute;left:calc(16px + (100% - 58px)*5/12/2 - 27px);top:0;width:54px;height:12px;border-radius:0 0 8px 8px;background:#F3B33D}
+.gem-stage{position:relative;display:flex;flex-direction:column;align-items:center;align-self:end}
+.gem-big{position:relative;z-index:2;display:block;width:clamp(120px,15vw,168px);aspect-ratio:1;margin-bottom:-14px}
+.gem-big svg{display:block;width:100%;height:100%;filter:drop-shadow(8px 9px 0 rgba(0,0,0,.3))}
+.gem-big::after{content:"";position:absolute;top:4%;right:8%;width:24px;height:24px;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:twinkle 1.7s ease-in-out infinite}
+.gem-stand{display:block;width:118px;height:62px;background:#34418A;clip-path:polygon(22% 0,78% 0,92% 78%,100% 78%,100% 100%,0 100%,0 78%,8% 78%);box-shadow:inset 0 -14px 0 #F3B33D,inset 0 8px 0 #4352A0} /* a velvet stand on a brass foot */
+.tag-wrap{position:relative;align-self:start;padding-top:44px;justify-self:center;width:min(100%,400px);transform:rotate(-1.4deg);transform-origin:50% 0}
+.tag-wrap::before{content:"";position:absolute;left:50%;top:-22px;width:2px;height:80px;margin-left:-1px;background:#D9B782} /* the string it hangs from */
+.gem-tag{position:relative;padding:36px 26px 26px;background:#FBF1DC;clip-path:polygon(14% 0,86% 0,100% 20%,100% 100%,0 100%,0 20%);display:flex;flex-direction:column;gap:10px;text-align:center}
+.gem-tag::before{content:"";position:absolute;left:50%;top:9px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle,#1E2760 0 3.4px,#F3B33D 3.8px)}
+.gem-tag h3{font-size:clamp(26px,2.6vw,32px);line-height:1.05;color:#7A1F2B}.gem-tag p{font-size:18px}
+.gem-card.swap .tag-wrap{animation:tagSwing .8s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes tagSwing{0%{transform:rotate(7deg)}45%{transform:rotate(-5deg)}75%{transform:rotate(.5deg)}100%{transform:rotate(-1.4deg)}}
+.cab-shelf{position:relative;z-index:2;height:16px;margin:0 -22px;border-radius:3px;background:linear-gradient(var(--case-hi) 0 4px,var(--case) 4px calc(100% - 4px),var(--case-lo) calc(100% - 4px));box-shadow:0 5px 0 rgba(0,0,0,.24)}
+.case{position:relative;overflow:hidden;background:color-mix(in srgb,#1A2250 calc(100% - var(--night)*55%),#34418A)} /* at night the case is lit from inside, so the velvet reads lighter */
+.gems{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 4px;padding:30px 10px 24px}
+.gem{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:16px;padding:4px 2px 0;border:0;background:none;font:600 13px/1.2 'Hanken Grotesk',system-ui,sans-serif;cursor:pointer;border-radius:10px}
+.gem::before{content:"";position:absolute;left:50%;top:calc(4px + clamp(64px,7vw,88px) - 20px);width:clamp(62px,6.8vw,86px);height:30px;transform:translateX(-50%);border-radius:50%;background:#34418A;box-shadow:inset 0 5px 0 #4352A0,0 5px 0 #10163A} /* the velvet cushion each stone rests on */
+.gem svg{position:relative;width:clamp(64px,7vw,88px);transition:transform .45s cubic-bezier(.3,1.7,.4,1),opacity .2s;filter:drop-shadow(4px 5px 0 rgba(0,0,0,.3))}
+.gem:hover svg{transform:translateY(-7px) rotate(-8deg) scale(1.08)}
+.gem[aria-selected=true] svg{opacity:0;transform:translateY(-26px) scale(.7);transition:transform .3s ease-in,opacity .18s .1s} /* this one has been picked up */
+.gem span{position:relative;display:flex;align-items:center;justify-content:center;min-height:38px;width:100%;padding:4px 6px;border-radius:3px;background:#F3B33D;color:#3A2408;text-align:center;box-shadow:inset 0 0 0 1px rgba(60,36,8,.35),inset 0 3px 0 #F9D47E,0 2px 0 rgba(0,0,0,.3);transition:filter .2s}
+.gem[aria-selected=true] span{filter:brightness(1.1);box-shadow:inset 0 0 0 1px rgba(60,36,8,.35),inset 0 3px 0 #F9D47E,0 0 0 2px #FFF4D6,0 2px 0 rgba(0,0,0,.3)}
+.gl{transform:translate(calc(var(--gx)*13px),calc(var(--gy)*11px));transition:transform .25s ease-out} /* the glint on every stone leans toward the pointer */
+.cab-glass{position:absolute;inset:0;z-index:3;pointer-events:none;border-right:6px solid var(--case-hi);background:linear-gradient(112deg,transparent 0 24%,rgba(255,255,255,.13) 24% 33%,transparent 33% 39%,rgba(255,255,255,.07) 39% 43%,transparent 43%),rgba(190,215,255,.07);transition:transform .7s cubic-bezier(.5,0,.2,1)}
+.cab-glass::after{content:"";position:absolute;right:8px;top:50%;width:7px;height:38px;margin-top:-19px;border-radius:4px;background:#F3B33D}
+.case:hover .cab-glass,.case:focus-within .cab-glass,.cab.open .cab-glass{transform:translateX(calc(-100% + 7px))} /* the glass pane slides aside until only its edge shows */
+.cab-glass::after{transition:opacity .3s}.case:hover .cab-glass::after,.case:focus-within .cab-glass::after,.cab.open .cab-glass::after{opacity:0}
+.cab-base{position:relative;display:flex;gap:14px;justify-content:center;align-items:center;height:62px;margin:0 -22px;padding:0 28px;border-radius:3px 3px 6px 6px;background:linear-gradient(var(--case-hi) 0 4px,var(--case) 4px calc(100% - 6px),var(--case-lo) calc(100% - 6px))}
+.cab-drawer{position:relative;flex:1 1 0;height:36px;border-radius:3px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.22),inset 0 3px 0 rgba(255,255,255,.08);background:var(--case)}
+.cab-drawer::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#F3B33D;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.cab-leg{position:absolute;bottom:0;width:26px;height:40px;background:var(--case-lo);clip-path:polygon(0 0,100% 0,82% 100%,18% 100%)}
+.cab-leg.lga{left:26px}.cab-leg.lgb{right:26px}
+/* The courtyard garden: a potted peepal on each side of the cabinet, in Jaipur blue pottery. Peepal is the sacred fig with big heart shaped leaves that grows all over the city. Each plant gains a tier of leaves for every 30 seconds a visitor spends on the site, and the time is kept in that visitor's own browser. Two and a half minutes in they are full, with coppery new leaves on top. Soon after, pruning shears cut the left one back to a stub, then the right one, and the cycle starts again. */
+.facets{padding:0 118px}
+.grd-pot{position:absolute;bottom:-6px;z-index:3;width:236px;pointer-events:none;filter:brightness(calc(1 - var(--night)*.24))}
+.grd-a{left:-86px}.grd-b{right:-86px;transform:scaleX(-1)}
+.grd-pot svg{display:block;width:100%;height:auto;overflow:visible}
+.grd-stem{fill:none;stroke:#5E7A3A;stroke-width:7;stroke-linecap:round}
+.grd-top{transform-origin:130px 244px;animation:grdSway 5.5s ease-in-out infinite alternate}
+.grd-b .grd-top{animation-duration:6.7s}
+.grd-seg{transform:scale(0);transition:transform 1.8s cubic-bezier(.3,1.4,.4,1)} /* each tier unfolds from where it joins the stem */
+.grd-seg.on{transform:scale(1)}
+.grd-pot.instant .grd-seg{transition:none}
+.grd-shears{opacity:0;transform:translateX(-70px)}
+.grd-sa,.grd-sb{transform-origin:0 0}
+.grd-pot.cut .grd-shears{animation:grdShears 2.6s ease-in-out both}
+.grd-pot.cut .grd-sa{animation:grdSnipA .3s ease-in-out .62s 4 alternate both}
+.grd-pot.cut .grd-sb{animation:grdSnipB .3s ease-in-out .62s 4 alternate both}
+.grd-pot.cut .grd-top{animation:grdFall .9s cubic-bezier(.5,0,.8,.4) 1.2s both}
+@keyframes grdSway{from{transform:rotate(-1.4deg)}to{transform:rotate(1.6deg)}}
+@keyframes grdShears{0%{opacity:0;transform:translateX(-80px)}20%{opacity:1;transform:translateX(0)}74%{opacity:1;transform:translateX(0)}100%{opacity:0;transform:translateX(-80px)}}
+@keyframes grdSnipA{from{transform:rotate(-17deg)}to{transform:rotate(0deg)}}
+@keyframes grdSnipB{from{transform:rotate(17deg)}to{transform:rotate(0deg)}}
+@keyframes grdFall{0%{transform:rotate(0deg);opacity:1}35%{transform:translate(8px,6px) rotate(20deg);opacity:1}100%{transform:translate(40px,70px) rotate(86deg);opacity:0}}
+@media (max-width:1240px){.grd-pot{width:196px}.grd-a{left:-48px}.grd-b{right:-48px}}
+@media (max-width:1060px){.facets{padding:0 84px}.grd-pot{width:156px}.grd-a{left:-46px}.grd-b{right:-46px}}
+@media (prefers-reduced-motion:reduce){.grd-top{animation:none}.grd-seg{transition:none}}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(45deg)}}
+@keyframes swap{from{opacity:0;transform:translateY(10px)}}
+@media (max-width:820px){.facets{padding:0}.grd-pot{width:128px;bottom:-70px}.grd-a{left:-34px}.grd-b{right:-34px}.why{grid-template-columns:1fr;margin-bottom:72px}.cab{padding:0 10px 34px}.cab-crown,.cab-top,.case{margin:0 -10px}.cab-top,.case{border-width:0 10px}.cab-top{grid-template-columns:1fr;gap:0;padding:18px 14px 0}.cab-lamp{left:calc(50% - 27px)}.tag-wrap{grid-row:1;padding-top:30px;margin-bottom:14px}.tag-wrap::before{top:-18px;height:60px}.gem-tag p{font-size:16.5px}.cab-top{background:radial-gradient(70% 60% at 50% 100%,rgba(255,224,160,calc(.3 + var(--night)*.3)),transparent 76%),linear-gradient(#2A3570,#1A2250 60%,#141B40)}.cab-lamp{display:none}
+  .gems{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 4px;padding:22px 4px 18px}.gem{font-size:12px}.gem span{padding:3px 4px}.cab-shelf,.cab-base{margin:0 -14px}.cab-leg.lga{left:16px}.cab-leg.lgb{right:16px}}
+/* The first room inside has two tall arched doorways, one on each side of "Why a haveli". The left one looks out to the street and takes you back to the front. The right one shows a staircase climbing to a small door full of sky. Click it and a figure climbs the steps in that same side view, and when she reaches the small door it opens over the whole screen. The frames match the five project doors. */
+.why{grid-template-columns:minmax(150px,200px) minmax(0,1fr) minmax(150px,200px);grid-template-areas:"out text up" "out plan up";gap:36px 64px}
+.why-text{grid-area:text;align-items:center;text-align:center}
+.why .plan{grid-area:plan}
+.outdoor{grid-area:out}.stairs{grid-area:up}
+.gdoor{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%;margin:26px 0 0;padding:0;border:0;background:none;font:inherit;text-align:center;text-decoration:none;cursor:pointer}
+.gd-arch{display:block;width:100%;aspect-ratio:200/440;border:4px solid var(--trim);border-bottom-width:10px;border-radius:999px 999px 0 0;overflow:hidden;background:var(--court);box-shadow:12px 12px 0 rgba(0,0,0,.18);transition:transform .25s}
+.gdoor:hover .gd-arch{transform:translateY(-4px)}
+.gd-arch svg{display:block;width:100%;height:100%}
+.gdoor .gd-lab{display:flex;flex-direction:column;gap:3px;color:var(--court-ink)}
+.gdoor .gd-lab b{font:400 22px/1.15 'Rozha One',Georgia,serif}
+.gdoor .gd-lab span{font-size:15px;text-align:center}
+.go-sun{fill:var(--sun,#FFE9A8)}.go-hill{fill:var(--wall-hi);opacity:.75}.go-city{fill:var(--wall)}.go-ground{fill:var(--wall-deep)}.go-road{fill:var(--trim);opacity:.4}
+.go-kite{transition:transform .6s cubic-bezier(.3,1.5,.4,1);transform-box:fill-box;transform-origin:50% 50%}.outdoor:hover .go-kite,.outdoor:focus-visible .go-kite{transform:translate(8px,-14px) rotate(10deg)}
+.st-hall{fill:color-mix(in srgb,var(--court) 82%,var(--court-ink))}
+.st-body{fill:var(--wall)}.st-floor{fill:var(--wall-deep)}
+.st-door{stroke:var(--wall-deep);stroke-width:5}
+.st-tread{fill:none;stroke:var(--trim);stroke-width:4;stroke-linecap:round;transition:stroke .2s;transition-delay:calc(var(--i)*45ms)}
+.stairs:not(.walk):hover .st-tread,.stairs:not(.walk):focus-visible .st-tread{stroke:#F3B33D} /* the treads light up one by one from the bottom */
+.stairs.walk .st-tread{transition:stroke .12s;transition-delay:0s}.st-tread.lit{stroke:#F3B33D}
+.st-bal path{stroke:color-mix(in srgb,var(--trim) 30%,var(--wall-deep));stroke-width:3;stroke-linecap:round}
+.st-hand,.st-post{fill:none;stroke:color-mix(in srgb,var(--trim) 30%,var(--wall-deep));stroke-width:5;stroke-linecap:round}
+.st-kite{transition:transform .5s cubic-bezier(.3,1.5,.4,1);transform-box:fill-box;transform-origin:50% 50%}
+.stairs:hover .st-kite,.stairs:focus-visible .st-kite{transform:translate(-3px,-4px) rotate(-12deg)}
+/* the climber is a plain silhouette in the ink colour, dark by day and pale by night. She leans into the climb, keeps a hand on the rail, and her dupatta trails behind */
+.st-fig{fill:var(--court-ink);opacity:0;transition:opacity .16s}
+.stairs.walk .st-fig{opacity:1}
+.st-fig-in{transform:scale(.85) rotate(5deg)}.stairs.dn .st-fig-in{transform:scale(-.85,.85) rotate(-3deg)}
+.st-leg,.st-arm,.st-dup{fill:none;stroke:var(--court-ink);stroke-linecap:round;stroke-linejoin:round}
+.st-leg{stroke-width:5;transform-box:fill-box;transform-origin:50% 0}.st-arm{stroke-width:3.8}.st-dup{stroke-width:3.5;transform-box:fill-box;transform-origin:100% 0}
+.st-arm.dn,.stairs.dn .st-arm.up{display:none}.stairs.dn .st-arm.dn{display:inline}
+.stairs.walk .st-leg.a{animation:stLeg var(--step,.12s) ease-in-out infinite alternate}.stairs.walk .st-leg.b{animation:stLeg var(--step,.12s) ease-in-out infinite alternate-reverse}
+.stairs.walk .st-dup{animation:stDup calc(var(--step,.12s)*2) ease-in-out infinite alternate}
+@keyframes stLeg{from{transform:rotate(-24deg)}to{transform:rotate(22deg)}}
+@keyframes stDup{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
+@media (max-width:820px){.why{grid-template-columns:1fr 1fr;grid-template-areas:"text text" "out up" "plan plan";gap:30px 22px}.why-text{text-align:left;align-items:flex-start}.gdoor{margin:0;max-width:170px;justify-self:center}.gdoor .gd-lab b{font-size:19px}}
+/* a wide phone on its side: slimmer doors, so the paragraph between them gets a readable line */
+@media (min-width:821px) and (max-height:520px) and (orientation:landscape){.why{grid-template-columns:112px minmax(0,1fr) 112px;gap:22px 30px}.why p{font-size:17px}.gdoor .gd-lab b{font-size:18px}}
+.floorbox{height:170px;margin-top:70px;overflow:hidden;perspective:520px}
+.floor{height:340px;margin:0 -30%;transform:rotateX(62deg);transform-origin:50% 0;background:repeating-conic-gradient(var(--tile-a) 0 25%,var(--court) 0 50%) 0 0/110px 110px}
+
+/* the rooftop */
+.hv-roof{position:relative;background:var(--wall);padding:110px 0 120px}
+.hv-roof::before,.hv-work::before{content:"";position:absolute;left:0;right:0;top:-27px;height:28px;background:radial-gradient(circle at 50% 100%,var(--edge) 0 26px,transparent 27px) 0 0/54px 28px repeat-x;z-index:3}
+.hv-roof{--edge:var(--wall)}.hv-work{--edge:var(--wall-deep)}
+/* Where I've worked is a wall of five framed pictures, hung by cords from a picture rail the way family photographs hang in an old house. Each frame has its own shape and holds a small drawn scene of that job, with a brass plate under it. The frame you pick hangs straight under a lit picture lamp, and its story is on the card below. */
+.pwall{position:relative;margin-bottom:34px}
+.pw-rail{height:10px;border-radius:3px;background:linear-gradient(var(--wall-hi) 0 4px,var(--wall-deep) 4px);box-shadow:0 4px 0 rgba(0,0,0,.16)}
+.pframes{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:0 10px}
+.pf{--drop:40px;--tilt:0deg;--w:170px;--f:#6B3F26;--f-hi:#93603A;--f-lo:#4A2A18;--fr:5px;position:relative;flex:0 1 var(--w);min-width:0;display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:var(--drop);padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;transform:rotate(var(--tilt));transform-origin:50% calc(var(--drop)*-1);transition:transform .45s cubic-bezier(.3,1.5,.4,1),filter .3s;filter:brightness(calc(.93 - var(--night)*.26)) saturate(.9)}
+.pf-1{--drop:64px;--tilt:-1.6deg;--w:176px}
+.pf-2{--drop:22px;--tilt:1.3deg;--w:146px;--f:#C8922E;--f-hi:#F1CB72;--f-lo:#9A6A1C;--fr:50%}
+.pf-3{--drop:50px;--tilt:-.9deg;--w:156px;--fr:999px 999px 5px 5px}
+.pf-4{--drop:16px;--tilt:1.5deg;--w:168px;--f:#3E2518;--f-hi:#6B4630;--f-lo:#2A170E}
+.pf-5{--drop:36px;--tilt:-.6deg;--w:262px;--f:#C8922E;--f-hi:#F1CB72;--f-lo:#9A6A1C}
+.pf-cord{position:absolute;left:50%;bottom:100%;width:2px;height:var(--drop);margin-left:-1px;background:#E7C9A0;opacity:.75}
+.pf-cord::before{content:"";position:absolute;left:-3px;top:-4px;width:8px;height:8px;border-radius:50%;background:#F3B33D}
+.pf-frame{position:relative;display:block;width:100%;padding:11px;border-radius:var(--fr);background:var(--f);box-shadow:9px 11px 0 rgba(0,0,0,.2),inset 3px 3px 0 var(--f-hi),inset -3px -3px 0 var(--f-lo)}
+.pf-5 .pf-frame{padding:14px;box-shadow:9px 11px 0 rgba(0,0,0,.2),inset 3px 3px 0 var(--f-hi),inset -3px -3px 0 var(--f-lo),inset 0 0 0 8px var(--f),inset 0 0 0 10px var(--f-lo)}
+.pf-mat{display:block;padding:8px;border-radius:var(--fr);background:#FBF1DC;box-shadow:inset 0 0 0 1px rgba(74,46,31,.25)}
+.pf-mat svg{display:block;width:100%;height:auto;border-radius:var(--fr)}
+.pf-2 .pf-mat svg,.pf-3 .pf-mat svg{aspect-ratio:90/120}.pf-4 .pf-mat svg{aspect-ratio:1}
+.pf-plate{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:96px;max-width:calc(100% + 18px);padding:6px 12px 6px;border-radius:3px;background:#F3B33D;color:#3A2408;font:600 13px/1.25 'Hanken Grotesk',system-ui,sans-serif;text-align:center;box-shadow:inset 0 0 0 1px rgba(60,36,8,.35),inset 0 3px 0 #F9D47E,0 2px 0 rgba(0,0,0,.25)}
+.pf-plate i{font:500 12px/1.25 'Hanken Grotesk',system-ui,sans-serif;font-style:normal;margin-top:2px;padding-top:3px;border-top:1px solid rgba(60,36,8,.3)} /* one real fact from that job, engraved under the name */
+.pf-plate b{font:400 17px/1.1 'Rozha One',Georgia,serif}
+.pf-ros{position:absolute;right:-12px;bottom:18px;z-index:2;width:46px;height:auto;overflow:visible;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.22))}
+.pf-lamp{position:absolute;left:50%;top:-13px;z-index:2;width:46px;height:9px;margin-left:-23px;border-radius:5px 5px 2px 2px;background:#F3B33D;opacity:0;transition:opacity .25s}
+.pf-lamp::before{content:"";position:absolute;left:50%;top:-7px;width:3px;height:8px;margin-left:-1.5px;background:#B8791F}
+.pf-lamp::after{content:"";position:absolute;left:50%;top:8px;width:calc(var(--w)*.92);height:calc(var(--w)*.62);transform:translateX(-50%);background:linear-gradient(rgba(255,232,170,calc(.34 + var(--night)*.3)),transparent 82%);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);pointer-events:none}
+.pf:hover{transform:rotate(0deg) translateY(-3px);filter:none}
+.pf[aria-selected=true]{transform:rotate(0deg);filter:none}
+.pf[aria-selected=true] .pf-lamp{opacity:1}
+.pf[aria-selected=true] .pf-plate{box-shadow:inset 0 0 0 1px rgba(60,36,8,.35),inset 0 3px 0 #F9D47E,0 0 0 2px #FFF4D6,0 2px 0 rgba(0,0,0,.25)}
+.pf.swing{animation:pfSwing .9s cubic-bezier(.3,1.3,.5,1)}
+@keyframes pfSwing{0%{transform:rotate(var(--tilt))}30%{transform:rotate(2.2deg)}60%{transform:rotate(-1.2deg)}100%{transform:rotate(0deg)}}
+.role-card.wide{min-height:0}
+.role-card.wide .rc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 56px;align-items:start}
+.role-card.wide .rc[hidden]{display:none}
+.role-card.wide .rc>*{grid-column:1}.role-card.wide .rc-what{grid-column:2;grid-row:1/span 3;margin-top:0!important;align-self:center}
+@media (max-width:820px){.pframes{flex-wrap:wrap;justify-content:center;gap:34px 18px;padding:26px 0 0}.pw-rail,.pf-cord{display:none}.pf{margin-top:0;flex:0 1 calc(50% - 12px);max-width:170px}.pf-5{flex-basis:78%;max-width:270px}
+  .role-card.wide .rc{display:flex}.role-card.wide .rc-what{margin-top:8px!important}}
+.role-card{background:rgba(0,0,0,.2);box-shadow:inset 6px 0 0 #F3B33D;padding:30px 30px 34px 36px;min-height:300px}
+.rc{display:flex;flex-direction:column;gap:8px}.rc[hidden]{display:none}
+.rc.swap{animation:swap .45s ease both}
+.rc-when{font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+.rc h3{font-size:clamp(28px,3vw,40px);line-height:1.05}
+.rc-co{font-weight:500}.rc-what{margin-top:8px!important;max-width:34em}
+
+/* the five doors and the rooms behind them */
+.hv-work{position:relative;background:var(--wall-deep);padding:110px 0 130px}
+.work-head{display:flex;flex-wrap:wrap;gap:16px 64px;align-items:flex-end;margin-bottom:48px}
+.pdoors{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}
+.pdoor{position:relative;display:block;width:100%;aspect-ratio:3/5;padding:0;border:4px solid var(--trim);border-bottom-width:10px;border-radius:999px 999px 0 0;overflow:hidden;background:var(--pc);cursor:pointer;box-shadow:12px 12px 0 rgba(0,0,0,.18)}
+.pdoor canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pdoor i{position:absolute;top:0;bottom:0;width:50.5%;background:linear-gradient(90deg,rgba(255,255,255,.06),transparent 30%),var(--door);transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.pdoor i::before{content:"";position:absolute;inset:30% 20% 7%;border:2px solid var(--door2);border-radius:2px}
+.pdoor i::after{content:"";position:absolute;top:52%;width:12px;height:12px;border-radius:50%;background:#F3B33D}
+.pdoor .pdL{left:0;transform-origin:left;border-right:2px solid var(--door2)}.pdoor .pdL::after{right:10px}
+.pdoor .pdR{right:0;transform-origin:right;border-left:2px solid var(--door2)}.pdoor .pdR::after{left:10px}
+.pdoor:hover i,.pdoor:focus-visible i{transform:scaleX(.16)}
+.pd-name{margin-top:16px!important;font:400 22px/1.15 'Rozha One',Georgia,serif;text-align:center}
+.pd-meta{font-size:15px;text-align:center;opacity:.9}
+@media (max-width:900px){.pdoors{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+.room{position:fixed;inset:0;z-index:70;background:var(--pc,#1E2A5A);color:#FFF4E4;clip-path:circle(0 at var(--rx,50%) var(--ry,50%));transition:clip-path .85s cubic-bezier(.5,0,.2,1);display:flex;align-items:flex-end;font:400 18px/1.55 'Hanken Grotesk',system-ui,sans-serif}
+.room[hidden]{display:none}
+.room.open{clip-path:circle(160vmax at var(--rx,50%) var(--ry,50%))}
+.room canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.room::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,8,30,.2),rgba(10,8,30,.9) 64%)}
+.room-in{position:relative;z-index:2;width:100%;max-width:1200px;max-height:100%;overflow-y:auto;margin:0 auto;padding:70px 48px 110px;display:flex;flex-direction:column;gap:14px;opacity:0;transform:translateY(24px);transition:opacity .5s .45s,transform .6s .45s}
+.room.open .room-in{opacity:1;transform:none}
+.room h2{font:400 clamp(48px,8vw,120px)/.95 'Rozha One',Georgia,serif;margin:0}
+.room p{margin:0;max-width:34em;font-size:21px}
+.room-facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 22px;margin:8px 0 0;max-width:44em;font-size:18px;line-height:1.45;padding-top:14px;border-top:1px solid rgba(255,244,228,.35)}
+.room-facts[hidden]{display:none}.room-facts dt{font-weight:600;color:#F3B33D;white-space:nowrap}.room-facts dd{margin:0}
+.room-act{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+@media (max-width:820px){.room-facts{grid-template-columns:1fr;gap:2px 0;font-size:16.5px}.room-facts dd{margin-bottom:8px}}
+.room .hv-btn{color:#FFF4E4;border-color:#FFF4E4}.room .hv-btn.gold{color:#1E2A5A;border-color:#F3B33D}
+
+/* the gate */
+/* ---- Knock on the door: the contact form. A large navy panel over the page: the door ring and the title on the left, the form on the right */
+.bell{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:24px;overflow:auto;background:rgba(10,14,36,.8);opacity:0;transition:opacity .25s;font:400 18px/1.5 'Hanken Grotesk',system-ui,sans-serif}
+.bell[hidden]{display:none}.bell.open{opacity:1}
+.bell-card{position:relative;width:min(1040px,100%);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:56px;padding:88px 56px 52px;background:#1E2A5A;color:#FFF4E4;border:2px solid #F3B33D;border-radius:18px;box-shadow:10px 10px 0 rgba(0,0,0,.4);overflow:hidden;transform:translateY(16px);transition:transform .3s cubic-bezier(.3,1.3,.5,1)}
+.bell.open .bell-card{transform:none}
+/* the top edge is a scalloped canopy, the same row of half circles that hangs over the first screen */
+.bell-card::before{content:"";position:absolute;left:0;right:0;top:0;height:26px;background:#B5463F;pointer-events:none}
+.bell-card::after{content:"";position:absolute;left:0;right:0;top:25px;height:18px;pointer-events:none;background:radial-gradient(circle at 17px 0,#B5463F 16.4px,transparent 17px) 0 0/34px 18px repeat-x}
+.bell-side,.bell-main{position:relative}
+.bell-side{display:flex;flex-direction:column;justify-content:flex-end;min-height:430px}
+/* the kundi: a brass ring on a studded door panel. It knocks twice as the form opens */
+.bell-knock{position:absolute;left:0;top:-22px;width:156px;height:195px;display:block}
+.bell-ring,.kn{transform-box:fill-box;transform-origin:50% 0}
+.bell.open .bell-ring{animation:kundi .66s .3s ease-in}
+@keyframes kundi{0%,46%,54%,90%,100%{transform:rotate(0)}28%{transform:rotate(-30deg)}76%{transform:rotate(-20deg)}}
+/* the same knock on the front door, before the form opens: the ring on the right leaf swings and the door takes two small hits */
+.door.knock .leafR .kn{animation:kundi .62s ease-in}
+.door.knock{animation:doorKnock .62s linear}
+@keyframes doorKnock{0%,44%,56%,88%,100%{transform:none}48%{transform:translateX(2px)}92%{transform:translateX(1.5px)}}
+.bell-say{display:none;position:absolute;left:0;top:16px;width:128px;height:115px}
+.bell-card.call .bell-knock{display:none}.bell-card.call .bell-say{display:block} /* inside the house nobody knocks: a speech bubble takes the ring's place */
+.hv .bell h2{font-size:80px;line-height:.92;color:#FFF4E4}
+.hv .bell-card:not(.call) h2{font-size:min(80px,7.3vw)} /* "Knock on" has to fit the left column on one line */
+.bell-sub{margin-top:20px!important;max-width:17em;font-size:21px;color:#F6DCCB}
+.bell-x{position:absolute;z-index:2;top:58px;right:18px;width:44px;height:44px;display:grid;place-items:center;padding:0;border:2px solid rgba(255,244,228,.45);border-radius:50%;background:transparent;color:#FFF4E4;cursor:pointer;transition:background .2s,color .2s}
+.bell-x:hover{background:#FFF4E4;border-color:#FFF4E4;color:#1E2A5A}
+.bell-form{display:grid}
+.bell-form label{margin:14px 0 8px;font-weight:600;font-size:17px}.bell-form label:first-child{margin-top:0}
+.bell-form input,.bell-form textarea{width:100%;padding:16px 18px;font:inherit;color:#1E2A5A;background:#FFF4E4;border:2px solid #FFF4E4;border-radius:10px}
+.bell-form textarea{min-height:132px;resize:vertical}
+.bell-form ::placeholder{color:#7C7890}
+.bell-form input:focus-visible,.bell-form textarea:focus-visible{outline:3px solid #F3B33D;outline-offset:2px}
+.bell-form [aria-invalid=true]{border-color:#FF8A7A}
+.bell-msg{font-size:15px;color:#FFB4A8}.bell-msg:not(:empty){margin-top:6px!important}
+.bell-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px}
+.bell .hv-btn{color:#FFF4E4;border-color:#FFF4E4}.bell .hv-btn.gold{color:#1E2A5A;border-color:#F3B33D}
+.bell .hv-btn:not(.gold):hover{background:#FFF4E4;color:#1E2A5A}
+.bell-done{display:grid;gap:12px;justify-items:start;align-content:center;min-height:100%}.bell-done[hidden],.bell-form[hidden]{display:none}
+.hv .bell-done h3{font-size:44px;line-height:1;color:#F3B33D;outline:0}
+.bell-thanks{font-size:21px}
+.bell-proto{font-size:15px;color:#C9BFD6;max-width:28em}
+.bell-done .hv-btn{margin-top:10px}
+@media (max-width:860px){
+  .bell{padding:14px;place-items:start center}
+  .bell-card{grid-template-columns:1fr;gap:22px;padding:60px 22px 26px}
+  .bell-card::before{height:20px}.bell-card::after{top:19px;height:14px;background:radial-gradient(circle at 13px 0,#B5463F 12.4px,transparent 13px) 0 0/26px 14px repeat-x}
+  .bell-x{top:44px;right:14px}
+  .bell-side{min-height:0}
+  .bell-knock{top:0;width:52px;height:65px}
+  .bell-say{top:2px;width:60px;height:54px}
+  .hv .bell h2{font-size:40px;line-height:1;min-height:66px;padding:0 44px 0 68px;display:flex;align-items:center}.hv .bell-card:not(.call) h2{font-size:min(40px,8.4vw)}.bell-sub{margin-top:12px!important;max-width:none;font-size:17px}
+  .bell-form input,.bell-form textarea{padding:13px 14px}.bell-form textarea{min-height:104px}
+  .bell-row .hv-btn{flex:1 1 auto;justify-content:center}
+  .hv .bell-done h3{font-size:32px}.bell-thanks{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){.bell,.bell-card{transition:none}.bell.open .bell-ring,.door.knock,.door.knock .leafR .kn{animation:none}}
+.hv-gate{position:relative;background:var(--door);padding:130px 0 150px}
+.gate-toran{position:absolute;left:0;right:0;top:-34px;width:100%;height:120px;z-index:3;pointer-events:none}
+.hv-gate h2{font-size:clamp(56px,7.6vw,112px);line-height:.96}
+.hv-gate .hv-wrap{display:flex;flex-direction:column;gap:22px}
+.gate-mail{font:400 clamp(26px,3vw,42px)/1.1 'Rozha One',Georgia,serif;color:#F3B33D!important;overflow-wrap:anywhere}
+.gate-links{display:flex;flex-wrap:wrap;gap:28px;font-weight:600}
+@media (max-width:400px){.gate-mail{font-size:6.3vw}} /* the address stays on one line on the narrowest phones */
+@media (pointer:coarse){.gate-links a,.gate-mail{position:relative}.gate-links a::after,.gate-mail::after{content:"";position:absolute;inset:-9px -4px}} /* a bigger target for a thumb, with no change to the look */
+@media (max-width:820px){.lantern.la{display:none}.lantern.lb{width:38px;right:24px}.room-in{padding:64px 24px 100px;gap:12px}.room h2{font-size:clamp(38px,11vw,48px)}.room p{font-size:18px}} /* a room with a lot to say scrolls inside itself on a small screen, so its title is never cut off */
+#dir-haveli>.hv{padding-bottom:0}
+
+/* My Jaipur: a page of its own. One road runs down it from north to south, through the hills, the old city and the new city, with a stop at each place. */
+.hv-terrace{position:relative;background:var(--court);color:var(--court-ink);
+  --w:calc(clamp(0,(var(--night) - .25)*133.4,100)*1%); /* evening stays light and warm */
+  --wl:calc(clamp(0,(var(--night) - .7)*334,100)*1%);
+  --m-land:color-mix(in oklch,#352D70 var(--w),#EDCBAC);--m-hill:color-mix(in oklch,#1B1742 var(--w),#D99A85);--m-hill2:color-mix(in oklch,#241E52 var(--w),#E4B29E);--m-water:color-mix(in oklch,#3A57B4 var(--w),#6FB1DC);
+  --m-pink:color-mix(in oklch,#6A4FA3 var(--w),#D8766D);--m-wallc:color-mix(in oklch,#A999E0 var(--w),#A8443D);--m-street:color-mix(in oklch,#5A4E9E var(--w),#FFF4E4);--m-green:color-mix(in oklch,#2F6B58 var(--w),#5DA877);
+  --m-block:color-mix(in oklch,#42388A var(--w),#DDB08E);--m-road:color-mix(in oklch,#1C1740 var(--w),#8E3A45);--m-kerb:color-mix(in oklch,#9C8BD0 var(--w),#FFF4E4);--m-label:color-mix(in oklch,#D6CEF5 var(--wl),#6A2E26);--m-house:color-mix(in oklch,#4E4394 var(--w),#FFF1DE);--m-green2:color-mix(in oklch,#3F8A72 var(--w),#86C79A);--m-hl:color-mix(in oklch,#3B3280 var(--w),#F0C7B5)}
+.hv:not(.on-terrace) .hv-terrace{display:none}
+.hv.on-terrace>*:not(.hv-terrace){display:none}
+.hv.on-terrace .hv-terrace{min-height:100vh;padding:0;display:flex;flex-direction:column}
+.hv.on-terrace .hv-terrace>.hv-wrap{width:100%;flex:1 0 auto}
+.hv-terrace .tr-back{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;background:var(--door);color:#FFF4E4;border:2px solid #F3B33D;border-radius:6px;font:400 18px/1 'Rozha One',Georgia,serif;text-decoration:none;transition:transform .2s}
+.hv-terrace .tr-back:hover{transform:translateX(-4px)}
+.tr-ask{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;margin-top:40px;padding-top:24px;border-top:2px solid color-mix(in srgb,var(--court-ink) 28%,transparent)}
+.tr-ask h3{font-size:26px;line-height:1.1}.tr-ask p{font-size:17px;margin-top:4px}
+.hv-terrace .hv-btn.gold{flex:none}
+@media (max-width:820px){
+}
+/* The terrace has the same sky as the front of the house. The real sky, hills, skyline, lamp and clock are moved here while this page is open, so there is only ever one of each. */
+.tr-sky{position:relative;height:34vh;min-height:230px;--px:0;--py:0;--zoom:0;--fade:1;--ox:50%;--oy:50%}
+.tr-sky-clip{position:absolute;inset:0;overflow:hidden}
+.tr-sky .l-sky{background:linear-gradient(var(--sky-a),var(--sky-b) 135%)}
+.tr-sky .l-sky canvas{height:135%}
+.tr-sky .l-hills svg{top:auto;bottom:-1vh}.tr-sky .l-city svg{top:auto;bottom:-2vh} /* on the terrace the hills and the city wall stand on the bottom edge of the sky at every screen size, so no strip of sky shows between the wall and the map */
+.tr-bar{position:absolute;z-index:5;top:22px;left:var(--gut);right:max(var(--gut),calc(3.2vw + 104px));display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.tr-sky .lamp{z-index:6}
+@media (max-width:820px){.tr-bar{left:24px;right:84px;top:16px}}
+/* The terrace railing closes the page: a handrail, a row of turned balusters you can see between, a bottom rail, and a post with a brass ball every ninth baluster. */
+.tr-rail{display:block;flex:none;position:relative;z-index:2;width:100%;height:190px;margin-top:84px;--rail:color-mix(in srgb,var(--trim) 30%,var(--wall-hi))}
+.rl-bal{fill:var(--rail)}
+.rl-rail,.rl-post{fill:color-mix(in srgb,var(--trim) 14%,var(--wall))}
+.rl-cap{fill:var(--rail)}
+.rl-ball{fill:#F3B33D}
+.rl-shine{fill:var(--trim);opacity:.75}
+.rl-base{fill:var(--wall-deep)}
+#view-haveli>.hv.on-terrace{padding-bottom:0} /* the railing is the last thing on the page, and the switch sits over its base */
+@media (max-width:820px){.tr-rail{margin-top:60px}}
+/* My Jaipur is a map that fills the page under the sky. North is at the top, places sit where they are in the city, and roads join them. */
+.mp-box{position:relative}
+.mp-frame{background:var(--m-land)}
+.mp-in{position:relative}
+/* the map never grows taller than the screen. On a wide, short window it stops growing, sits in the middle, and its edges fade into the land colour.
+   The script adds .cap to the map box whenever the map is narrower than the page */
+@media (min-width:821px){.mp-in{width:min(100%,calc(78vh*1500/640));margin:0 auto}}
+.mp-box.cap .mp-in::before,.mp-box.cap .mp-in::after{content:"";position:absolute;top:0;bottom:0;width:140px;z-index:5;pointer-events:none}
+.mp-box.cap .mp-in::before{left:0;background:linear-gradient(90deg,var(--m-land),transparent)}
+.mp-box.cap .mp-in::after{right:0;background:linear-gradient(270deg,var(--m-land),transparent)}
+.mp-map{display:block;width:100%;height:auto}
+.mp-lab{font:600 16px 'Hanken Grotesk',system-ui,sans-serif;fill:var(--m-label)}
+.mp-lab.sm{font-size:13px;font-weight:500}
+.mp-rose text{font:400 20px 'Rozha One',Georgia,serif;fill:var(--m-label)}
+.mp-city rect{fill:var(--m-pink)}
+.lit{fill:#F7C873;opacity:var(--night)}
+.hs{fill:var(--m-house)}.rf{fill:var(--m-pink)}.tr{fill:var(--m-green)}.tr2{fill:var(--m-green2)}
+.mp-roads path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.mp-roads .k0{stroke:var(--m-kerb);stroke-width:15}.mp-roads .b0{stroke:var(--m-road);stroke-width:10}
+.mp-roads .k1{stroke:var(--m-kerb);stroke-width:10}.mp-roads .b1{stroke:var(--m-road);stroke-width:6}
+.mp-roads .d0{stroke:var(--m-kerb);stroke-width:1.6;stroke-dasharray:7 8;stroke-linecap:butt;opacity:.8}
+.mp-route{fill:none;stroke:#F3B33D;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2 10}
+.mp-auto-in{filter:drop-shadow(0 2px 0 rgba(0,0,0,.25))}
+/* each place is a small arched picture standing on its spot. Its name shows only once the place is picked */
+.mp-marks{position:absolute;inset:0}
+.mp-top{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none} /* the rickshaw rides above the place pictures, so it is never hidden behind one */
+.mk{position:absolute;width:42px;height:50px;margin:-25px 0 0 -21px;padding:0;border:0;background:none;cursor:pointer;font:inherit;color:inherit}
+.mk-art{position:absolute;inset:0;border-radius:21px 21px 4px 4px;overflow:hidden;border:3px solid #1E2A5A;box-shadow:3px 3px 0 rgba(0,0,0,.2);transition:transform .25s cubic-bezier(.3,1.6,.4,1),border-color .2s}
+.mk-art svg{display:block;width:100%;height:100%}
+.mk-name{position:absolute;top:54px;left:50%;transform:translateX(-50%);width:max-content;max-width:124px;padding:3px 8px;border-radius:6px;background:#F3B33D;color:#1E2A5A;font:600 13px/1.2 'Hanken Grotesk',system-ui,sans-serif;text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.15);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s}
+.mk:hover .mk-art,.mk:focus-visible .mk-art{transform:scale(1.14)}
+.mk:focus-visible{outline:none}.mk:focus-visible .mk-art{border-color:#F3B33D}
+.mk.on{z-index:3}.mk.on .mk-art{transform:scale(1.22);border-color:#F3B33D}.mk.on .mk-name{opacity:1;visibility:visible}
+/* the title plate of the map. It names the map, tells the story of the picked place and starts the tour */
+.mp-tip{margin:28px var(--gut) 0;padding:18px 20px 20px;background:#1E2A5A;color:#FFF4E4;border:2px solid #F3B33D;border-radius:10px;box-shadow:6px 6px 0 rgba(0,0,0,.2);display:flex;flex-direction:column;gap:10px}
+.mp-tip .mp-title{font-size:30px;line-height:1}
+.mp-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;padding-bottom:12px;border-bottom:2px solid rgba(243,179,61,.5)}
+/* choose your ride: four small picture buttons. The chosen one is lifted and ringed in gold */
+.mp-ride{display:flex;flex-direction:column;gap:6px}
+.mp-ride-lab{font-size:13px;font-weight:600;color:#F3B33D}
+.mp-ride-opts{display:flex;gap:6px}
+.mp-ride-opts button{width:46px;height:40px;display:grid;place-items:center;padding:0;border:2px solid transparent;border-radius:8px;background:#FFF4E4;opacity:.62;cursor:pointer;transition:opacity .2s,transform .2s cubic-bezier(.3,1.5,.4,1),border-color .2s}
+.mp-ride-opts button svg{width:36px;height:30px;display:block}
+.mp-ride-opts button:hover{opacity:1}
+.mp-ride-opts button[aria-checked=true]{opacity:1;border-color:#F3B33D;transform:translateY(-3px);box-shadow:0 3px 0 rgba(0,0,0,.3)}
+/* the walker and the elephant move their legs while they travel */
+.ride-walk .lgA,.ride-walk .lgB,.ride-elephant .lgA,.ride-elephant .lgB{transform-box:fill-box;transform-origin:50% 0}
+.ride-walk .lgA{transform:rotate(-20deg)}.ride-walk .lgB{transform:rotate(20deg)}
+.mp-auto.go .ride-walk .lgA{animation:stepA .36s ease-in-out infinite alternate}.mp-auto.go .ride-walk .lgB{animation:stepB .36s ease-in-out infinite alternate}
+.mp-auto.go .ride-elephant .lgA{animation:plodA .55s ease-in-out infinite alternate}.mp-auto.go .ride-elephant .lgB{animation:plodB .55s ease-in-out infinite alternate}
+@keyframes stepA{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}@keyframes stepB{from{transform:rotate(24deg)}to{transform:rotate(-24deg)}}
+@keyframes plodA{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}@keyframes plodB{from{transform:rotate(9deg)}to{transform:rotate(-9deg)}}
+.mp-note{display:flex;flex-direction:column;gap:4px;min-height:98px}
+.mp-kind{font-weight:600;font-size:14px;color:#F3B33D}.mp-kind:empty,.mp-note h3:empty{display:none}
+.mp-tip .mp-note h3{font-size:22px;line-height:1.12}
+.mp-line{font-size:16px;line-height:1.45}
+.mp-note.swap>*{animation:swap .4s ease both}
+.mp-tour{align-self:flex-start;min-height:44px;padding:0 20px;border:0;border-radius:22px 22px 4px 4px;background:#F3B33D;color:#1E2A5A;font:600 16px/1 'Hanken Grotesk',system-ui,sans-serif;cursor:pointer;transition:background .2s}
+.mp-tour:hover{background:#FFD27A}.mp-tour[aria-pressed=true]{background:#FFF4E4}
+.mp-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.mp-back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 13px 0 11px;white-space:nowrap;border:2px solid #F3B33D;border-radius:22px 22px 4px 4px;background:transparent;color:#FFF4E4;font:600 16px/1 'Hanken Grotesk',system-ui,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.mp-back[hidden]{display:none}.mp-back svg{width:16px;height:16px}
+@media (max-width:360px){.mp-tip .mp-tour{padding:0 14px}.mp-back{padding:0 10px 0 8px}}
+.mp-back:hover{background:#F3B33D;color:#1E2A5A}
+.mp-back svg{flex:none;transition:transform .35s cubic-bezier(.3,1.5,.4,1)}.mp-back:hover svg,.mp-back:focus-visible svg{transform:rotate(-180deg)}
+@media (prefers-reduced-motion:reduce){.mp-back svg{transition:none}.mp-back:hover svg,.mp-back:focus-visible svg{transform:none}}
+/* the plate always sits under the map, in the same column as the rest of the page, so the map stays clear and the page edges line up.
+   From a tablet up it is one row: the title, then the place, then the two buttons */
+.mp-tip{scroll-margin-bottom:84px} /* when the page scrolls the plate into view it stops above the view switch */
+@media (min-width:900px){
+  .mp-tip{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 28px;padding:20px 26px}
+  .mp-head{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;justify-content:center;gap:12px;padding:2px 28px 2px 0;border-bottom:0;border-right:2px solid rgba(243,179,61,.5);align-self:stretch}
+  .mp-note{min-height:128px;justify-content:center}
+}
+@media (min-width:1200px){.mp-note{min-height:104px}} /* tall enough for the longest place line, so the plate never changes height */
+/* big screens: the map grows with the window, so the markers on it grow with the map. Inside the map one design pixel follows the map's own size */
+@media (min-width:1500px){.mp-in{--u:clamp(1px,min(calc(100vw/1500),calc(78vh/640)),2.6px)}}
+@media (max-width:820px){
+  .mp-frame{overflow-x:auto;-webkit-overflow-scrolling:touch}.mp-in{width:1140px}
+  .mk{width:34px;height:40px;margin:-20px 0 0 -17px}.mk-art{border-radius:17px 17px 4px 4px;border-width:2px}.mk-name{top:43px;font-size:12px;max-width:104px}
+  .mp-tip{margin:22px 24px 0}.mp-note{min-height:0}
+}

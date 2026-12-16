@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { SCROLL_REVEAL, onFirstView } from "@/lib/motion";
 
 type Props = {
   lines: string[];
@@ -12,6 +13,9 @@ type Props = {
   className?: string;
   style?: React.CSSProperties;
 };
+
+// easeOutExpo, written here because no shared stylesheet defines a curve variable any more.
+const EXPO = "cubic-bezier(0.16,1,0.3,1)";
 
 /** Clip-mask stacked-line slide-up reveal (easeOutExpo). */
 export default function StackedLines({
@@ -29,23 +33,15 @@ export default function StackedLines({
   const gated = play !== undefined;
 
   useEffect(() => {
-    if (gated) return;
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
-          io.disconnect();
-          setInview(true);
-        }
-      },
-      { threshold: 0.15 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
+    if (gated || !ref.current) return;
+    return onFirstView(ref.current, () => setInview(true));
   }, [gated]);
 
   const on = gated ? play : inview;
+  // Loader-gated intros keep their own timing; scroll reveals are capped.
+  const dur = gated ? duration : Math.min(duration, SCROLL_REVEAL.maxDuration);
+  const step = gated ? stagger : Math.min(stagger, SCROLL_REVEAL.maxSpread / 2);
+  const start = gated ? base : Math.min(base, SCROLL_REVEAL.maxDelay);
   const Tag = as as React.ElementType;
 
   return (
@@ -54,8 +50,8 @@ export default function StackedLines({
         <span className="clip-line" key={i}>
           <span
             style={{
-              transition: `transform ${duration}ms var(--expo), opacity ${duration}ms var(--expo)`,
-              transitionDelay: `${base + i * stagger}ms`,
+              transition: `transform ${dur}ms ${EXPO}, opacity ${dur}ms ${EXPO}`,
+              transitionDelay: `${start + i * step}ms`,
             }}
           >
             {line}

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { Spring, onTick, motionStr, type Config } from "./spring";
+import { SCROLL_REVEAL, onFirstView, reducedMotion } from "./motion";
 
 type State = Record<string, number>;
 
@@ -25,8 +26,10 @@ export function useInViewMotion(
     if (!el) return;
     const keys = Object.keys(from);
     keysRef.current = keys;
+    // Reduced motion: start at the end state, so nothing moves.
+    const still = reducedMotion();
     const springs: Record<string, Spring> = {};
-    keys.forEach((k) => (springs[k] = new Spring(from[k], config)));
+    keys.forEach((k) => (springs[k] = new Spring(still ? to[k] : from[k], config)));
     springsRef.current = springs;
     const base = opts.base || "";
 
@@ -43,26 +46,14 @@ export function useInViewMotion(
       apply();
     });
 
-    let io: IntersectionObserver | undefined;
-    if (!gated) {
-      io = new IntersectionObserver(
-        (entries) => {
-          if (entries[0].isIntersecting) {
-            io!.disconnect();
-            window.setTimeout(
-              () => keys.forEach((k) => springs[k].set(to[k])),
-              opts.delayIn || 0
-            );
-          }
-        },
-        { threshold: 0.12 }
-      );
-      io.observe(el);
-    }
+    const delay = Math.min(opts.delayIn || 0, SCROLL_REVEAL.maxDelay);
+    const stopWatching = gated
+      ? undefined
+      : onFirstView(el, () => window.setTimeout(() => keys.forEach((k) => springs[k].set(to[k])), delay));
 
     return () => {
       off();
-      io?.disconnect();
+      stopWatching?.();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -122,7 +113,7 @@ export function useParallax<T extends HTMLElement>(apply: (progress: number) => 
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || reducedMotion()) return;
     const off = onTick(() => {
       const r = el.getBoundingClientRect();
       const p = Math.max(0, Math.min(1, (window.innerHeight - r.top) / (window.innerHeight + r.height)));

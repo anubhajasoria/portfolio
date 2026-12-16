@@ -4,9 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "npm run css",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint .",
+    "css": "node docs/scale-px.js \"app/(haveli)/haveli/haveli.src.css\" \"app/(haveli)/haveli/haveli.css\" && node docs/scale-px.js components/ViewSwitch.src.css components/ViewSwitch.css"
   },
   "dependencies": {
     "lenis": "1.1.18",
@@ -19,6 +21,8 @@
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.1",
     "typescript": "^5"
   }
 }

@@ -3,18 +3,16 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Spring, onTick, motionStr } from "@/lib/spring";
-import { useUI } from "./Providers";
+import { useContactForm } from "@/lib/useContactForm";
 import Eyebrow from "./ui/Eyebrow";
 import StackedLines from "./reveal/StackedLines";
 import PillButton from "./ui/PillButton";
+import "./ContactModal.css";
 
-export default function ContactModal() {
-  const { modalOpen, closeModal } = useUI();
+// The main site's contact form. The page that shows it owns the open state.
+export default function ContactModal({ open: modalOpen, onClose: closeModal }: { open: boolean; onClose: () => void }) {
   const [mounted, setMounted] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-  const [success, setSuccess] = useState(false);
-  const [firstName, setFirstName] = useState("there");
-  const [error, setError] = useState<string | null>(null);
+  const { submit, reset, sending: submitting, success, error, firstName } = useContactForm();
 
   const backdropRef = useRef<HTMLDivElement | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
@@ -60,14 +58,15 @@ export default function ContactModal() {
       s.pO.set(0);
       s.pY.set(28);
       s.pS.set(0.96);
-      const t = window.setTimeout(() => {
-        setSubmitting(false);
-        setSuccess(false);
-        setFirstName("there");
-        setError(null);
-      }, 350);
+      const t = window.setTimeout(reset, 350);
       return () => window.clearTimeout(t);
     }
+  }, [modalOpen, reset]);
+
+  // Lock page scroll while open. Providers used to do this.
+  useEffect(() => {
+    document.documentElement.classList.toggle("locked", modalOpen);
+    return () => document.documentElement.classList.remove("locked");
   }, [modalOpen]);
 
   // Esc to close.
@@ -83,34 +82,13 @@ export default function ContactModal() {
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
-    const name = String(data.get("name") || "").trim();
-    const email = String(data.get("email") || "").trim();
-    const message = String(data.get("message") || "").trim();
-    setFirstName(name.split(/\s+/)[0] || "there");
-    setError(null);
-    setSubmitting(true);
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, message }),
-      });
-      if (!res.ok) {
-        const body = await res.json().catch(() => ({}));
-        throw new Error(body.error || "Failed to send message");
-      }
-      setSuccess(true);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to send message");
-    } finally {
-      setSubmitting(false);
-    }
+    await submit({ name: String(data.get("name") || ""), email: String(data.get("email") || ""), message: String(data.get("message") || "") });
   };
 
   if (!mounted) return null;
 
   return createPortal(
-    <div className={`modal ${modalOpen ? "open" : ""}`} aria-hidden={!modalOpen}>
+    <div className={`modal ${modalOpen ? "open" : ""}`} aria-hidden={!modalOpen} inert={!modalOpen}>
       <div className="modal-backdrop" ref={backdropRef} onClick={closeModal} />
       <div className="modal-panel" role="dialog" aria-modal="true" aria-label="Get in touch" ref={panelRef}>
         <div className="modal-head">
