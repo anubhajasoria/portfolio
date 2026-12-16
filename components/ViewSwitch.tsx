@@ -30,9 +30,10 @@ export default function ViewSwitch() {
     return () => list.forEach(clearTimeout);
   }, [router]);
 
-  // The new page is on screen: open the leaves again.
+  // A new page is on screen: open the leaves again. Usually it is the one asked for, but if
+  // Back (or anything else) lands the visitor elsewhere, the leaves must still open.
   useEffect(() => {
-    if (pending.current !== pathname) return;
+    if (!pending.current) return;
     pending.current = null;
     later(() => {
       leaves.current?.classList.remove("shut");
