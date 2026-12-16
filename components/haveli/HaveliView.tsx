@@ -11,7 +11,7 @@ import BellModal, { type BellKind } from "./BellModal";
 // runHaveli drives it the same way the prototype's script did.
 // The one React part is the contact form: a [data-bell] click sends "haveli:bell" and this opens BellModal.
 export default function HaveliView() {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLElement>(null);
   // The page it opened on picks the headings (see haveliMarkup). It is built once and kept in state: React 19 rewrites
   // innerHTML whenever this object changes, even with the same text, and that would swap the house for fresh nodes
   // runHaveli never wired. The bell's state and the address both re-render this component, so the object must stay the same.
@@ -44,7 +44,7 @@ export default function HaveliView() {
 
   return (
     <>
-      <div className="view" id="view-haveli" ref={ref} dangerouslySetInnerHTML={markup} />
+      <main className="view" id="view-haveli" ref={ref} dangerouslySetInnerHTML={markup} />
       {hv && <BellModal container={hv} kind={bell?.kind ?? null} onClose={close} />}
     </>
   );
