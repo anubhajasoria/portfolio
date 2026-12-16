@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import "./fonts.css";
 import "./globals.css";
 import { SITE } from "@/lib/data";
 import { siteJsonLd } from "@/lib/seo";
 import ViewSwitch from "@/components/ViewSwitch";
 import JsonLd from "@/components/JsonLd";
+import { preload } from "react-dom";
 
 // Only what every page shares. Each page brings its own title, description, canonical
 // address, robots rule and link preview (lib/seo.ts), so the 404 page gets none of
@@ -15,15 +17,15 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  // The fonts live on this site (app/fonts.css). Start fetching the Latin files at once, before
+  // the stylesheet says they are needed. React writes each <link rel="preload"> into <head> once
+  // (a hand-written <link> there came out twice). crossOrigin is required: fonts are always
+  // fetched in CORS mode, and a preload without it is thrown away and fetched again.
+  preload("/fonts/hanken-grotesk-v12-latin.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+  preload("/fonts/rozha-one-v17-latin.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   return (
     <html lang="en">
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Rozha+One&display=swap"
-          rel="stylesheet"
-        />
         <JsonLd data={siteJsonLd} />
       </head>
       <body suppressHydrationWarning>
