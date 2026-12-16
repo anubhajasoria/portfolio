@@ -115,35 +115,10 @@ Done on 16 December 2026. Kept here as a record.
 - Result: the right font shows sooner and nothing shifts as fonts arrive. The Lighthouse mobile score did not improve. My Jaipur reads 88, with its main content at about 3.6 s in the simulated test and about 1.6 s in the applied test.
 - One known pixel: on the terrace at 1920 wide, one pixel at the right edge of the skyline shades slightly differently since the font change, in every run. The layout is identical to a thousandth of a pixel, so it is how Chrome draws that edge, not a shift. Accepted as drawing noise.
 
-## 4. My Jaipur: show the terrace without waiting for the script
+## 4. My Jaipur: show the terrace without waiting for the script: closed
 
-Parked on 16 December 2026. Found while doing entry 3.
+Parked on 16 December 2026, found while doing entry 3. Closed the same day. Kept here as a record. Do not run it.
 
-### Why it matters
-
-On a direct visit to `/jaipur`, the biggest thing on screen is the terrace bar, and it only paints after the page's JavaScript has run. That is why the simulated mobile test shows the main content at about 3.6 s, over the 2.5 s line. The fonts were not the cause.
-
-### Why it is parked
-
-- It is not urgent. With a really slowed network the same page shows its content in about 1.6 s. The two tests disagree, so real visitor numbers should decide.
-- The fix changes what a visitor sees while the page loads, even though the finished page is identical. That needs Anubha's yes first.
-
-### Check before doing it
-
-After the site has been live for a few weeks, open Core Web Vitals in Google Search Console and look at `/jaipur` on mobile. If largest contentful paint is under 2.5 s for real visitors, close this entry and do nothing.
-
-### What to change, if the real numbers are slow
-
-1. On `/jaipur`, the server HTML already carries the terrace state: the same classes and attributes the script sets today when the terrace is open. The first paint then shows the terrace with no script.
-2. The script, when it starts, finds the terrace already open and only attaches its behaviour. It must not replay the climb or reset the state.
-3. `/haveli` is untouched.
-
-### Rules
-
-- The finished page is pixel for pixel the same as today. Use the brief 6 screenshot comparison.
-- Record the loading of `/jaipur` on a slowed connection before and after, and show Anubha both recordings. She approves the new loading before it is committed.
-- No console errors. Lint and build pass.
-
-### Paste line for Claude Code, when she decides
-
-"Read docs/haveli-deferred.md and do entry 4. Show me the before and after loading recordings before you commit."
+- The worry: on a direct visit to `/jaipur`, the terrace bar only painted after the page's JavaScript ran. Lighthouse's simulated mobile test put the main content at about 3.6 s, over the 2.5 s line.
+- Why it is closed: PageSpeed Insights gave `/jaipur` 100 on mobile on 16 December 2026. Nothing was changed.
+- If it ever comes back: the fix was to have the server HTML carry the terrace's open state on `/jaipur`, so the first paint shows the terrace with no script, and the script only attaches its behaviour when it starts. The finished page must stay pixel for pixel the same, and Anubha approves the new loading before it is committed.
