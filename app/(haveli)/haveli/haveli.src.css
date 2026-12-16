@@ -74,7 +74,7 @@ body:has(#view-haveli){background:#B5463F;-webkit-font-smoothing:auto}
 #view-haveli .hv.t-night .sun{opacity:0}
 /* The moon keeps its own clock and shape: the script sets where it is and draws tonight's phase. Faint by day, bright at night. */
 #view-haveli .l-sky .moon{position:absolute;left:var(--moon-x,70%);top:var(--moon-y,10vh);transform:translate(-50%,-50%);width:clamp(56px,6.5vw,92px);overflow:visible;opacity:0;filter:drop-shadow(0 0 16px rgba(244,239,224,.6));transition:left 1.2s cubic-bezier(.4,0,.2,1),top 1.2s cubic-bezier(.4,0,.2,1),opacity 1.2s}
-#view-haveli .l-sky .moon.up{opacity:calc(.3 + var(--night)*.7)}
+#view-haveli .l-sky .moon.up{opacity:calc(.15 + var(--night)*.85)} /* faint by day, like the real daytime moon; full at night */
 #view-haveli .moon-lit{fill:#F4EFE0}#view-haveli .moon-dark{fill:#F4EFE0;opacity:.1}
 #view-haveli .cloud{position:absolute;height:30px;border-radius:999px;background:var(--cloud);opacity:0;transition:opacity 1.2s;animation:drift 70s linear infinite}
 #view-haveli .cloud::before,#view-haveli .cloud::after{content:"";position:absolute;border-radius:50%;background:inherit}
