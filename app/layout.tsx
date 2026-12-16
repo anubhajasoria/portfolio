@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   authors: [{ name: SITE.name, url: SITE.url }],
   creator: SITE.name,
+  verification: { google: "upLqj2Ub0vY73w2CenphYgQZvXxRWcm7RkxYNqdx7Mo" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
