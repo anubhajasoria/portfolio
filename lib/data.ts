@@ -26,7 +26,7 @@ export const PAGES = {
     title: `${SITE.name} — ${SITE.role} | React, React Native & Next.js`,
     ogTitle: `${SITE.name} — ${SITE.role}`,
     description:
-      "Full stack developer in Jaipur, India. 4+ years building web and mobile apps in React, React Native, Next.js and Firebase. Open to freelance and full-time work.",
+      "Full stack developer in Jaipur, India. 4+ years building web and mobile apps in React, React Native and Next.js. Open to freelance and full-time roles.",
     image: { url: "/og.png", alt: `${SITE.name} — ${SITE.role} portfolio` },
   },
   haveli: {
@@ -40,7 +40,7 @@ export const PAGES = {
     path: "/jaipur",
     title: "Offbeat Jaipur by a local | Places, food and things to do",
     description:
-      "A Jaipur resident picks the places worth your time: food, cafes, temples, a morning hike and a leopard safari. Coming to Jaipur? Tell me when and I will plan it.",
+      "A Jaipur resident picks the places worth your time: food, cafes, temples, a morning hike and a leopard safari. Coming to Jaipur? I will help you plan.",
     image: { url: "/og-jaipur.png", alt: "An illustrated map of Jaipur with the title My Jaipur." },
   },
 } as const;
