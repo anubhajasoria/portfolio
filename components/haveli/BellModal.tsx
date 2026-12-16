@@ -97,8 +97,17 @@ export default function BellModal({ container, kind, onClose }: {
       else if (e.shiftKey && at === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && at === last) { e.preventDefault(); first.focus(); }
     };
+    // The wheel and swipes too: the house turns them into a walk through the door behind the form.
+    // Only stopped, never cancelled, so they still scroll the form itself.
+    const hush = (e: Event) => e.stopPropagation();
     window.addEventListener("keydown", onKey, true);
-    return () => window.removeEventListener("keydown", onKey, true);
+    window.addEventListener("wheel", hush, { capture: true, passive: true });
+    window.addEventListener("touchmove", hush, { capture: true, passive: true });
+    return () => {
+      window.removeEventListener("keydown", onKey, true);
+      window.removeEventListener("wheel", hush, true);
+      window.removeEventListener("touchmove", hush, true);
+    };
   }, [isOpen]);
 
   useEffect(() => { if (success) doneRef.current?.focus({ preventScroll: true }); }, [success]);
