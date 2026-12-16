@@ -80,19 +80,20 @@ export function pageJsonLd(page: Page) {
     description: page.description,
     inLanguage: "en",
     isPartOf: { "@id": ID.website },
-    about: { "@id": ID.person },
+    // /jaipur is about her and about the city.
+    about: isJaipur ? [{ "@id": ID.person }, { "@type": "City", name: "Jaipur", sameAs: "https://en.wikipedia.org/wiki/Jaipur" }] : { "@id": ID.person },
     author: { "@id": ID.person },
     ...(isJaipur && { mainEntity: { "@id": `${url}#places` } }),
   };
   const places = {
     "@type": "ItemList",
     "@id": `${url}#places`,
-    name: "My Jaipur",
+    name: "Places a Jaipur resident goes to",
     numberOfItems: JAIPUR_PLACES.length,
     itemListElement: JAIPUR_PLACES.map((p, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      item: { "@type": "Place", name: p.name, description: p.line, address: JAIPUR },
+      item: { "@type": p.type, name: p.name, description: p.line, address: JAIPUR },
     })),
   };
   return { "@context": "https://schema.org", "@graph": isJaipur ? [webPage, places] : [webPage] };

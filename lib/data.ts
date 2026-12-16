@@ -205,19 +205,21 @@ export const RESUME = {
 // My Jaipur: the places on the terrace map, in the order the map numbers them. The haveli
 // shows kind, name and line in the map's title plate; the /jaipur page's search summary lists
 // the same words. node is where the marker sits on the map and art is its little picture,
-// both drawn in components/haveli/haveli-script.ts.
+// both drawn in components/haveli/haveli-script.ts. type is the schema.org kind of place the
+// structured data gives it (lib/seo.ts), picked from kind: Temple wins over hike, and the two
+// "Where I studied" places go by their names. Lake, street food and wildlife are TouristAttraction.
 export const JAIPUR_PLACES = [
-  { name: "Sagar", kind: "Lake, north east", node: "sagar", art: "sagar", line: "A serene lake behind Amber Fort. People often miss it." },
-  { name: "Garh Ganesh Temple", kind: "Temple and hike, north", node: "garh", art: "garh", line: "A morning hike, with a panoramic view of Jaipur at the top." },
-  { name: "Maheshwari Girls Public School", kind: "Where I studied, north west", node: "school", art: "school", line: "I spent 11 years here. It introduced me to my creative side." },
-  { name: "Govind Dev Ji", kind: "Temple, old city", node: "govind", art: "govind", line: "People say Jaipur runs on Thakur ji's blessing. The chants mesmerise everyone, and you meet the most devoted people here." },
-  { name: "The Johri", kind: "Restaurant, old city", node: "johri", art: "johri", line: "The hotel it sits in holds a Michelin Key. Dinner here gives you a hint why." },
-  { name: "Native Cocktail Room", kind: "Cocktail bar", node: "native", art: "native", line: "The best cocktails in the city, and the best place for a date night." },
-  { name: "St. Xavier's College", kind: "Where I studied", node: "xav", art: "xavier", line: "It kickstarted my career. I found my best people here, including my husband." },
-  { name: "Meraaki Kitchen", kind: "Restaurant, west", node: "meraaki", art: "meraaki", line: "My go to place for family dinners, and the best vegetarian restaurant in Jaipur." },
-  { name: "Half Light Coffee Roasters", kind: "Coffee", node: "half", art: "coffee", line: "I come for the smell of freshly roasted coffee, and I stay for the vibe." },
-  { name: "Natural's Ice Cream", kind: "Ice cream, south west", node: "nat", art: "ice", line: "Nothing beats this ice cream. It is light, and one scoop is never enough for me." },
-  { name: "Central Park", kind: "Park", node: "cpark", art: "park", line: "Joggers, walkers, laughing clubs, golfers, picnics and a book club. It has it all, to the sound of birds." },
-  { name: "Raja Park", kind: "Street food, south east", node: "raja", art: "raja", line: "A street food haul. Every cuisine has a spot here." },
-  { name: "Jhalana Leopard Safari", kind: "Wildlife, south east", node: "jhalana", art: "jhalana", line: "Jaipur has leopards for neighbours. Go at dawn, before the city wakes up, and say hello." },
+  { name: "Sagar", type: "TouristAttraction", kind: "Lake, north east", node: "sagar", art: "sagar", line: "A serene lake behind Amber Fort. People often miss it." },
+  { name: "Garh Ganesh Temple", type: "HinduTemple", kind: "Temple and hike, north", node: "garh", art: "garh", line: "A morning hike, with a panoramic view of Jaipur at the top." },
+  { name: "Maheshwari Girls Public School", type: "School", kind: "Where I studied, north west", node: "school", art: "school", line: "I spent 11 years here. It introduced me to my creative side." },
+  { name: "Govind Dev Ji", type: "HinduTemple", kind: "Temple, old city", node: "govind", art: "govind", line: "People say Jaipur runs on Thakur ji's blessing. The chants mesmerise everyone, and you meet the most devoted people here." },
+  { name: "The Johri", type: "Restaurant", kind: "Restaurant, old city", node: "johri", art: "johri", line: "The hotel it sits in holds a Michelin Key. Dinner here gives you a hint why." },
+  { name: "Native Cocktail Room", type: "BarOrPub", kind: "Cocktail bar", node: "native", art: "native", line: "The best cocktails in the city, and the best place for a date night." },
+  { name: "St. Xavier's College", type: "CollegeOrUniversity", kind: "Where I studied", node: "xav", art: "xavier", line: "It kickstarted my career. I found my best people here, including my husband." },
+  { name: "Meraaki Kitchen", type: "Restaurant", kind: "Restaurant, west", node: "meraaki", art: "meraaki", line: "My go to place for family dinners, and the best vegetarian restaurant in Jaipur." },
+  { name: "Half Light Coffee Roasters", type: "CafeOrCoffeeShop", kind: "Coffee", node: "half", art: "coffee", line: "I come for the smell of freshly roasted coffee, and I stay for the vibe." },
+  { name: "Natural's Ice Cream", type: "IceCreamShop", kind: "Ice cream, south west", node: "nat", art: "ice", line: "Nothing beats this ice cream. It is light, and one scoop is never enough for me." },
+  { name: "Central Park", type: "Park", kind: "Park", node: "cpark", art: "park", line: "Joggers, walkers, laughing clubs, golfers, picnics and a book club. It has it all, to the sound of birds." },
+  { name: "Raja Park", type: "TouristAttraction", kind: "Street food, south east", node: "raja", art: "raja", line: "A street food haul. Every cuisine has a spot here." },
+  { name: "Jhalana Leopard Safari", type: "TouristAttraction", kind: "Wildlife, south east", node: "jhalana", art: "jhalana", line: "Jaipur has leopards for neighbours. Go at dawn, before the city wakes up, and say hello." },
 ] as const;
