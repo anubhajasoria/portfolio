@@ -18,8 +18,8 @@ export const SITE = {
 // The three pages search engines and link previews see. Shown in the browser tab and in
 // previews, never on the page itself. The head tags, the sitemap, the structured data,
 // the tab text the haveli sets when you climb to the terrace, and llms.txt all read
-// from here. image is the link-preview picture (1200 by 630).
-const OG_IMAGE = { url: "/og.png", alt: `${SITE.name} — ${SITE.role} portfolio` };
+// from here. image is the link-preview picture (1200 by 630): the résumé uses og.png, and
+// the haveli and My Jaipur each have their own card.
 export const PAGES = {
   home: {
     path: "/",
@@ -27,21 +27,21 @@ export const PAGES = {
     ogTitle: `${SITE.name} — ${SITE.role}`,
     description:
       "Full stack developer in Jaipur, India. 4+ years building web and mobile apps in React, React Native, Next.js and Firebase. Open to freelance and full-time work.",
-    image: OG_IMAGE,
+    image: { url: "/og.png", alt: `${SITE.name} — ${SITE.role} portfolio` },
   },
   haveli: {
     path: "/haveli",
     title: "Anubha Jasoria | Portfolio built as a Jaipur haveli",
     description:
       "A portfolio you walk through like a haveli in Jaipur. I am a full stack developer and team lead building web and mobile apps in React, Next.js and Firebase.",
-    image: OG_IMAGE,
+    image: { url: "/og-haveli.png", alt: "The front door of a haveli with the name Anubha Jasoria beside it." },
   },
   jaipur: {
     path: "/jaipur",
     title: "Offbeat Jaipur by a local | Places, food and things to do",
     description:
       "A Jaipur resident picks the places worth your time: food, cafes, temples, a morning hike and a leopard safari. Coming to Jaipur? Tell me when and I will plan it.",
-    image: OG_IMAGE,
+    image: { url: "/og-jaipur.png", alt: "An illustrated map of Jaipur with the title My Jaipur." },
   },
 } as const;
 
