@@ -14,6 +14,9 @@ type Props = {
   style?: React.CSSProperties;
 };
 
+// easeOutExpo, written here because no shared stylesheet defines a curve variable any more.
+const EXPO = "cubic-bezier(0.16,1,0.3,1)";
+
 /** Clip-mask stacked-line slide-up reveal (easeOutExpo). */
 export default function StackedLines({
   lines,
@@ -47,7 +50,7 @@ export default function StackedLines({
         <span className="clip-line" key={i}>
           <span
             style={{
-              transition: `transform ${dur}ms var(--expo), opacity ${dur}ms var(--expo)`,
+              transition: `transform ${dur}ms ${EXPO}, opacity ${dur}ms ${EXPO}`,
               transitionDelay: `${start + i * step}ms`,
             }}
           >
