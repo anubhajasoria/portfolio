@@ -9,6 +9,7 @@ const LAST_MODIFIED: Record<keyof typeof PAGES, string> = {
   haveli: "2026-12-16",
   jaipur: "2026-12-17", // the shelf of guides
   eat: "2026-12-17",
+  hire: "2026-12-17",
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {

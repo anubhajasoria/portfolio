@@ -62,5 +62,5 @@
 
 @media print {
   .rv { padding: 0; max-width: none; }
-  .rv .rv-btn { display: none; }
+  .rv .rv-btn, .rv .rv-hire { display: none; } /* buttons and the link to /hire mean nothing on paper */
 }
