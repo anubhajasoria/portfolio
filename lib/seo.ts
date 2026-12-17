@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { EDUCATION, JAIPUR_PLACES, KNOWS_ABOUT, PAGES, PROGRAMS, SITE } from "@/lib/data";
+import type { Guide } from "@/lib/guides/types";
 
 type Page = (typeof PAGES)[keyof typeof PAGES];
 
@@ -24,7 +25,7 @@ export function pageMetadata(page: Page): Metadata {
       googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
     },
     openGraph: {
-      type: "website",
+      type: "type" in page ? page.type : "website",
       url,
       siteName: SITE.name,
       title: ogTitle,
@@ -47,6 +48,7 @@ export function pageMetadata(page: Page): Metadata {
 const ID = { person: `${SITE.url}/#person`, website: `${SITE.url}/#website` };
 const JAIPUR = { "@type": "PostalAddress", addressLocality: "Jaipur", addressRegion: "Rajasthan", addressCountry: "IN" };
 const job = PROGRAMS[0]; // the current role
+const CITY = { "@type": "City", name: "Jaipur", sameAs: "https://en.wikipedia.org/wiki/Jaipur" };
 
 // Who the site is about, and the site itself. On every page, from app/layout.tsx.
 export const siteJsonLd = {
@@ -81,7 +83,7 @@ export function pageJsonLd(page: Page) {
     inLanguage: "en",
     isPartOf: { "@id": ID.website },
     // /jaipur is about her and about the city.
-    about: isJaipur ? [{ "@id": ID.person }, { "@type": "City", name: "Jaipur", sameAs: "https://en.wikipedia.org/wiki/Jaipur" }] : { "@id": ID.person },
+    about: isJaipur ? [{ "@id": ID.person }, CITY] : { "@id": ID.person },
     author: { "@id": ID.person },
     ...(isJaipur && { mainEntity: { "@id": `${url}#places` } }),
   };
@@ -97,4 +99,32 @@ export function pageJsonLd(page: Page) {
     })),
   };
   return { "@context": "https://schema.org", "@graph": isJaipur ? [webPage, places] : [webPage] };
+}
+
+// A traveller guide: an Article by her, about Jaipur, and the trail back to My Jaipur (BreadcrumbList).
+// No reviews, ratings or offers: the guide gives opinions about named places, not scores.
+export function guideJsonLd(page: Page, guide: Guide) {
+  const url = pageUrl(page);
+  const article = {
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline: guide.title,
+    description: page.description,
+    image: SITE.url + page.image.url,
+    datePublished: guide.published,
+    dateModified: guide.modified,
+    inLanguage: "en",
+    author: { "@id": ID.person },
+    publisher: { "@id": ID.person },
+    mainEntityOfPage: url,
+    about: CITY,
+  };
+  const trail = {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "My Jaipur", item: pageUrl(PAGES.jaipur) },
+      { "@type": "ListItem", position: 2, name: guide.title, item: url },
+    ],
+  };
+  return { "@context": "https://schema.org", "@graph": [article, trail] };
 }

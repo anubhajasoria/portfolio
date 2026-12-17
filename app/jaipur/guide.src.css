@@ -1,0 +1,82 @@
+/* The traveller guides' styles, copied from docs/guide-where-locals-eat.css. Sizes are in plain pixels here;
+   npm run css turns each one into calc(N*var(--u)) in guide.css, the file the page loads.
+   Next.js keeps a page's styles loaded after you leave it, so every rule only applies inside .gd, the guide's
+   wrapper. The prototype's :root and body rules sit on html:has(.gd) and body:has(.gd) for the same reason. */
+
+/* --u is one design pixel, as on the haveli: 1px up to 1500 wide, then it grows with the window */
+html:has(.gd){--u:1px}
+@media (min-width:1500px){html:has(.gd){--u:clamp(1px,min(calc(100vw/1500),calc(100vh/844)),2.6px)}}
+html:has(.gd){--cream:#FFF4E4;--paper:#FCE3CF;--navy:#1E2A5A;--red:#B5463F;--maroon:#8C2F2F;--gold:#F3B33D;--ink:#3A2A2A;--pad:48px;-webkit-text-size-adjust:100%}
+@media (max-width:820px){html:has(.gd){--pad:24px}}
+body:has(.gd){background:var(--paper);color:var(--ink);font:400 18px/1.6 'Hanken Grotesk',system-ui,sans-serif;-webkit-font-smoothing:auto}
+
+/* Undo the app/globals.css resets the prototype never had: links are underlined, and ::before and ::after
+   measure their size without the border, as browsers do by default. That is what makes the stall dots on
+   the Raja Park lane 28 pixels wide. */
+.gd a{color:inherit;text-decoration:revert}
+.gd *::before,.gd *::after{box-sizing:revert}
+
+.gd h1,.gd h2,.gd h3{font-family:'Rozha One',Georgia,serif;font-weight:400;color:var(--navy);margin:0}
+.gd p{margin:0}
+.gd .wrap{max-width:1200px;margin:0 auto;padding:0 var(--pad)}
+.gd :focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:6px}
+/* the haveli's red canopy runs across the top of every guide */
+.gd .canopy{height:26px;background:var(--red)}
+.gd .canopy::after{content:"";display:block;height:18px;transform:translateY(25px);background:radial-gradient(circle at 17px 0,var(--red) 16.4px,transparent 17px) 0 0/34px 18px repeat-x}
+.gd .top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:44px}
+.gd .back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:2px solid var(--navy);border-radius:10px;background:var(--cream);color:var(--navy);font:400 17px/1 'Rozha One',serif;text-decoration:none;box-shadow:3px 3px 0 var(--navy)}
+.gd .back:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--navy)}
+.gd .who{margin-top:16px;font-size:16px;color:#6B4A44}
+.gd .hero{padding:56px 0 40px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:end}
+.gd .tile.hero-art{width:clamp(220px,24vw,320px);border-width:4px;border-radius:160px 160px 14px 14px;box-shadow:8px 8px 0 var(--maroon)}
+.gd .hero h1{font-size:clamp(44px,7.2vw,96px);line-height:.95;max-width:12ch}
+.gd .dek{margin-top:24px;max-width:34ch;font-size:clamp(20px,2vw,24px);line-height:1.4;color:var(--navy);font-weight:500}
+.gd .strip{display:flex;flex-wrap:wrap;gap:18px 22px;list-style:none;margin:44px 0 0;padding:0}
+.gd .strip li{display:flex;flex-direction:column;align-items:center;gap:8px;width:92px;font-size:14px;line-height:1.2;text-align:center;font-weight:600;color:var(--navy)}
+.gd .tile{display:block;width:84px;aspect-ratio:5/6;border:3px solid var(--navy);border-radius:42px 42px 8px 8px;overflow:hidden;background:var(--cream);flex:none}
+.gd .tile svg{display:block;width:100%;height:100%}
+.gd .intro{max-width:62ch;padding:8px 0 24px;display:grid;gap:16px;font-size:20px;line-height:1.55}
+.gd .intro strong{font-weight:600;color:var(--navy)}
+/* one place: the story on the left, her order on a paper slip on the right */
+.gd .place{scroll-margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;align-items:start;padding:56px 0;border-top:2px solid rgba(30,42,90,.16)}
+.gd .place.flip{grid-template-columns:340px minmax(0,1fr)}.gd .place.flip .chit-w{order:-1}
+.gd .place-main{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:start}
+.gd .place-main .tile{width:112px;border-radius:56px 56px 10px 10px}
+.gd .place h2{font-size:clamp(32px,3.6vw,46px);line-height:1.02;margin-bottom:16px}
+.gd .kind{font-size:15px;font-weight:600;color:var(--maroon);margin-bottom:6px}
+.gd .place-main p+p{margin-top:14px}.gd .place-main div{max-width:58ch}
+.gd .chit-w{filter:drop-shadow(4px 5px 0 rgba(30,42,90,.22));transform:rotate(-1.4deg)}
+.gd .flip .chit-w{transform:rotate(1.2deg)}
+.gd .chit{background:var(--cream);padding:26px 26px 38px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%}
+.gd .chit h3{font-size:24px;padding-bottom:12px;border-bottom:2px dashed rgba(30,42,90,.45)}
+.gd .chit ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.gd .chit li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 14px;font-weight:600;color:var(--navy);line-height:1.3}
+.gd .chit li em{font-style:normal;font-weight:400;font-size:15px;color:#6B4A44;text-align:right;margin-left:auto}
+.gd .chit-foot{margin-top:16px;padding-top:12px;border-top:2px dashed rgba(30,42,90,.45);font-size:16px;color:var(--maroon);font-weight:600}
+/* Each slip is clipped away until its section scrolls into view, then components/guide/SlipReveal.tsx adds .in.
+   The prototype marked "script is running" with a js class; (scripting:enabled) asks the browser the same
+   thing before anything runs, so the slips are hidden from the first paint, with no flash. With reduced
+   motion on, or with no script, the slips are simply there. */
+@media (scripting:enabled) and (prefers-reduced-motion:no-preference){.gd .chit-w{clip-path:inset(0 0 100% 0);transition:clip-path .7s cubic-bezier(.2,.7,.2,1)}.gd .chit-w.in{clip-path:inset(-12px -12px -12px -12px)}}
+/* Raja Park is a walk down one lane, so its five stalls sit on a road like the one on the map */
+.gd .lane-sec{grid-template-columns:1fr}
+.gd .lane{list-style:none;margin:8px 0 0;padding:34px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;position:relative}
+.gd .lane::before{content:"";position:absolute;left:0;right:0;top:11px;border-top:4px dashed var(--maroon)}
+.gd .lane li{position:relative;display:grid;gap:4px;align-content:start}
+.gd .lane li::before{content:"";position:absolute;left:0;top:-34px;width:22px;height:22px;border-radius:50%;background:var(--gold);border:3px solid var(--navy)}
+.gd .lane b{font:400 22px/1.1 'Rozha One',serif;color:var(--navy)}.gd .lane span{font-size:17px;line-height:1.35}
+/* the famous ones she skips, on the navy panel the map plate uses */
+.gd .skip{margin:24px 0 0;padding:56px;background:var(--navy);color:var(--cream);border:2px solid var(--gold);border-radius:18px;box-shadow:6px 6px 0 var(--maroon)}
+.gd .skip h2{color:var(--cream);font-size:clamp(34px,4.4vw,56px);line-height:1}
+.gd .skip-lede{margin-top:18px;max-width:56ch;font-size:20px;line-height:1.5}
+.gd .skip ul{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px}
+.gd .skip h3{color:var(--gold);font-size:26px;margin-bottom:8px}.gd .skip li p{line-height:1.5}
+.gd .ask{margin-top:44px;padding-top:32px;border-top:2px solid rgba(255,244,228,.25);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 40px}
+.gd .ask h3{color:var(--cream);font-size:30px;margin-bottom:6px}.gd .ask p{max-width:44ch}
+/* "Tell me when" is a link here (it opens an email, as on My Jaipur), so it also drops the underline */
+.gd .btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border:0;border-radius:10px;background:var(--gold);color:var(--navy);font:400 19px/1 'Rozha One',serif;text-decoration:none;cursor:pointer;box-shadow:3px 3px 0 var(--maroon)}
+.gd .btn:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--maroon)}.gd .btn:focus-visible{outline-color:var(--gold)}
+.gd .foot{padding-top:40px;padding-bottom:64px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;font-size:16px;color:#6B4A44}
+@media (max-width:980px){.gd .hero{grid-template-columns:1fr}.gd .tile.hero-art{display:none}.gd .place,.gd .place.flip{grid-template-columns:1fr;gap:32px}.gd .place.flip .chit-w{order:0}.gd .chit-w{max-width:380px}.gd .lane{grid-template-columns:1fr;gap:26px;padding:0 0 0 40px}.gd .lane::before{left:9px;right:auto;top:6px;bottom:6px;border-top:0;border-left:4px dashed var(--maroon)}.gd .lane li::before{left:-40px;top:2px}.gd .skip ul{grid-template-columns:1fr}}
+@media (max-width:560px){body:has(.gd){font-size:17px}.gd .hero{padding:36px 0 28px}.gd .top{padding-top:38px}.gd .strip{gap:14px 10px}.gd .strip li{width:calc((100% - 20px)/3)}.gd .tile{width:72px}.gd .place{padding:44px 0}.gd .place-main{grid-template-columns:1fr;gap:18px}.gd .place-main .tile{width:88px}.gd .skip{padding:36px 24px;border-radius:14px}.gd .intro{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.gd .back:hover,.gd .btn:hover{transform:none}}

@@ -491,6 +491,24 @@ body{margin:0;background:#B5463F}
 .hv.on-terrace .hv-terrace>.hv-wrap{width:100%;flex:1 0 auto}
 .hv-terrace .tr-back{display:inline-flex;align-items:center;gap:calc(8*var(--u));min-height:calc(40*var(--u));padding:0 calc(16*var(--u));background:var(--door);color:#FFF4E4;border:calc(2*var(--u)) solid #F3B33D;border-radius:calc(6*var(--u));font:400 calc(18*var(--u))/1 'Rozha One',Georgia,serif;text-decoration:none;transition:transform .2s}
 .hv-terrace .tr-back:hover{transform:translateX(calc(-4*var(--u)))}
+/* the shelf of traveller guides, above the invitation. One card per live guide */
+.tr-read{position:relative;z-index:2;margin-top:calc(40*var(--u))}
+.tr-read h3{font-size:calc(26*var(--u));line-height:1.1;margin-bottom:calc(18*var(--u))}
+.tr-read ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(22*var(--u))}
+.tr-read li:only-child{grid-column:span 2;max-width:calc(560*var(--u))}
+.hv .tr-card{display:flex;gap:calc(16*var(--u));align-items:center;min-height:100%;padding:calc(16*var(--u)) calc(18*var(--u));border:calc(2*var(--u)) solid #1E2A5A;border-radius:calc(14*var(--u));background:#FFF4E4;box-shadow:calc(4*var(--u)) calc(4*var(--u)) 0 #8C2F2F;color:#1E2A5A;text-decoration:none}
+.tr-card:hover{transform:translate(calc(1*var(--u)),calc(1*var(--u)));box-shadow:calc(3*var(--u)) calc(3*var(--u)) 0 #8C2F2F}
+.tr-card:focus-visible{outline:calc(3*var(--u)) solid #F3B33D;outline-offset:calc(3*var(--u))}
+.tr-card-art{flex:none;display:block;width:calc(58*var(--u));aspect-ratio:5/6;border:calc(3*var(--u)) solid #1E2A5A;border-radius:calc(29*var(--u)) calc(29*var(--u)) calc(6*var(--u)) calc(6*var(--u));overflow:hidden}
+.tr-card-art svg{display:block;width:100%;height:100%}
+.tr-card b{display:block;font-family:'Rozha One',serif;font-weight:400;font-size:calc(20*var(--u));line-height:1.12}
+.tr-card b+span{display:block;margin-top:calc(5*var(--u));font-size:calc(15*var(--u));line-height:1.3;color:#5A3A34}
+@media (max-width:980px){.tr-read ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.tr-read ul{grid-template-columns:1fr}.tr-read li:only-child{grid-column:auto}}
+@media (prefers-reduced-motion:reduce){.tr-card:hover{transform:none}}
+/* on the plate, a food place also links to its part of the guide */
+.hv .mp-more{margin-left:calc(6*var(--u));color:#F3B33D;font-weight:600;white-space:nowrap;text-underline-offset:calc(4*var(--u))}
+.mp-more:focus-visible{outline:calc(3*var(--u)) solid #F3B33D;outline-offset:calc(2*var(--u));border-radius:calc(4*var(--u))}
 .tr-ask{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:calc(20*var(--u)) calc(40*var(--u));align-items:center;justify-content:space-between;margin-top:calc(40*var(--u));padding-top:calc(24*var(--u));border-top:calc(2*var(--u)) solid color-mix(in srgb,var(--court-ink) 28%,transparent)}
 .tr-ask h3{font-size:calc(26*var(--u));line-height:1.1}.tr-ask p{font-size:calc(17*var(--u));margin-top:calc(4*var(--u))}
 .hv-terrace .hv-btn.gold{flex:none}
@@ -795,6 +813,8 @@ body{margin:0;background:#B5463F}
 <div class="mp-tip"><div class="mp-head"><h2 class="mp-title">My Jaipur</h2><div class="mp-ride" role="radiogroup" aria-labelledby="mp-ride-lab"><span class="mp-ride-lab" id="mp-ride-lab">Choose your ride</span><span class="mp-ride-opts"></span></div></div><div class="mp-note" aria-live="polite"><p class="mp-kind"></p><h3></h3><p class="mp-line"></p></div><div class="mp-acts"><button type="button" class="mp-tour" aria-pressed="false">Take the tour</button><button type="button" class="mp-back" aria-label="U-turn. Back to the start of the map" title="Back to the start" hidden><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4.5 14V6.5a3.25 3.25 0 0 1 6.5 0v4M8.4 8.2l2.6 2.7 2.6-2.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>U-turn</button></div></div>
 </div>
 <div class="hv-wrap">
+<!-- Guides for travellers. One card per guide that is live. On the real site each card links to /jaipur/<slug>. In this prototype it opens the guide's own prototype page. -->
+<div class="tr-read"><h3>Read before you come</h3><ul><li><a class="tr-card" href="https://claude.ai/artifact/CV1CudqDb7mWFyNj5iyiJC" target="_blank" rel="noopener"><span class="tr-card-art" aria-hidden="true"><svg viewBox="0 0 100 120" preserveAspectRatio="xMidYMid slice"><rect width="100" height="120" fill="#1E2A5A"/><circle cx="50" cy="66" r="39" fill="#C98A22"/><circle cx="50" cy="66" r="36" fill="#F3B33D"/><g stroke="#C98A22" stroke-width="2"><circle cx="31" cy="52" r="9.5" fill="#C2504A"/><circle cx="50" cy="44" r="9.5" fill="#FFF4E4"/><circle cx="69" cy="52" r="9.5" fill="#5DA877"/></g><circle cx="38" cy="78" r="13" fill="#F6E3C4" stroke="#C98A22" stroke-width="1.6"/><path d="M56 86a11 9 0 0 1 22 0z" fill="#FFF4E4" stroke="#C98A22" stroke-width="1.6"/></svg></span><span><b>Where a local eats in Jaipur</b><span>Six places, what I order, and four famous ones I skip.</span></span></a></li></ul></div>
 <div class="tr-ask"><div><h3>Coming to Jaipur?</h3><p>Tell me when, and I will tell you where to go, where to eat, what to skip and when to go.</p></div><a class="hv-btn gold" href="mailto:anubhajasoria@gmail.com?subject=Coming%20to%20Jaipur">Tell me when</a></div>
 </div>
 <svg class="tr-rail" aria-hidden="true" focusable="false"><defs>
@@ -1146,19 +1166,20 @@ const NODES={sagar:[1000,108],amber:[1058,170],jal:[922,238],ngate:[890,300],gar
 const ROADS=[['sagar','amber',0],['amber','jal',0],['jal','ngate',0],['amber','delhi',0,0],['ngate','mid',1,0],['ngate','garh',1],['mid','govind',1,0],['mid','bc',1,0],['bc','cp',1,0],['bc','east',1,0],['bc','johri',1,0],['johri','sgate',1,0],['sgate','mi0',1,0],['mi0','mi1',0,.04],['mi1','gh',0,-.04],['mi0','agra',0,.05],
   ['gh','xav',1],['xav','native',1],['gh','aj1',0,.05],['aj1','meraaki',0,-.04],['meraaki','west',0,.05],['cp','cpw',0],['cpw','sik',0],['sik','school',0],['school','sikar',0],['native','sik',1],['cpw','gh',1],
   ['gh','stat',0,0],['stat','tonk',0,.03],['stat','half',1],['half','nat',1],['stat','cpark',1],['cpark','s2',1],['s2','raja',1],['raja','jhalana',1],['s2','mi0',1,0]];
+const GUIDE_EAT='https://claude.ai/artifact/CV1CudqDb7mWFyNj5iyiJC'; // the food guide. On the real site: '/jaipur/where-locals-eat'. A place with g links to that part of it: GUIDE_EAT+'#'+g
 const PLACES=[
   {n:'Sagar',k:'Lake, north east',node:'sagar',art:'sagar',t:'A serene lake behind Amber Fort. People often miss it.'},
   {n:'Garh Ganesh Temple',k:'Temple and hike, north',node:'garh',art:'garh',t:'A morning hike, with a panoramic view of Jaipur at the top.'},
   {n:'Maheshwari Girls Public School',k:'Where I studied, north west',node:'school',art:'school',t:'I spent 11 years here. It introduced me to my creative side.'},
   {n:'Govind Dev Ji',k:'Temple, old city',node:'govind',art:'govind',t:"People say Jaipur runs on Thakur ji's blessing. The chants mesmerise everyone, and you meet the most devoted people here."},
-  {n:'The Johri',k:'Restaurant, old city',node:'johri',art:'johri',t:'The hotel it sits in holds a Michelin Key. Dinner here gives you a hint why.'},
-  {n:'Native Cocktail Room',k:'Cocktail bar',node:'native',art:'native',t:'The best cocktails in the city, and the best place for a date night.'},
+  {n:'The Johri',k:'Restaurant, old city',node:'johri',g:'the-johri',art:'johri',t:'The hotel it sits in holds a Michelin Key. Dinner here gives you a hint why.'},
+  {n:'Native Cocktail Room',k:'Cocktail bar',node:'native',g:'native-cocktail-room',art:'native',t:'The best cocktails in the city, and the best place for a date night.'},
   {n:"St. Xavier's College",k:'Where I studied',node:'xav',art:'xavier',t:'It kickstarted my career. I found my best people here, including my husband.'},
-  {n:'Meraaki Kitchen',k:'Restaurant, west',node:'meraaki',art:'meraaki',t:'My go to place for family dinners, and the best vegetarian restaurant in Jaipur.'},
-  {n:'Half Light Coffee Roasters',k:'Coffee',node:'half',art:'coffee',t:'I come for the smell of freshly roasted coffee, and I stay for the vibe.'},
-  {n:"Natural's Ice Cream",k:'Ice cream, south west',node:'nat',art:'ice',t:'Nothing beats this ice cream. It is light, and one scoop is never enough for me.'},
+  {n:'Meraaki Kitchen',k:'Restaurant, west',node:'meraaki',g:'meraaki-kitchen',art:'meraaki',t:'My go to place for family dinners, and the best vegetarian restaurant in Jaipur.'},
+  {n:'Half Light Coffee Roasters',k:'Coffee',node:'half',g:'half-light-coffee-roasters',art:'coffee',t:'I come for the smell of freshly roasted coffee, and I stay for the vibe.'},
+  {n:"Natural's Ice Cream",k:'Ice cream, south west',node:'nat',g:'naturals-ice-cream',art:'ice',t:'Nothing beats this ice cream. It is light, and one scoop is never enough for me.'},
   {n:'Central Park',k:'Park',node:'cpark',art:'park',t:'Joggers, walkers, laughing clubs, golfers, picnics and a book club. It has it all, to the sound of birds.'},
-  {n:'Raja Park',k:'Street food, south east',node:'raja',art:'raja',t:'A street food haul. Every cuisine has a spot here.'},
+  {n:'Raja Park',k:'Street food, south east',node:'raja',g:'raja-park',art:'raja',t:'A street food haul. Every cuisine has a spot here.'},
   {n:'Jhalana Leopard Safari',k:'Wildlife, south east',node:'jhalana',art:'jhalana',t:'Jaipur has leopards for neighbours. Go at dawn, before the city wakes up, and say hello.'}
 ];
 const hall=(bg,roof,flag)=>`<rect width="100" height="120" fill="${bg}"/><path d="M50 44v-16" stroke="#1E2A5A" stroke-width="2"/><path d="M50 28h13l-3 4l3 4h-13z" fill="${flag}"/><rect x="18" y="66" width="64" height="44" fill="#FFF4E4"/><path d="M14 66L50 42L86 66Z" fill="${roof}"/><path d="M26 72h6v32h-6zM40 72h6v32h-6zM54 72h6v32h-6zM68 72h6v32h-6z" fill="#D9C9B0"/><path d="M45 110v-14a5 5 0 0 1 10 0v14z" fill="#8A4B2A"/><rect x="10" y="110" width="80" height="6" fill="#D9C9B0"/>`;
@@ -1254,6 +1275,7 @@ const mpPut=(x,y,left)=>{mpAuto.setAttribute('transform',`translate(${x.toFixed(
 function mpShow(i){
   const p=PLACES[i];
   $('.mp-kind',mpNote).textContent=p?p.k:''; $('h3',mpNote).textContent=p?p.n:''; $('.mp-line',mpNote).textContent=p?p.t:'I skipped the obvious on purpose. These are the places I go to. Pick one and '+RIDES[ride].go+', or take the tour.';
+  if(p&&p.g){const a=document.createElement('a'); a.className='mp-more'; a.href=GUIDE_EAT; a.target='_blank'; a.rel='noopener'; a.textContent='What I order here'; a.dataset.g=p.g; $('.mp-line',mpNote).append(' ',a)} // food places point to the guide
   mpBack.hidden=!p; // the U-turn shows only while a place is open
   mpNote.classList.remove('swap'); void mpNote.offsetWidth; mpNote.classList.add('swap');
 }

@@ -61,7 +61,7 @@ Three controls, nothing else:
 
 ## 2. Guide pages for travellers
 
-Parked on 16 December 2026. Anubha said to do the other things first and add pages later.
+Parked on 16 December 2026. Restarted on 17 December 2026: guide 1 is written and brief 8 builds it. The guides after it are still parked.
 
 ### Why it matters
 
@@ -72,20 +72,33 @@ Google ranks a page for what is written on it. My Jaipur holds 13 short notes, s
 - The guides live inside the portfolio, under My Jaipur. Each gets its own address, such as `/jaipur/where-locals-eat`.
 - Anubha supplies the facts and the photos. Nothing about the city gets invented.
 - The guide page is a new kind of page. It gets designed as a working prototype in the haveli's style first, and she approves it before any code.
-- My Jaipur will need a small link to the guides. That is a visible change, so she sees options and approves one first.
+- My Jaipur links to the guides in two ways, chosen on 17 December 2026: a shelf called "Read before you come" with one card per live guide, and a "What I order here" link on the map plate for food places. Brief 8 builds both.
+
+### Who the guides are for
+
+Foreign tourists. Write for someone on a first visit to India: explain food names and local words, say prices are in rupees, and assume they do not know the city.
+
+She is vegetarian, so her picks are too. She also knows the non veg spots and keeps those for people who write to her. She plans days in Jaipur and short trips nearby.
 
 ### Guides to write, in this order
 
-1. Where a local eats in Jaipur. She has already named six places: Meraaki Kitchen, Raja Park, The Johri, Natural's Ice Cream, Half Light Coffee Roasters, Native Cocktail Room.
+1. Where a local eats in Jaipur. Written and approved for look on 17 December 2026. The working page is `docs/guide-where-locals-eat.html`.
 2. The famous places, her way: what to skip and when to go.
-3. Two days in Jaipur without the crowds.
-4. Jhalana leopard safari: how to book it and when to go.
-5. The Garh Ganesh morning hike.
-6. Govind Dev Ji: how to visit and when.
-7. Coffee and cocktails in Jaipur.
-8. A slow morning: Central Park and Sagar.
+3. First time in Jaipur: what visitors get wrong.
+4. Two days in Jaipur without the crowds.
+5. Trips out of Jaipur. She helps with Sariska, Pushkar, Ranthambore, Ajmer and Udaipur.
+6. Jhalana leopard safari: how to book it and when to go.
+7. The Garh Ganesh morning hike.
+8. Govind Dev Ji: how to visit and when.
+9. Coffee and cocktails in Jaipur.
+10. Non veg in Jaipur, from a vegetarian who knows where to send you. A short teaser, with the full list kept for clients.
+11. Jaipur food words explained. A glossary page of its own, linked from every food guide. Not a block inside a guide: she rejected that on 17 December 2026. Inside a guide, explain each word in a few words where it appears.
 
-### Questions for guide 1, still unanswered
+### The rule for every guide
+
+Give the what and the why for free. Keep the replacements, the order of the day, the timings and the bookings for the paid itinerary. End with the invitation to write to her. No prices for her service on the site.
+
+### Questions for guide 1, answered on 17 December 2026
 
 1. For each of the six places: what do you order, when is the best time to go, and roughly what does it cost for two?
 2. At Raja Park, which two or three stalls or shops do you go to, and what do you eat at each?
@@ -113,7 +126,7 @@ Done on 16 December 2026. Kept here as a record.
 - Fonts: the site now serves its own copy of the two fonts, under the same names (Option B, not `next/font`). Nothing goes to Google. The look and the loading flash are unchanged.
 - Accessibility: 100 on all three pages.
 - Result: the right font shows sooner and nothing shifts as fonts arrive. The Lighthouse mobile score did not improve. My Jaipur reads 88, with its main content at about 3.6 s in the simulated test and about 1.6 s in the applied test.
-- One known pixel: on the terrace at 1920 wide, one pixel at the right edge of the skyline shades slightly differently since the font change, in every run. The layout is identical to a thousandth of a pixel, so it is how Chrome draws that edge, not a shift. Accepted as drawing noise.
+- One known pixel: on the terrace at 1920 wide, one pixel at the right edge of the skyline shades differently from run to run. The same shot already varied between two runs before any change. Accepted as drawing noise.
 
 ## 4. My Jaipur: show the terrace without waiting for the script: closed
 

@@ -2,15 +2,20 @@ import type { MetadataRoute } from "next";
 import { PAGES } from "@/lib/data";
 import { pageUrl } from "@/lib/seo";
 
-// The day the pages' words last changed. A fixed date, so search engines are not told every
-// page changed on each deploy. Move it forward when the content of a page changes.
-const LAST_MODIFIED = "2026-12-16";
+// The day each page's words last changed. Fixed dates, so search engines are not told every
+// page changed on each deploy. Move a page's date forward when its content changes.
+const LAST_MODIFIED: Record<keyof typeof PAGES, string> = {
+  home: "2026-12-16",
+  haveli: "2026-12-16",
+  jaipur: "2026-12-17", // the shelf of guides
+  eat: "2026-12-17",
+};
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return Object.values(PAGES).map((page) => ({
-    url: pageUrl(page),
-    lastModified: LAST_MODIFIED,
+  return (Object.keys(PAGES) as (keyof typeof PAGES)[]).map((key) => ({
+    url: pageUrl(PAGES[key]),
+    lastModified: LAST_MODIFIED[key],
     changeFrequency: "monthly",
-    priority: page.path === "/" ? 1 : 0.8,
+    priority: key === "home" ? 1 : 0.8,
   }));
 }
