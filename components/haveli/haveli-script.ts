@@ -392,9 +392,15 @@ export function runHaveli(A: HTMLElement, showJaipur: () => void): () => void {
       if (room - lift < 120) lift = Math.max(0, room - 120);
       const fit = Math.min(pin.clientHeight * 0.37, room - lift), on = fit >= 90; if (!on) lift = 0;
       doorbox.style.height = (on ? fit : 0) + "px"; pin.style.setProperty("--lift", lift + "px");
+      // the pots follow the door: about a third of its height on a tall door, never under 40 or over 130 px wide, standing
+      // just beside it with a gap of at least 10 px, and never past the screen edge. The door is 520 wide for every 680 tall
+      const dw = on ? fit * 520 / 680 : 0, W = pin.clientWidth;
+      const potw = on ? Math.round(Math.max(40, Math.min(130, fit * 0.34, (W / 2 - dw / 2 - 8) / 0.88))) : 96;
+      pin.style.setProperty("--potw", potw + "px");
+      pin.style.setProperty("--potx", Math.round(on ? Math.min(dw / 2 + Math.max(10, dw * 0.16), W / 2 - potw * 0.88) : W / 2 - potw * 0.88) + "px");
       if (lift) { const r = plinth.getBoundingClientRect(); plinth.style.height = Math.max(r.height, r.bottom - (box.bottom - lift - 18)) + "px"; } // the floor rises with them, so the door still stands on it
       if (!on || potL.getBoundingClientRect().top < copy.getBoundingClientRect().bottom + 6) potL.style.display = "none"; // the left pot shows only when it clears the buttons
-    } else { doorbox.style.height = ""; pin.style.removeProperty("--lift"); }
+    } else { doorbox.style.height = ""; ["--lift", "--potw", "--potx"].forEach((v) => pin.style.removeProperty(v)); }
     const W = pin.clientWidth, H = pin.clientHeight, u = doorbox.offsetHeight / 680;
     if (u) {
     const dx = doorbox.offsetLeft + (m ? doorbox.offsetWidth * 0.5 : 0), dy = doorbox.offsetTop; // stacked, the door is centred with translateX(50%), which offsetLeft leaves out
