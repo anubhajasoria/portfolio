@@ -115,14 +115,14 @@ body:has(#view-haveli){background:#B5463F;-webkit-font-smoothing:auto}
 #view-haveli .hero-copy .hero-name{font-family:'Rozha One',Georgia,serif;font-weight:400;margin:0;text-wrap:balance;font-size:clamp(calc(54*var(--u)),8.4vw,calc(128*var(--u)));line-height:.92;letter-spacing:-.01em}
 #view-haveli .hero-copy .lede{font-size:clamp(calc(17*var(--u)),1.5vw,calc(21*var(--u)));max-width:30em}
 #view-haveli .hero-cta{display:flex;flex-wrap:wrap;gap:calc(12*var(--u))}
-#view-haveli .doorbox{position:absolute;right:max(var(--gut),9%);bottom:0;height:min(66vh,49.7vw);aspect-ratio:520/680} /* never wider than the space beside the text, so a tall narrow screen keeps the name clear */
+#view-haveli .doorbox{position:absolute;right:max(var(--gut),9%);bottom:var(--lift,0px);height:min(66vh,49.7vw);aspect-ratio:520/680} /* never wider than the space beside the text, so a tall narrow screen keeps the name clear */
 #view-haveli .doorbox svg{width:100%;height:100%;overflow:visible;cursor:pointer;filter:drop-shadow(calc(-14*var(--u)) calc(10*var(--u)) 0 rgba(0,0,0,.14))}
 #view-haveli .leafL,#view-haveli .leafR{transform-box:fill-box}#view-haveli .leafL{transform-origin:0 50%}#view-haveli .leafR{transform-origin:100% 50%}
 #view-haveli .toran{transform-box:fill-box;transform-origin:50% 0;animation:sway 5s ease-in-out infinite}
 @keyframes sway{0%,100%{transform:rotate(-1.3deg)}50%{transform:rotate(1.3deg)}}
 #view-haveli .l-fore{opacity:calc(1 - var(--zoom)*2.2)}
 #view-haveli .valance{position:absolute;left:-8%;right:-8%;top:0;height:calc(60*var(--u));background:linear-gradient(var(--wall-deep) 0 calc(22*var(--u)),transparent calc(22*var(--u))),radial-gradient(circle at 50% calc(22*var(--u)),var(--wall-deep) 0 calc(34*var(--u)),transparent calc(35*var(--u))) 0 0/calc(72*var(--u)) calc(60*var(--u)) repeat-x;filter:drop-shadow(0 calc(10*var(--u)) calc(12*var(--u)) rgba(0,0,0,.28))}
-#view-haveli .plant{position:absolute;bottom:-2%;width:clamp(calc(120*var(--u)),15vw,calc(230*var(--u)))}
+#view-haveli .plant{position:absolute;bottom:calc(var(--lift,0px) - 2%);width:clamp(calc(120*var(--u)),15vw,calc(230*var(--u)))}
 #view-haveli .plant.pl{display:none;right:calc(max(var(--gut),9%) + 47vh);width:clamp(calc(90*var(--u)),9vw,calc(150*var(--u)))}#view-haveli .plant.pr{right:-3%;transform:scaleX(-1)}
 @media (min-width:1240px){#view-haveli .plant.pl{display:block}}
 #view-haveli .lamp{position:absolute;z-index:6;top:0;right:max(calc(14*var(--u)),3.2vw);width:calc(90*var(--u));height:calc(320*var(--u));padding:0;border:0;background:none;cursor:grab;touch-action:none;opacity:var(--fade)}
@@ -135,15 +135,16 @@ body:has(#view-haveli){background:#B5463F;-webkit-font-smoothing:auto}
   #view-haveli .wallbox{top:21vh}#view-haveli .l-hills svg{top:1vh;height:22vh}#view-haveli .l-city svg{top:9vh;height:14vh}#view-haveli .l-sky .sun{top:5vh;left:66%}#view-haveli .l-sky .moon{top:6vh;left:30%}
   #view-haveli .hv-nav{top:calc(74*var(--u));right:calc(84*var(--u))}#view-haveli .hv-nav nav{display:none}#view-haveli .lamp{width:calc(70*var(--u));height:calc(250*var(--u));right:calc(6*var(--u))}#view-haveli .kite:first-of-type{display:none}#view-haveli .hv-id>*{height:calc(34*var(--u));padding:0 calc(12*var(--u));font-size:calc(12*var(--u))}#view-haveli .hv-id button i{display:none}
   #view-haveli .hero-copy{top:max(24vh,calc(162*var(--u)));width:auto;right:calc(24*var(--u));gap:calc(12*var(--u))}#view-haveli .hero-copy>p:first-child{padding-right:calc(54*var(--u))}#view-haveli .hero-copy .hero-name{font-size:clamp(calc(46*var(--u)),13.5vw,calc(64*var(--u)))}
-  #view-haveli .doorbox{right:50%;transform:translateX(50%);height:37vh}#view-haveli .plant{width:calc(96*var(--u))}
+  #view-haveli .doorbox{right:50%;transform:translateX(50%);height:37vh}#view-haveli .plant{width:calc(96*var(--u))}#view-haveli .plant.pl{display:block;left:-3%;right:auto} /* a pot on each side of the door. The script lifts the door and both pots clear of the view switch with --lift */
   #view-haveli .hv-pin{--ox:50%;--oy:80%;--stack:1} /* stacked: text above, door below. The script reads this and fits the door into the space that is left */
 }
 /* short upright phones, and tall ones with the browser bars showing: the type steps down so the door keeps its place */
 @media (max-width:820px) and (max-height:700px){#view-haveli .hero-copy{gap:calc(10*var(--u))}#view-haveli .hero-copy .hero-name{font-size:clamp(calc(40*var(--u)),12vw,calc(56*var(--u)))}#view-haveli .hero-copy .lede{font-size:calc(16*var(--u))}#view-haveli .hero-copy>p:first-child{font-size:calc(15*var(--u))}}
-@media (max-width:360px){#view-haveli .hero-cta{gap:calc(8*var(--u))}#view-haveli .hero-cta .hv-btn{padding:0 calc(18*var(--u));font-size:calc(17*var(--u))}}
+@media (max-width:480px){#view-haveli .hero-cta{gap:calc(10*var(--u))}#view-haveli .hero-cta .hv-btn{padding:0 calc(20*var(--u))}} /* both buttons stay on one row on a phone, which leaves the door more room */
+@media (max-width:360px){#view-haveli .hero-cta{gap:calc(8*var(--u))}#view-haveli .hero-cta .hv-btn{padding:0 calc(14*var(--u));font-size:calc(16*var(--u))}}
 /* a phone on its side: text on the left, door on the right, all sized by the short height */
 @media (max-height:520px) and (orientation:landscape){
-  #view-haveli .hv-pin{--stack:0}
+  #view-haveli .hv-pin{--stack:0}#view-haveli .plant.pl{display:none}
   #view-haveli .hv-nav{top:calc(64*var(--u))}#view-haveli .hv-nav nav{display:none}
   #view-haveli .hero-copy{top:calc(112*var(--u));right:auto;width:52vw;gap:calc(8*var(--u))}#view-haveli .hero-copy>p:first-child{padding-right:0}
   #view-haveli .hero-copy .hero-name{font-size:clamp(calc(30*var(--u)),min(12vh,5.6vw),calc(54*var(--u)));line-height:1}

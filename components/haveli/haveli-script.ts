@@ -381,11 +381,20 @@ export function runHaveli(A: HTMLElement, showJaipur: () => void): () => void {
     // doorway bigger than the screen and centred on it: you pass through the arch. The clear part of the doorway, inside
     // the open leaves and below the scalloped top, is x 114-406, y 300-680 of the door's 520x680 drawing.
     const m = getComputedStyle(pin).getPropertyValue("--stack").trim() === "1"; // set in the styles: 1 when the text sits above the door
+    const plinth = $(".plinth"), potL = $(".plant.pl"); plinth.style.height = ""; potL.style.display = "";
     if (m) {
       // the door takes the room left under the text, and steps aside when there is none
-      const copy = $(".hero-copy"), fit = Math.min(pin.clientHeight * 0.37, pin.clientHeight - (copy.offsetTop + copy.offsetHeight) - 14);
-      doorbox.style.height = (fit < 90 ? 0 : fit) + "px";
-    } else doorbox.style.height = "";
+      const copy = $(".hero-copy"), sw = document.querySelector(".vsw"), box = pin.getBoundingClientRect(), room = pin.clientHeight - (copy.offsetTop + copy.offsetHeight) - 14;
+      // The view switch floats over the bottom of a phone screen. The door and both pots stand clear of it when that still
+      // leaves a door of 120px; on a shorter screen the switch may overlap, as before. Measured, not 100vh, so it is right
+      // while Safari's toolbar shows; Safari fires a resize when the toolbar hides or shows, which runs this again.
+      let lift = sw && sw.getClientRects().length ? Math.max(0, box.bottom - sw.getBoundingClientRect().top + 8) : 0;
+      if (room - lift < 120) lift = Math.max(0, room - 120);
+      const fit = Math.min(pin.clientHeight * 0.37, room - lift), on = fit >= 90; if (!on) lift = 0;
+      doorbox.style.height = (on ? fit : 0) + "px"; pin.style.setProperty("--lift", lift + "px");
+      if (lift) { const r = plinth.getBoundingClientRect(); plinth.style.height = Math.max(r.height, r.bottom - (box.bottom - lift - 18)) + "px"; } // the floor rises with them, so the door still stands on it
+      if (!on || potL.getBoundingClientRect().top < copy.getBoundingClientRect().bottom + 6) potL.style.display = "none"; // the left pot shows only when it clears the buttons
+    } else { doorbox.style.height = ""; pin.style.removeProperty("--lift"); }
     const W = pin.clientWidth, H = pin.clientHeight, u = doorbox.offsetHeight / 680;
     if (u) {
     const dx = doorbox.offsetLeft + (m ? doorbox.offsetWidth * 0.5 : 0), dy = doorbox.offsetTop; // stacked, the door is centred with translateX(50%), which offsetLeft leaves out
