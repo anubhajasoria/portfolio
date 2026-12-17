@@ -1,4 +1,5 @@
 import { EDUCATION, PROGRAMS, RESUME, SITE, SKILLS } from "@/lib/data";
+import Link from "next/link";
 import { Fragment } from "react";
 import ContactButton from "./ContactButton";
 import "./resume.css";
@@ -22,6 +23,7 @@ export default function Resume() {
             <span>{SITE.location}</span>
             <a href={SITE.linkedin} {...ext}>{bare(SITE.linkedin)}</a>
             <a href={SITE.github} {...ext}>{bare(SITE.github)}</a>
+            <Link className="rv-hire" href="/hire">Work with me</Link>
           </p>
         </div>
         <div className="rv-acts">

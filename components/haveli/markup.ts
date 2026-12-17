@@ -232,7 +232,7 @@ ${shelf(subTag)}
 <p style="max-width:34em;font-size:calc(21*var(--u))">Open to freelance projects and full-time roles. Based in India, working remote.</p>
 <div><button type="button" class="hv-btn gold" data-bell="call">Call me over</button></div>
 <a class="gate-mail" href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>
-<div class="gate-links"><a href="${esc(SITE.linkedin)}" target="_blank" rel="noopener">LinkedIn</a><a href="${esc(SITE.github)}" target="_blank" rel="noopener">GitHub</a><a href="${esc(SITE.resumeUrl)}" target="_blank" rel="noopener">Résumé</a></div>
+<div class="gate-links"><a href="${esc(SITE.linkedin)}" target="_blank" rel="noopener">LinkedIn</a><a href="${esc(SITE.github)}" target="_blank" rel="noopener">GitHub</a><a href="${esc(SITE.resumeUrl)}" target="_blank" rel="noopener">Résumé</a><a href="/hire">Work with me</a></div>
 </div>
 </section>
 
