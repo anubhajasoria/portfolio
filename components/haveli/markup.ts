@@ -3,7 +3,7 @@
 // this DOM directly, exactly as in the prototype, and React never re-renders it.
 // Only the doors, the rooms behind them, the role cards, the places on the map and the contact links are built from lib/data.ts.
 // The text a click shows is already in the page, hidden until it is picked, so search engines and the first paint get it too.
-import { JAIPUR_PLACES, PROGRAMS, PROJECTS, SITE } from "@/lib/data";
+import { GUIDES, JAIPUR_PLACES, PROGRAMS, PROJECTS, SITE, TRIP_MAILTO } from "@/lib/data";
 import { lookFor, projectHref } from "./art";
 
 const esc = (s: string) =>
@@ -36,8 +36,16 @@ export const mapIntro = (go: string) => `I skipped the obvious on purpose. These
 // The haveli is one page at /haveli and its terrace is a page of its own at /jaipur. Each page has one main heading (h1):
 // the name on /haveli, the map's title on /jaipur. The headings under the map's title step down with it.
 type Page = "haveli" | "jaipur";
+// A food place's line ends with a link to its section of the food guide. It is inside the place's own block,
+// so it shows only while that place is open, and goes away on U-turn.
+const orderLink = (p: (typeof JAIPUR_PLACES)[number]) =>
+  "guide" in p ? ` <a class="mp-more" href="/jaipur/${GUIDES[0].slug}#${p.guide}">What I order here</a>` : "";
 const places = (sub: string) => JAIPUR_PLACES.map((p) =>
-  `<div class="mp-pl" hidden><p class="mp-kind">${esc(p.kind)}</p><${sub} class="mp-pn">${esc(p.name)}</${sub}><p class="mp-line">${esc(p.line)}</p></div>`).join("");
+  `<div class="mp-pl" hidden><p class="mp-kind">${esc(p.kind)}</p><${sub} class="mp-pn">${esc(p.name)}</${sub}><p class="mp-line">${esc(p.line)}${orderLink(p)}</p></div>`).join("");
+
+// The shelf on the terrace, "Read before you come": one card per live guide (GUIDES), each a link to its page.
+const shelf = (sub: string) => `<div class="tr-read"><${sub} class="tr-read-h">Read before you come</${sub}><ul>${GUIDES.map((g) =>
+  `<li><a class="tr-card" href="/jaipur/${g.slug}"><span class="tr-card-art" aria-hidden="true"><svg viewBox="0 0 100 120" preserveAspectRatio="xMidYMid slice">${g.art}</svg></span><span><b>${esc(g.title)}</b><span>${esc(g.line)}</span></span></a></li>`).join("")}</ul></div>`;
 
 // The picture wall hangs the oldest role on the left, so PROGRAMS (newest first) is reversed.
 const oldestFirst = [...PROGRAMS].reverse();
@@ -202,7 +210,8 @@ export const haveliMarkup = (page: Page) => {
 <div class="mp-tip"><div class="mp-head"><${mapTag} class="mp-title">My Jaipur</${mapTag}><div class="mp-ride" role="radiogroup" aria-labelledby="mp-ride-lab"><span class="mp-ride-lab" id="mp-ride-lab">Choose your ride</span><span class="mp-ride-opts"></span></div></div><div class="mp-note" aria-live="polite"><div class="mp-pl"><p class="mp-line">${mapIntro("the auto drives you there")}</p></div>${places(subTag)}</div><div class="mp-acts"><button type="button" class="mp-tour" aria-pressed="false">Take the tour</button><button type="button" class="mp-back" aria-label="U-turn. Back to the start of the map" title="Back to the start" hidden><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4.5 14V6.5a3.25 3.25 0 0 1 6.5 0v4M8.4 8.2l2.6 2.7 2.6-2.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>U-turn</button></div></div>
 </div>
 <div class="hv-wrap">
-<div class="tr-ask"><div><${subTag} class="tr-ask-h">Coming to Jaipur?</${subTag}><p>Tell me when, and I will tell you where to go, where to eat, what to skip and when to go.</p></div><a class="hv-btn gold" href="mailto:${esc(SITE.email)}?subject=Coming%20to%20Jaipur">Tell me when</a></div>
+${shelf(subTag)}
+<div class="tr-ask"><div><${subTag} class="tr-ask-h">Coming to Jaipur?</${subTag}><p>Tell me when, and I will tell you where to go, where to eat, what to skip and when to go.</p></div><a class="hv-btn gold" href="${esc(TRIP_MAILTO)}">Tell me when</a></div>
 </div>
 <svg class="tr-rail" aria-hidden="true" focusable="false"><defs>
 <pattern id="trBal" width="26" height="92" patternUnits="userSpaceOnUse"><path class="rl-bal" d="M7 0H19V5H16V12C22 22 22 44 16 62H18V67H16.5C19 73 19 79 16.5 84H20V92H6V84H9.5C7 79 7 73 9.5 67H8V62H10C4 44 4 22 10 12V5H7Z"/></pattern>

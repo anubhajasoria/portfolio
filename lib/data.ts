@@ -3,6 +3,8 @@
 //  (the Resume page and the haveli) live in this one file.
 // ============================================================================
 
+import { CARD_ART as EAT_CARD_ART, WHERE_LOCALS_EAT } from "./guides/where-locals-eat";
+
 export const SITE = {
   name: "Anubha Jasoria",
   role: "Full Stack Developer",
@@ -15,11 +17,15 @@ export const SITE = {
   resumeUrl: "/Anubha-Jasoria-Resume.pdf",
 };
 
-// The three pages search engines and link previews see. Shown in the browser tab and in
+// Where every "Tell me when" goes: a new email to her about a trip. The button on My Jaipur and the one at
+// the end of each guide both use it.
+export const TRIP_MAILTO = `mailto:${SITE.email}?subject=Coming%20to%20Jaipur`;
+
+// The pages search engines and link previews see. Shown in the browser tab and in
 // previews, never on the page itself. The head tags, the sitemap, the structured data,
 // the tab text the haveli sets when you climb to the terrace, and llms.txt all read
 // from here. image is the link-preview picture (1200 by 630): the résumé uses og.png, and
-// the haveli and My Jaipur each have their own card.
+// the haveli, My Jaipur and each guide have their own card. A guide is an article (type), not a website page.
 export const PAGES = {
   home: {
     path: "/",
@@ -43,7 +49,21 @@ export const PAGES = {
       "A Jaipur resident picks the places worth your time: food, cafes, temples, a morning hike and a leopard safari. Coming to Jaipur? I will help you plan.",
     image: { url: "/og-jaipur.png", alt: "An illustrated map of Jaipur with the title My Jaipur." },
   },
+  eat: {
+    path: "/jaipur/where-locals-eat",
+    title: "Where a local eats in Jaipur: 6 places and what to order",
+    description:
+      "Six places a Jaipur resident keeps going back to, her exact order at each, and four famous spots she skips. Written for first time visitors.",
+    image: { url: "/og-guide-eat.png", alt: "The title Where a local eats in Jaipur beside a drawing of a thali" },
+    type: "article",
+  },
 } as const;
+
+// The shelf "Read before you come" on My Jaipur: one card per guide that is live, in shelf order. Each guide's
+// page is /jaipur/<slug>. Add a guide here only once its page exists: the shelf has no "coming soon" cards.
+export const GUIDES = [
+  { slug: WHERE_LOCALS_EAT.slug, title: WHERE_LOCALS_EAT.title, line: "Six places, what I order, and four famous ones I skip.", art: EAT_CARD_ART },
+] as const;
 
 // The ten skills named in the structured data (lib/seo.ts), the ones the jobs and projects below
 // lean on most. Each is in SKILLS below or, for Next.js, in the Resume page's projects.
@@ -208,18 +228,20 @@ export const RESUME = {
 // both drawn in components/haveli/haveli-script.ts. type is the schema.org kind of place the
 // structured data gives it (lib/seo.ts), picked from kind: Temple wins over hike, and the two
 // "Where I studied" places go by their names. Lake, street food and wildlife are TouristAttraction.
+// guide is the place's section in the food guide (lib/guides/where-locals-eat.ts): the plate then ends its line
+// with a link, "What I order here", to that section.
 export const JAIPUR_PLACES = [
   { name: "Sagar", type: "TouristAttraction", kind: "Lake, north east", node: "sagar", art: "sagar", line: "A serene lake behind Amber Fort. People often miss it." },
   { name: "Garh Ganesh Temple", type: "HinduTemple", kind: "Temple and hike, north", node: "garh", art: "garh", line: "A morning hike, with a panoramic view of Jaipur at the top." },
   { name: "Maheshwari Girls Public School", type: "School", kind: "Where I studied, north west", node: "school", art: "school", line: "I spent 11 years here. It introduced me to my creative side." },
   { name: "Govind Dev Ji", type: "HinduTemple", kind: "Temple, old city", node: "govind", art: "govind", line: "People say Jaipur runs on Thakur ji's blessing. The chants mesmerise everyone, and you meet the most devoted people here." },
-  { name: "The Johri", type: "Restaurant", kind: "Restaurant, old city", node: "johri", art: "johri", line: "The hotel it sits in holds a Michelin Key. Dinner here gives you a hint why." },
-  { name: "Native Cocktail Room", type: "BarOrPub", kind: "Cocktail bar", node: "native", art: "native", line: "The best cocktails in the city, and the best place for a date night." },
+  { name: "The Johri", type: "Restaurant", kind: "Restaurant, old city", node: "johri", art: "johri", line: "The hotel it sits in holds a Michelin Key. Dinner here gives you a hint why.", guide: "the-johri" },
+  { name: "Native Cocktail Room", type: "BarOrPub", kind: "Cocktail bar", node: "native", art: "native", line: "The best cocktails in the city, and the best place for a date night.", guide: "native-cocktail-room" },
   { name: "St. Xavier's College", type: "CollegeOrUniversity", kind: "Where I studied", node: "xav", art: "xavier", line: "It kickstarted my career. I found my best people here, including my husband." },
-  { name: "Meraaki Kitchen", type: "Restaurant", kind: "Restaurant, west", node: "meraaki", art: "meraaki", line: "My go to place for family dinners, and the best vegetarian restaurant in Jaipur." },
-  { name: "Half Light Coffee Roasters", type: "CafeOrCoffeeShop", kind: "Coffee", node: "half", art: "coffee", line: "I come for the smell of freshly roasted coffee, and I stay for the vibe." },
-  { name: "Natural's Ice Cream", type: "IceCreamShop", kind: "Ice cream, south west", node: "nat", art: "ice", line: "Nothing beats this ice cream. It is light, and one scoop is never enough for me." },
+  { name: "Meraaki Kitchen", type: "Restaurant", kind: "Restaurant, west", node: "meraaki", art: "meraaki", line: "My go to place for family dinners, and the best vegetarian restaurant in Jaipur.", guide: "meraaki-kitchen" },
+  { name: "Half Light Coffee Roasters", type: "CafeOrCoffeeShop", kind: "Coffee", node: "half", art: "coffee", line: "I come for the smell of freshly roasted coffee, and I stay for the vibe.", guide: "half-light-coffee-roasters" },
+  { name: "Natural's Ice Cream", type: "IceCreamShop", kind: "Ice cream, south west", node: "nat", art: "ice", line: "Nothing beats this ice cream. It is light, and one scoop is never enough for me.", guide: "naturals-ice-cream" },
   { name: "Central Park", type: "Park", kind: "Park", node: "cpark", art: "park", line: "Joggers, walkers, laughing clubs, golfers, picnics and a book club. It has it all, to the sound of birds." },
-  { name: "Raja Park", type: "TouristAttraction", kind: "Street food, south east", node: "raja", art: "raja", line: "A street food haul. Every cuisine has a spot here." },
+  { name: "Raja Park", type: "TouristAttraction", kind: "Street food, south east", node: "raja", art: "raja", line: "A street food haul. Every cuisine has a spot here.", guide: "raja-park" },
   { name: "Jhalana Leopard Safari", type: "TouristAttraction", kind: "Wildlife, south east", node: "jhalana", art: "jhalana", line: "Jaipur has leopards for neighbours. Go at dawn, before the city wakes up, and say hello." },
 ] as const;

@@ -7,7 +7,7 @@ import { pageUrl } from "@/lib/seo";
 export const dynamic = "force-static";
 
 export function GET() {
-  const { home, haveli, jaipur } = PAGES;
+  const { home, haveli, jaipur, eat } = PAGES;
   const text = `# ${SITE.name}
 
 > ${home.description}
@@ -17,6 +17,7 @@ export function GET() {
 - [Resume](${pageUrl(home)}): the résumé as a web page.
 - [The haveli](${pageUrl(haveli)}): ${haveli.description}
 - [My Jaipur](${pageUrl(jaipur)}): Thirteen places in Jaipur picked by a resident, with a note on each. Food, cafes, temples, a morning hike and a leopard safari. Visitors can write to her for help planning a trip.
+- [Where a local eats in Jaipur](${pageUrl(eat)}): Six places a Jaipur resident eats at, her order at each, and four famous spots she skips. For first time visitors.
 - [Resume PDF](${SITE.url}${SITE.resumeUrl}): the same résumé as a PDF.
 `;
   return new Response(text, { headers: { "Content-Type": "text/plain; charset=utf-8" } });

@@ -416,6 +416,25 @@ body:has(#view-haveli){background:#B5463F;-webkit-font-smoothing:auto}
 #view-haveli .hv.on-terrace .hv-terrace>.hv-wrap{width:100%;flex:1 0 auto}
 #view-haveli .hv-terrace .tr-back{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;background:var(--door);color:#FFF4E4;border:2px solid #F3B33D;border-radius:6px;font:400 18px/1 'Rozha One',Georgia,serif;text-decoration:none;transition:transform .2s}
 #view-haveli .hv-terrace .tr-back:hover{transform:translateX(-4px)}
+/* the shelf of traveller guides, above the invitation. One card per live guide. The card and the plate link carry .hv
+   so they beat "#view-haveli a{color:inherit}"; the shelf heading has no colour of its own, so it follows the terrace text by day and by night */
+#view-haveli .tr-read{position:relative;z-index:2;margin-top:40px}
+#view-haveli .tr-read .tr-read-h{font-size:26px;line-height:1.1;margin-bottom:18px}
+#view-haveli .tr-read ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+#view-haveli .tr-read li:only-child{grid-column:span 2;max-width:560px}
+#view-haveli .hv .tr-card{display:flex;gap:16px;align-items:center;min-height:100%;padding:16px 18px;border:2px solid #1E2A5A;border-radius:14px;background:#FFF4E4;box-shadow:4px 4px 0 #8C2F2F;color:#1E2A5A;text-decoration:none}
+#view-haveli .tr-card:hover{transform:translate(1px,1px);box-shadow:3px 3px 0 #8C2F2F}
+#view-haveli .tr-card:focus-visible{outline:3px solid #F3B33D;outline-offset:3px}
+#view-haveli .tr-card-art{flex:none;display:block;width:58px;aspect-ratio:5/6;border:3px solid #1E2A5A;border-radius:29px 29px 6px 6px;overflow:hidden}
+#view-haveli .tr-card-art svg{display:block;width:100%;height:100%}
+#view-haveli .tr-card b{display:block;font-family:'Rozha One',serif;font-weight:400;font-size:20px;line-height:1.12}
+#view-haveli .tr-card b+span{display:block;margin-top:5px;font-size:15px;line-height:1.3;color:#5A3A34}
+@media (max-width:980px){#view-haveli .tr-read ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){#view-haveli .tr-read ul{grid-template-columns:1fr}#view-haveli .tr-read li:only-child{grid-column:auto}}
+@media (prefers-reduced-motion:reduce){#view-haveli .tr-card:hover{transform:none}}
+/* on the plate, a food place also links to its part of the guide */
+#view-haveli .hv .mp-more{margin-left:6px;color:#F3B33D;font-weight:600;white-space:nowrap;text-underline-offset:4px}
+#view-haveli .mp-more:focus-visible{outline:3px solid #F3B33D;outline-offset:2px;border-radius:4px}
 #view-haveli .tr-ask{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;margin-top:40px;padding-top:24px;border-top:2px solid color-mix(in srgb,var(--court-ink) 28%,transparent)}
 #view-haveli .tr-ask .tr-ask-h{font-size:26px;line-height:1.1}#view-haveli .tr-ask p{font-size:17px;margin-top:4px}
 #view-haveli .hv-terrace .hv-btn.gold{flex:none}
