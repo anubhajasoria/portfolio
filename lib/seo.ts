@@ -131,3 +131,41 @@ export function guideJsonLd(page: Page, guide: Guide) {
   };
   return { "@context": "https://schema.org", "@graph": [article, trail] };
 }
+
+// /hire: the page, the trail back to the home page, and what she offers. The offers are added to the Person
+// already described on every page (same @id), not to a second Person.
+export function hireJsonLd() {
+  const page = PAGES.hire, url = pageUrl(page);
+  const service = (name: string) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name, areaServed: "Worldwide" } });
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: page.ogTitle,
+        description: page.description,
+        inLanguage: "en",
+        isPartOf: { "@id": ID.website },
+        about: { "@id": ID.person },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: SITE.name, item: `${SITE.url}/` },
+          { "@type": "ListItem", position: 2, name: "Work with me", item: url },
+        ],
+      },
+      {
+        "@type": "Person",
+        "@id": ID.person,
+        makesOffer: [
+          service("Custom website development"),
+          service("Web app development in React and Next.js"),
+          service("Mobile app development in React Native"),
+        ],
+      },
+    ],
+  };
+}

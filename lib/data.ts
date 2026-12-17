@@ -22,6 +22,12 @@ export const SITE = {
 // the end of each guide both use it.
 export const TRIP_MAILTO = `mailto:${SITE.email}?subject=Coming%20to%20Jaipur`;
 
+// The two emails on /hire: a subject and a few prompts, so a client or a recruiter knows what to write.
+// The body's blank lines are room for the answers.
+const mailto = (subject: string, body: string) => `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+export const PROJECT_MAILTO = mailto("A project for you", "What do you need built?\n\n\nWhen do you need it?\n\n\nA link to your current site, if you have one:\n\n\nYour name and where you are based:\n");
+export const ROLE_MAILTO = mailto("A role for you", "The role and the company:\n\n\nFull time or part time:\n\n\nA link to the job description, if there is one:\n");
+
 // The pages search engines and link previews see. Shown in the browser tab and in
 // previews, never on the page itself. The head tags, the sitemap, the structured data,
 // the tab text the haveli sets when you climb to the terrace, and llms.txt all read
@@ -66,6 +72,14 @@ export const PAGES = {
       "A Jaipur resident's honest verdict on Amber Fort, Jaigarh, Jantar Mantar, Hawa Mahal, Jal Mahal, Patrika Gate and the bazaars: what to see and what to skip.",
     image: { url: "/og-guide-sights.png", alt: "The title Jaipur's famous sights, sorted by a local, beside a drawing of a fort" },
     type: "article",
+  },
+  hire: {
+    path: "/hire",
+    title: "Hire a full stack developer in India | Anubha Jasoria",
+    ogTitle: "Work with Anubha Jasoria",
+    description:
+      "Custom websites, web apps and mobile apps in React, Next.js and React Native. Freelance projects and developer roles. Based in Jaipur, working worldwide.",
+    image: { url: "/og.png", alt: `${SITE.name} — ${SITE.role} portfolio` }, // the shared card, until /hire has one of its own
   },
 } as const;
 
