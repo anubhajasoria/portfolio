@@ -316,18 +316,23 @@ export function runHaveli(A: HTMLElement, showJaipur: () => void): () => void {
   const mpDriveAlong = (to: string, pts: Pt[]): Drive => { let len = 0; const cum = [0]; for (let k = 1; k < pts.length; k++) { len += Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]); cum.push(len); } return { to, end: pts[pts.length - 1], pts, cum, len, t0: performance.now(), dur: mpPace(len) }; };
   const mpCentre = (x: number) => { if (mpFrame.scrollWidth > mpFrame.clientWidth) mpFrame.scrollTo({ left: (x / MW) * mpIn.offsetWidth - mpFrame.clientWidth / 2, behavior: RM ? "auto" : "smooth" }); };
   const mpPark = () => { if (mpDrive) { mpPos = mpDrive.end; mpAt = mpDrive.to; mpDrive = null; mpPut(mpPos[0], mpPos[1]); } }; // a drive cut short finishes at once
+  // the "Pick a place" tag on the ride: only until the first pick or tour, and only while the plate, which says the same, is off screen
+  const mpBox = mpIn.closest<HTMLElement>(".mp-box")!; let mpPicked = false, mpTipSeen = true, mpIO: IntersectionObserver | null = null;
+  const mpAsk = () => mpBox.classList.toggle("ask", !mpPicked && !mpTipSeen);
+  if ("IntersectionObserver" in window) { mpIO = new IntersectionObserver((es) => { mpTipSeen = es[es.length - 1].intersectionRatio >= 0.35; mpAsk(); }, { threshold: [0, 0.35] }); mpIO.observe(mpTip); }
   const mpPls = $$(".mp-pl", mpNote); // the intro, then one block per place, all already in the page
-  function mpShow(i: number) {
-    const p = PLACES[i];
-    if (!p) $(".mp-line", mpPls[0]).textContent = mapIntro(RIDES[ride].go);
+  function mpShow(i: number) { // -1 is the intro, PLACES.length is the tour's ending
+    if (i < 0) $(".mp-line", mpPls[0]).textContent = mapIntro(RIDES[ride].go);
     mpPls.forEach((el, k) => (el.hidden = k !== i + 1));
-    mpBack.hidden = !p; // the U-turn shows only while a place is open
+    mpBack.hidden = i < 0; // the U-turn shows only while a place or the ending is open
     mpNote.classList.remove("swap"); void mpNote.offsetWidth; mpNote.classList.add("swap");
   }
   function mpStopTour() { clearTimeout(mpWait); timers.delete(mpWait); mpTour = -1; mpTourBtn.textContent = "Take the tour"; mpTourBtn.setAttribute("aria-pressed", "false"); }
-  function mpArrived() { if (mpTour < 0) return; mpWait = later(() => { if (mpTour < 0) return; if (++mpTour >= TOUR.length) return mpStopTour(); mpGo(TOUR[mpTour], true); }, RM ? 2600 : 2100); } // on a tour, stay a moment and move on
+  function mpEnd() { mpStopTour(); mks.forEach((b) => b.classList.remove("on")); mpRoute.setAttribute("d", ""); mpShow(PLACES.length); } // a finished tour ends on the invitation. The ride stays where it stopped
+  function mpArrived() { if (mpTour < 0) return; mpWait = later(() => { if (mpTour < 0) return; if (++mpTour >= TOUR.length) return mpEnd(); mpGo(TOUR[mpTour], true); }, RM ? 2600 : 2100); } // on a tour, stay a moment and move on
   function mpGo(i: number, tour?: boolean) {
     if (!tour) mpStopTour();
+    mpPicked = true; mpAsk();
     mpPark();
     mpSel = i; const p = PLACES[i], ids = mpPath(mpAt, p.node), park: Pt = [NODES[p.node][0] + 54, NODES[p.node][1] + 4], line = mpLine(ids);
     mks.forEach((b) => b.classList.toggle("on", +b.dataset.i! === i));
@@ -349,7 +354,7 @@ export function runHaveli(A: HTMLElement, showJaipur: () => void): () => void {
     if (u >= 1) { mpPos = d.end; mpAt = d.to; mpDrive = null; mpArrived(); }
   }
   // true when the map is held back by the screen height, so its edges fade out
-  const layoutMap = () => { mpIn.closest(".mp-box")!.classList.toggle("cap", mpIn.offsetWidth > 0 && mpIn.offsetWidth < mpFrame.clientWidth - 2); };
+  const layoutMap = () => { mpBox.classList.toggle("cap", mpIn.offsetWidth > 0 && mpIn.offsetWidth < mpFrame.clientWidth - 2); };
   // the plate sits under the map, so a pick brings it into view
   const mpReveal = () => { const r = mpTip.getBoundingClientRect(); if (r.bottom > innerHeight - 70 || r.top < 0) mpTip.scrollIntoView({ block: "nearest", behavior: RM ? "auto" : "smooth" }); };
   mpMarks.addEventListener("click", (e) => { const b = (e.target as Element).closest<HTMLElement>(".mk"); if (b) { mpGo(+b.dataset.i!); mpReveal(); } }, on);
@@ -644,7 +649,7 @@ export function runHaveli(A: HTMLElement, showJaipur: () => void): () => void {
     ac.abort();
     cancelAnimationFrame(raf);
     clearInterval(skyTimer);
-    clearInterval(grdTimer); grdIO?.disconnect(); grdSave();
+    clearInterval(grdTimer); grdIO?.disconnect(); mpIO?.disconnect(); grdSave();
     clearTimeout(rz);
     timers.forEach(clearTimeout);
     climbRest(); if (onTerrace) { moveSky(false); hv.classList.remove("on-terrace"); } // leave the markup as it came: a dev remount runs on the same nodes

@@ -17,6 +17,8 @@ body{margin:0;background:#B5463F}
 
 /* The one switch. It sits in the same place in both views and never scrolls away. */
 .vsw{position:fixed;z-index:60;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:2px;padding:5px;border-radius:999px;background:#1E2A5A;border:2px solid #FFF4E4;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.vsw{transition:opacity .3s,visibility 0s}.vsw.away{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility 0s .3s}
+@media (prefers-reduced-motion:reduce){.vsw,.vsw.away{transition:none}}
 .vsw button{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:#FFF4E4;font:600 16px/1 'Hanken Grotesk',system-ui,sans-serif;cursor:pointer;transition:background .2s,color .2s}
 .vsw button:hover{background:rgba(255,255,255,.14)}
 .vsw button[aria-pressed=true]{background:#F3B33D;color:#1E2A5A}
@@ -149,14 +151,14 @@ body{margin:0;background:#B5463F}
 .hero-copy h1{font-size:clamp(54px,8.4vw,128px);line-height:.92;letter-spacing:-.01em}
 .hero-copy .lede{font-size:clamp(17px,1.5vw,21px);max-width:30em}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
-.doorbox{position:absolute;right:max(var(--gut),9%);bottom:0;height:min(66vh,49.7vw);aspect-ratio:520/680} /* never wider than the space beside the text, so a tall narrow screen keeps the name clear */
+.doorbox{position:absolute;right:max(var(--gut),9%);bottom:var(--lift,0px);height:min(66vh,49.7vw);aspect-ratio:520/680} /* never wider than the space beside the text, so a tall narrow screen keeps the name clear */
 .doorbox svg{width:100%;height:100%;overflow:visible;cursor:pointer;filter:drop-shadow(-14px 10px 0 rgba(0,0,0,.14))}
 .leafL,.leafR{transform-box:fill-box}.leafL{transform-origin:0 50%}.leafR{transform-origin:100% 50%}
 .toran{transform-box:fill-box;transform-origin:50% 0;animation:sway 5s ease-in-out infinite}
 @keyframes sway{0%,100%{transform:rotate(-1.3deg)}50%{transform:rotate(1.3deg)}}
 .l-fore{opacity:calc(1 - var(--zoom)*2.2)}
 .valance{position:absolute;left:-8%;right:-8%;top:0;height:60px;background:linear-gradient(var(--wall-deep) 0 22px,transparent 22px),radial-gradient(circle at 50% 22px,var(--wall-deep) 0 34px,transparent 35px) 0 0/72px 60px repeat-x;filter:drop-shadow(0 10px 12px rgba(0,0,0,.28))}
-.plant{position:absolute;bottom:-2%;width:clamp(120px,15vw,230px)}
+.plant{position:absolute;bottom:calc(var(--lift,0px) - 2%);width:clamp(120px,15vw,230px)}
 .plant.pl{display:none;right:calc(max(var(--gut),9%) + 47vh);width:clamp(90px,9vw,150px)}.plant.pr{right:-3%;transform:scaleX(-1)}
 @media (min-width:1240px){.plant.pl{display:block}}
 .lamp{position:absolute;z-index:6;top:0;right:max(14px,3.2vw);width:90px;height:320px;padding:0;border:0;background:none;cursor:grab;touch-action:none;opacity:var(--fade)}
@@ -170,15 +172,16 @@ body{margin:0;background:#B5463F}
   .wallbox{top:21vh}.l-hills svg{top:1vh;height:22vh}.l-city svg{top:9vh;height:14vh}.l-sky .sun{top:5vh;left:66%}
   .hv-nav{top:74px;right:84px}.hv-nav nav{display:none}.lamp{width:70px;height:250px;right:6px}.kite:first-of-type{display:none}.hv-id>*{height:34px;padding:0 12px;font-size:12px}.hv-id b{font-size:17px;margin-right:40%}.hv-id button i{display:none}
   .hero-copy{top:max(24vh,162px);width:auto;right:24px;gap:12px}.hero-copy>p:first-child{padding-right:54px}.hero-copy h1{font-size:clamp(46px,13.5vw,64px)}
-  .doorbox{right:50%;transform:translateX(50%);height:37vh}.plant{width:96px}.hv-cue{display:none}
+  .doorbox{right:50%;transform:translateX(50%);height:37vh}.plant,.plant.pl{width:var(--potw,96px)}.plant.pl{display:block;left:auto;right:calc(50% + var(--potx,38vw))}.plant.pr{right:auto;left:calc(50% + var(--potx,38vw))}.hv-cue{display:none} /* a pot on each side of the door. The script lifts the door and both pots clear of the view switch with --lift, and sizes and places the pots from the door with --potw and --potx, so a small door gets small pots beside it */
   .hv-pin{--ox:50%;--oy:80%;--stack:1} /* stacked: text above, door below. The script reads this and fits the door into the space that is left */
 }
 /* short upright phones, and tall ones with the browser bars showing: the type steps down so the door keeps its place */
 @media (max-width:820px) and (max-height:700px){.hero-copy{gap:10px}.hero-copy h1{font-size:clamp(40px,12vw,56px)}.hero-copy .lede{font-size:16px}.hero-copy>p:first-child{font-size:15px}}
-@media (max-width:360px){.hero-cta{gap:8px}.hero-cta .hv-btn{padding:0 18px;font-size:17px}}
+@media (max-width:480px){.hero-cta{gap:10px}.hero-cta .hv-btn{padding:0 20px}.hero-copy h1{font-size:11vw}} /* on a phone both buttons stay on one row and the name stays on one line, which leaves the door more room */
+@media (max-width:360px){.hero-cta{gap:8px}.hero-cta .hv-btn{padding:0 14px;font-size:16px}}
 /* a phone on its side: text on the left, door on the right, all sized by the short height */
 @media (max-height:520px) and (orientation:landscape){
-  .hv-pin{--stack:0}
+  .hv-pin{--stack:0}.plant.pl{display:none}.plant.pr{left:auto;right:-3%}
   .hv-nav{top:64px}.hv-nav nav{display:none}.hv-id b{margin-right:0}
   .hero-copy{top:112px;right:auto;width:52vw;gap:8px}.hero-copy>p:first-child{padding-right:0}
   .hero-copy h1{font-size:clamp(30px,min(12vh,5.6vw),54px);line-height:1}
@@ -192,7 +195,7 @@ body{margin:0;background:#B5463F}
 /* between a tablet and a small laptop the door reaches the middle of the screen, so the hint ends just before it */
 @media (min-width:821px) and (max-width:1239px){.hv-cue{left:auto;right:calc(max(var(--gut),9%) + min(66vh,49.7vw)*.765 + 22px);text-align:right}}
 /* from a laptop up a plant stands left of the door, so the hint ends just before the plant */
-@media (min-width:1240px){.hv-cue{left:auto;right:calc(max(var(--gut),9%) + 47vh + clamp(90px,9vw,150px) + 18px);text-align:right}}
+@media (min-width:1240px){.hv-cue{left:auto;right:calc(max(var(--gut),9%) + 47vh + clamp(90px,9vw,150px) + 18px);width:11.8em;text-align:right;line-height:1.35}} /* two short lines, so the hint stays clear of the longer second button */
 @media (prefers-reduced-motion:reduce){.hv-scene{height:auto}.hv-pin{position:relative;-webkit-mask-image:none;mask-image:none}.hv-court{margin-top:0!important}}
 
 /* the courtyard */
@@ -524,6 +527,7 @@ body{margin:0;background:#B5463F}
 .rl-ball{fill:#F3B33D}
 .rl-shine{fill:var(--trim);opacity:.75}
 .rl-base{fill:var(--wall-deep)}
+#view-haveli>.hv{padding-bottom:0} /* the contact section is the last thing in the house and has its own room for the switch, so no pale strip under it */
 #view-haveli>.hv.on-terrace{padding-bottom:0} /* the railing is the last thing on the page, and the switch sits over its base */
 @media (max-width:820px){.tr-rail{margin-top:60px}}
 /* My Jaipur is a map that fills the page under the sky. North is at the top, places sit where they are in the city, and roads join them. */
@@ -549,6 +553,9 @@ body{margin:0;background:#B5463F}
 .mp-roads .d0{stroke:var(--m-kerb);stroke-width:1.6;stroke-dasharray:7 8;stroke-linecap:butt;opacity:.8}
 .mp-route{fill:none;stroke:#F3B33D;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2 10}
 .mp-auto-in{filter:drop-shadow(0 2px 0 rgba(0,0,0,.25))}
+.mp-hint{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s;filter:drop-shadow(0 2px 0 rgba(0,0,0,.18))}.mp-hint text{font:600 16px 'Hanken Grotesk',system-ui,sans-serif;fill:#1E2A5A}
+.mp-box.ask .mp-hint{opacity:1;visibility:visible;transition:opacity .3s,visibility 0s} /* shows only while the plate is off screen and nothing has been picked */
+@media (prefers-reduced-motion:reduce){.mp-hint{transition:none}}
 /* each place is a small arched picture standing on its spot. Its name shows only once the place is picked */
 .mp-marks{position:absolute;inset:0}
 .mp-top{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none} /* the rickshaw rides above the place pictures, so it is never hidden behind one */
