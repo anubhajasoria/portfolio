@@ -117,13 +117,16 @@ export function guideJsonLd(page: Page, guide: Guide) {
     author: { "@id": ID.person },
     publisher: { "@id": ID.person },
     mainEntityOfPage: url,
-    about: CITY,
+    // the sights a guide names, or else the city, as on /jaipur
+    about: guide.about ? guide.about.map((name) => ({ "@type": "TouristAttraction", name })) : CITY,
   };
+  // home, then My Jaipur, then the guide: the trail in docs/guide-famous-sights.html, used by every guide
   const trail = {
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "My Jaipur", item: pageUrl(PAGES.jaipur) },
-      { "@type": "ListItem", position: 2, name: guide.title, item: url },
+      { "@type": "ListItem", position: 1, name: SITE.name, item: `${SITE.url}/` },
+      { "@type": "ListItem", position: 2, name: "My Jaipur", item: pageUrl(PAGES.jaipur) },
+      { "@type": "ListItem", position: 3, name: guide.crumb ?? guide.title, item: url },
     ],
   };
   return { "@context": "https://schema.org", "@graph": [article, trail] };

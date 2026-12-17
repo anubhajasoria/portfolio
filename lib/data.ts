@@ -4,6 +4,7 @@
 // ============================================================================
 
 import { CARD_ART as EAT_CARD_ART, WHERE_LOCALS_EAT } from "./guides/where-locals-eat";
+import { CARD_ART as SIGHTS_CARD_ART, FAMOUS_SIGHTS } from "./guides/famous-sights";
 
 export const SITE = {
   name: "Anubha Jasoria",
@@ -63,6 +64,15 @@ export const PAGES = {
     image: { url: "/og-guide-eat.png", alt: "The title Where a local eats in Jaipur beside a drawing of a thali" },
     type: "article",
   },
+  sights: {
+    path: "/jaipur/famous-sights-worth-it",
+    title: "Is it worth it? Jaipur's famous sights, sorted by a local",
+    ogTitle: "Jaipur's famous sights, sorted by a local",
+    description:
+      "A Jaipur resident's honest verdict on Amber Fort, Jaigarh, Jantar Mantar, Hawa Mahal, Jal Mahal, Patrika Gate and the bazaars: what to see and what to skip.",
+    image: { url: "/og-guide-sights.png", alt: "The title Jaipur's famous sights, sorted by a local, beside a drawing of a fort" },
+    type: "article",
+  },
   hire: {
     path: "/hire",
     title: "Hire a full stack developer in India | Anubha Jasoria",
@@ -77,6 +87,7 @@ export const PAGES = {
 // page is /jaipur/<slug>. Add a guide here only once its page exists: the shelf has no "coming soon" cards.
 export const GUIDES = [
   { slug: WHERE_LOCALS_EAT.slug, title: WHERE_LOCALS_EAT.title, line: "Six places, what I order, and four famous ones I skip.", art: EAT_CARD_ART },
+  { slug: FAMOUS_SIGHTS.slug, title: "Jaipur's famous sights, sorted", line: "Three worth a morning, one from the car, one I have never entered.", art: SIGHTS_CARD_ART },
 ] as const;
 
 // The ten skills named in the structured data (lib/seo.ts), the ones the jobs and projects below

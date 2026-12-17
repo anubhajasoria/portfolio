@@ -127,6 +127,8 @@ export const WHERE_LOCALS_EAT: Guide = {
     ask: {
       title: "So where instead?",
       text: "Ha. That part I keep for the people I plan trips for. I plan days in Jaipur and trips out to Pushkar, Ajmer, Sariska, Ranthambore and Udaipur, vegetarian or not. Tell me when you are coming, and I will tell you where to go, where to eat, what to skip and when to go.",
+      // added by brief 13, when guide 2 went live
+      more: { before: "Seeing the sights too? Read ", link: "Jaipur's famous sights, sorted by a local", href: "/jaipur/famous-sights-worth-it", after: "." },
     },
   },
   footer: "Written by Anubha Jasoria, December 2026. Prices are in Indian rupees. Menus and prices change, so check before you go. If a place has gone downhill, tell me. I will sulk, then I will update this.",

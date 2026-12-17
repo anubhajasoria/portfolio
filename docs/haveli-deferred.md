@@ -61,7 +61,7 @@ Three controls, nothing else:
 
 ## 2. Guide pages for travellers
 
-Parked on 16 December 2026. Restarted on 17 December 2026: guide 1 is written and brief 8 builds it. The guides after it are still parked.
+Parked on 16 December 2026. Restarted on 17 December 2026: guide 1 is written and brief 8 builds it. Guide 2 is written and brief 13 builds it. Guides 3 to 11 are still parked.
 
 ### Why it matters
 
@@ -83,7 +83,7 @@ She is vegetarian, so her picks are too. She also knows the non veg spots and ke
 ### Guides to write, in this order
 
 1. Where a local eats in Jaipur. Written and approved for look on 17 December 2026. The working page is `docs/guide-where-locals-eat.html`.
-2. The famous places, her way: what to skip and when to go.
+2. The famous places, her way: what to skip and when to go. Written on 17 December 2026 from her answers, as "Jaipur's famous sights, sorted by a local". The working page is `docs/guide-famous-sights.html` and brief 13 builds it. She has not yet approved the words.
 3. First time in Jaipur: what visitors get wrong.
 4. Two days in Jaipur without the crowds.
 5. Trips out of Jaipur. She helps with Sariska, Pushkar, Ranthambore, Ajmer and Udaipur.
