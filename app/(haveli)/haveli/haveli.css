@@ -480,6 +480,9 @@ body:has(#view-haveli){background:#B5463F;-webkit-font-smoothing:auto}
 #view-haveli .mp-roads .d0{stroke:var(--m-kerb);stroke-width:1.6;stroke-dasharray:7 8;stroke-linecap:butt;opacity:.8}
 #view-haveli .mp-route{fill:none;stroke:#F3B33D;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2 10}
 #view-haveli .mp-auto-in{filter:drop-shadow(0 2px 0 rgba(0,0,0,.25))}
+#view-haveli .mp-hint{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s;filter:drop-shadow(0 2px 0 rgba(0,0,0,.18))}#view-haveli .mp-hint text{font:600 16px 'Hanken Grotesk',system-ui,sans-serif;fill:#1E2A5A}
+#view-haveli .mp-box.ask .mp-hint{opacity:1;visibility:visible;transition:opacity .3s,visibility 0s} /* shows only while the plate is off screen and nothing has been picked */
+@media (prefers-reduced-motion:reduce){#view-haveli .mp-hint{transition:none}}
 /* each place is a small arched picture standing on its spot. Its name shows only once the place is picked */
 #view-haveli .mp-marks{position:absolute;inset:0}
 #view-haveli .mp-top{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none} /* the rickshaw rides above the place pictures, so it is never hidden behind one */

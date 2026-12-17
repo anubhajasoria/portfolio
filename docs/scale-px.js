@@ -7,7 +7,7 @@
 
 // Rules whose subject is one of these live inside an SVG drawing. Their px are drawing units, not screen pixels.
 const SVG_SUBJECTS = [/\.leaf[LR]\b/, /\.toran\b/, /\.gl\b/, /\.grd-(top|shears|sa|sb|seg)\b/, /\.go-kite\b/, /\.st-(kite|leg|dup|fig|tread|door)\b/,
-  /\.mp-lab\b/, /\.mp-rose\s+text\b/, /\.mp-auto(-in)?\b/, /\.mp-route\b/];
+  /\.mp-lab\b/, /\.mp-rose\s+text\b/, /\.mp-auto(-in)?\b/, /\.mp-route\b/, /\.mp-hint\b/];
 // Animations that run on SVG internals
 const SVG_KEYFRAMES = new Set(['sway', 'grdSway', 'grdShears', 'grdSnipA', 'grdSnipB', 'grdFall']);
 // Properties that are always in drawing units, and the unit itself
