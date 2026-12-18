@@ -24,7 +24,10 @@
 .leaves i::before{content:"";position:absolute;inset:14% 16% 8%;border:calc(3*var(--u)) solid #2F3D7C;border-radius:calc(999*var(--u)) calc(999*var(--u)) 0 0}
 .leaves i::after{content:"";position:absolute;top:calc(50% - calc(12*var(--u)));width:calc(24*var(--u));height:calc(24*var(--u));border-radius:50%;background:#F3B33D}
 .leaves i:first-child::after{right:calc(22*var(--u))}.leaves i:last-child::after{left:calc(22*var(--u))}
-@media (prefers-reduced-motion:reduce){.vsw button,.leaves i{transition:none}}
+/* On My Jaipur the switch steps away (ViewSwitch.tsx adds .away there): a fade, then hidden, so it leaves the tab order too. */
+.vsw{transition:opacity .3s,visibility 0s}
+.vsw.away{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility 0s .3s}
+@media (prefers-reduced-motion:reduce){.vsw,.vsw.away,.vsw button,.leaves i{transition:none}}
 /* Room under the home footer so the switch never covers its last links (the haveli has its own 96px). */
 body:has(.vsw) .footer{padding-bottom:calc(3.5rem + calc(72*var(--u)))}
 @media (min-width:640px){body:has(.vsw) .footer{padding-bottom:calc(4rem + calc(72*var(--u)))}}

@@ -15,6 +15,10 @@ const VIEWS = [
 
 export default function ViewSwitch() {
   const at = usePathname(), pathname = at === "/jaipur" ? "/haveli" : at; // /jaipur is the haveli's terrace, so the switch reads it as the Walking tour
+  // My Jaipur is for travellers, so the switch steps away up there. The address turns to /jaipur as the climb starts and back
+  // as the walk down starts (the haveli script calls history.pushState, and Next passes that on), so the address alone covers
+  // a direct load, the climb, and the back and forward buttons. Hidden with visibility, it is also out of the tab order.
+  const away = at === "/jaipur";
   const router = useRouter();
   const leaves = useRef<HTMLDivElement>(null);
   const pending = useRef<string | null>(null);
@@ -64,7 +68,7 @@ export default function ViewSwitch() {
 
   return (
     <>
-      <div className="vsw" role="group" aria-label="Choose how to view this portfolio">
+      <div className={away ? "vsw away" : "vsw"} role="group" aria-label="Choose how to view this portfolio">
         {VIEWS.map((v) => (
           <button key={v.href} type="button" aria-pressed={v.href === pathname} onClick={() => go(v.href)}>
             <i className={v.icon} />
