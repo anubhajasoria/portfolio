@@ -164,6 +164,7 @@ export function hireJsonLd() {
           service("Custom website development"),
           service("Web app development in React and Next.js"),
           service("Mobile app development in React Native"),
+          service("Headless Shopify storefront development"),
         ],
       },
     ],

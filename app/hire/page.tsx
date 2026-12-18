@@ -77,7 +77,7 @@ export default function HirePage() {
               <div className="acts"><Link className="btn" href="/">See my resume</Link><a className="btn" href={ROLE_MAILTO}>Email me about a role</a></div>
             </section>
           </div>
-          <p className="notfor"><b>One honest note.</b> I build custom, in code. If a WordPress or Shopify theme does the job, you do not need me, and I will tell you so.</p>
+          <p className="notfor"><b>One honest note.</b> I build custom, in code. If a WordPress or Shopify theme does the job, you do not need me, and I will tell you so. If you have outgrown your theme, I can build you a custom storefront with Shopify still running behind it. That is called headless Shopify.</p>
         </div>
         <section className="sec tint" aria-labelledby="h-how">
           <div className="wrap">
