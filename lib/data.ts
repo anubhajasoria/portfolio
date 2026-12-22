@@ -18,15 +18,18 @@ export const SITE = {
   resumeUrl: "/Anubha-Jasoria-Resume.pdf",
 };
 
-// Where every "Tell me when" goes: a new email to her about a trip. The button on My Jaipur and the one at
-// the end of each guide both use it.
-export const TRIP_MAILTO = `mailto:${SITE.email}?subject=Coming%20to%20Jaipur`;
-
-// The two emails on /hire: a subject and a few prompts, so a client or a recruiter knows what to write.
-// The body's blank lines are room for the answers.
 const mailto = (subject: string, body: string) => `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-export const PROJECT_MAILTO = mailto("A project for you", "What do you need built?\n\n\nWhen do you need it?\n\n\nA link to your current site, if you have one:\n\n\nYour name and where you are based:\n");
-export const ROLE_MAILTO = mailto("A role for you", "The role and the company:\n\n\nFull time or part time:\n\n\nA link to the job description, if there is one:\n");
+export const TRIP_MAILTO = mailto("Custom Jaipur itinerary request", `Hi Anubha,
+
+I’m coming to Jaipur and would love your help planning my trip.
+
+When I’m visiting:
+Who’s coming with me:
+What I’d love to do (and what I’d happily skip):
+
+My name:`);
+export const PROJECT_MAILTO = mailto("A project for you", "What do you need built?\n\n\nWhen do you need it?\n\n\nA link to your current site, if you have one:\n\n\nOptional budget range and currency:\n\n\nYour name and time zone:\n");
+export const ROLE_MAILTO = mailto("A role for you", "The role and the company:\n\n\nFull time, part time or contract:\n\n\nHiring locations and required time zone overlap:\n\n\nA link to the job description, if there is one:\n");
 
 // The pages search engines and link previews see. Shown in the browser tab and in
 // previews, never on the page itself. The head tags, the sitemap, the structured data,
@@ -36,24 +39,24 @@ export const ROLE_MAILTO = mailto("A role for you", "The role and the company:\n
 export const PAGES = {
   home: {
     path: "/",
-    title: `${SITE.name} — ${SITE.role} | React, React Native & Next.js`,
+    title: `${SITE.name} | Remote Full Stack React & React Native Developer`,
     ogTitle: `${SITE.name} — ${SITE.role}`,
     description:
-      "Full stack developer in Jaipur, India. 4+ years building web and mobile apps in React, React Native and Next.js. Open to freelance and full-time roles.",
+      "I build React, Next.js and React Native apps for teams across time zones. Based in Jaipur, India, and open to freelance projects and remote roles worldwide.",
     image: { url: "/og.png", alt: `${SITE.name} — ${SITE.role} portfolio` },
   },
   haveli: {
     path: "/haveli",
     title: "Anubha Jasoria | Portfolio built as a Jaipur haveli",
     description:
-      "A portfolio you walk through like a haveli in Jaipur. I am a full stack developer and team lead building web and mobile apps in React, Next.js and Firebase.",
+      "Walk through my Jaipur haveli to explore the web and mobile apps I build as a remote full stack developer and team lead. Ring the bell to get in touch.",
     image: { url: "/og-haveli.png", alt: "The front door of a haveli with the name Anubha Jasoria beside it." },
   },
   jaipur: {
     path: "/jaipur",
-    title: "Offbeat Jaipur by a local | Places, food and things to do",
+    title: "Custom Jaipur Itinerary Planning by a Local | Anubha Jasoria",
     description:
-      "A Jaipur resident picks the places worth your time: food, cafes, temples, a morning hike and a leopard safari. Coming to Jaipur? I will help you plan.",
+      "I live in Jaipur and plan each trip from scratch. Explore my free map, then email me about your interests, dates and budget for a custom Jaipur itinerary.",
     image: { url: "/og-jaipur.png", alt: "An illustrated map of Jaipur with the title My Jaipur." },
   },
   eat: {
@@ -75,10 +78,10 @@ export const PAGES = {
   },
   hire: {
     path: "/hire",
-    title: "Hire a full stack developer in India | Anubha Jasoria",
+    title: "Hire a remote full stack developer | Anubha Jasoria",
     ogTitle: "Work with Anubha Jasoria",
     description:
-      "Custom websites, web apps and mobile apps in React, Next.js and React Native. Freelance projects and developer roles. Based in Jaipur, working worldwide.",
+      "Hire Anubha for a startup MVP, a custom store or a remote engineering role. See project examples, weekly availability and call times in your time zone.",
     image: { url: "/og.png", alt: `${SITE.name} — ${SITE.role} portfolio` }, // the shared card, until /hire has one of its own
   },
 } as const;
@@ -234,7 +237,7 @@ export const EDUCATION = [
 // Copy that only the Resume page (/) shows, copied from the PDF résumé.
 // Projects are the PDF's "Selected projects", in its order, with the link the PDF shows.
 export const RESUME = {
-  title: "React.js (React) and React Native Engineer",
+  title: "Remote full stack developer · React, Next.js and React Native",
   summary:
     "Frontend and full stack engineer with 4+ years building React.js (React), React Native and TypeScript apps for teams in the US, Europe and India. Lead 6 engineers on a live events app that runs 10 to 15 events a week with 100 to 150 guests each. Cut load time from 5 to 6 seconds to under 2 and shipped paid features that found customers in their first week. Pair engineering with a management degree, so product decisions stay tied to business results.",
   // The gap between Infosys and Cuemath. Only the Resume page shows it, just above the role

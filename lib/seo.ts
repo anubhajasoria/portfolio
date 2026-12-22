@@ -1,8 +1,9 @@
+import { pages, sections, type LibraryPage } from "./library";
 import type { Metadata } from "next";
 import { EDUCATION, JAIPUR_PLACES, KNOWS_ABOUT, PAGES, PROGRAMS, SITE } from "@/lib/data";
 import type { Guide } from "@/lib/guides/types";
 
-type Page = (typeof PAGES)[keyof typeof PAGES];
+type Page = LibraryPage | (typeof PAGES)[keyof typeof PAGES];
 
 // The page's full address, written the way Next.js writes the canonical tag: the home page
 // has no slash at the end. The sitemap and the structured data use it, so all of them agree.
@@ -75,7 +76,8 @@ export const siteJsonLd = {
 export function pageJsonLd(page: Page) {
   const url = pageUrl(page), isJaipur = page === PAGES.jaipur;
   const webPage = {
-    "@type": "WebPage",
+    "@type": page === PAGES.home ? "ProfilePage" : "WebPage",
+    ...(page === PAGES.home && { mainEntity: { "@id": ID.person } }),
     "@id": `${url}#webpage`,
     url,
     name: page.title,
@@ -98,7 +100,14 @@ export function pageJsonLd(page: Page) {
       item: { "@type": p.type, name: p.name, description: p.line, address: JAIPUR },
     })),
   };
-  return { "@context": "https://schema.org", "@graph": isJaipur ? [webPage, places] : [webPage] };
+  return { "@context": "https://schema.org", "@graph": isJaipur ? [webPage, places, {
+    "@type": "Service",
+    name: "Personalized Jaipur itinerary planning",
+    description: "Email Anubha to discuss your trip. Each Jaipur itinerary is built from scratch around your interests, pace and budget.",
+    provider: { "@id": ID.person },
+    areaServed: CITY,
+    url,
+  }] : [webPage] };
 }
 
 // A traveller guide: an Article by her, about Jaipur, and the trail back to My Jaipur (BreadcrumbList).
@@ -160,12 +169,32 @@ export function hireJsonLd() {
       {
         "@type": "Person",
         "@id": ID.person,
-        makesOffer: [
-          service("Custom website development"),
-          service("Web app development in React and Next.js"),
-          service("Mobile app development in React Native"),
-        ],
+        makesOffer: pages.filter(p => p.section === "services" && p.entry).map(p => service(p.label)),
       },
     ],
   };
+}
+
+export function libraryJsonLd(page: LibraryPage, links: LibraryPage[]) {
+  const { entry, section, label, description } = page;
+  const url = pageUrl(page);
+  const person = { "@id": ID.person };
+  const trail = [[SITE.name, SITE.url], [sections[section][0], SITE.url + "/" + section]];
+  if (entry) trail.push([label, url]);
+  const entity = !entry ? {
+    "@type": "ItemList",
+    itemListElement: links.map((p,i) => ({ "@type": "ListItem", position: i+1, url: pageUrl(p), name: p.label })),
+  } : section === "services" ? {
+    "@type": "Service", provider: person, areaServed: "Worldwide",
+  } : {
+    "@type": section === "blog" ? "BlogPosting" : "Article",
+    headline: label, author: person, mainEntityOfPage: url, inLanguage: "en",
+  };
+  return { "@context": "https://schema.org", "@graph": [
+    { "@type": entry ? "WebPage" : "CollectionPage", name: label, url, description,
+      isPartOf: { "@id": ID.website }, inLanguage: "en",
+      mainEntity: { ...entity, name: label, description, url } },
+    { "@type": "BreadcrumbList", itemListElement: trail.map(([name,item],i) =>
+      ({ "@type": "ListItem", name, item, position: i+1 })) },
+  ] };
 }

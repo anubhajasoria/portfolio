@@ -1,3 +1,4 @@
+import { PAGES } from "@/lib/data";
 import { EDUCATION, PROGRAMS, RESUME, SITE, SKILLS } from "@/lib/data";
 import Link from "next/link";
 import { Fragment } from "react";
@@ -75,6 +76,7 @@ export default function Resume() {
           {RESUME.projects.map((r) => (
             <li key={r.name}>
               <b>{r.name}:</b> {r.line} <span className="rv-muted">{r.stack}</span>
+              {r.name === "Qualix IT Solutions" && <> <Link prefetch={false} href="/case-studies/qualix">Read the case study</Link></>}
               {r.link && <> <a href={r.link} {...ext}>{bare(r.link)}</a></>}
             </li>
           ))}
@@ -89,6 +91,11 @@ export default function Resume() {
             <p className="rv-when">{e.when}</p>
           </div>
         ))}
+      </section>
+      <section className="web-only">
+        <h2>Freelance projects and remote roles</h2>
+        <p>I work from Jaipur with teams worldwide. <Link prefetch={false} href="/hire">Check availability and call times</Link> or explore my <Link prefetch={false} href="/services">development services</Link>.</p>
+        <nav className="shelf" aria-label="Portfolio"><Link prefetch={false} href="/case-studies">Case studies</Link><Link prefetch={false} href="/blog">Engineering notes</Link><a href={PAGES.haveli.path}>Walking tour</a></nav>
       </section>
     </main>
   );

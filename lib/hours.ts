@@ -9,6 +9,7 @@ export const CITIES = [
   { name: "Dubai", tz: "Asia/Dubai" },
   { name: "Singapore", tz: "Asia/Singapore" },
   { name: "Sydney", tz: "Australia/Sydney" },
+  { name: "Toronto", tz: "America/Toronto" },
   { name: "New York", tz: "America/New_York" },
 ] as const;
 

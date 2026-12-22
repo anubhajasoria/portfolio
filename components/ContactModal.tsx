@@ -72,11 +72,22 @@ export default function ContactModal({ open: modalOpen, onClose: closeModal }: {
   // Esc to close.
   useEffect(() => {
     if (!modalOpen) return;
+    const trigger = document.activeElement;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") closeModal();
+      if (e.key !== "Tab") return;
+      const items = Array.from(panelRef.current?.querySelectorAll<HTMLElement>("button:enabled,input,textarea,a[href]") ?? []);
+      const first = items[0], last = items[items.length - 1];
+      if (!panelRef.current?.contains(document.activeElement) || document.activeElement === (e.shiftKey ? first : last)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first)?.focus();
+      }
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      if (trigger instanceof HTMLElement) trigger.focus({ preventScroll: true });
+    };
   }, [modalOpen, closeModal]);
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -110,7 +121,7 @@ export default function ContactModal({ open: modalOpen, onClose: closeModal }: {
         </div>
 
         {success ? (
-          <div className="success">
+          <div role="status" className="success">
             <div className="check">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
                 <path d="M5 13l4 4L19 7" />
@@ -121,20 +132,20 @@ export default function ContactModal({ open: modalOpen, onClose: closeModal }: {
             <PillButton variant="solid" onClick={closeModal}>Done</PillButton>
           </div>
         ) : (
-          <form onSubmit={onSubmit} noValidate>
+          <form onSubmit={onSubmit}>
             <div className="field">
               <label htmlFor="mf-name">Full name</label>
-              <input ref={nameRef} id="mf-name" name="name" type="text" placeholder="Alex Rivera" />
+              <input ref={nameRef} id="mf-name" name="name" required autoComplete="name" type="text" placeholder="Alex Rivera" />
             </div>
             <div className="field">
               <label htmlFor="mf-email">Email</label>
-              <input id="mf-email" name="email" type="email" placeholder="you@email.com" />
+              <input id="mf-email" name="email" required autoComplete="email" type="email" placeholder="you@email.com" />
             </div>
             <div className="field">
               <label htmlFor="mf-msg">What can I help with?</label>
-              <textarea id="mf-msg" name="message" rows={3} placeholder="A bit about your project, timeline, and what you're looking for…" />
+              <textarea id="mf-msg" name="message" required rows={3} placeholder="A bit about your project, timeline, and what you're looking for…" />
             </div>
-            {error && <p className="form-error">{error}</p>}
+            {error && <p role="alert" className="form-error">{error}</p>}
             <button className="submit-btn" type="submit" disabled={submitting}>
               {submitting ? "Sending…" : "Send message"}
             </button>

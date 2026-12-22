@@ -120,7 +120,6 @@ export function useParallax<T extends HTMLElement>(apply: (progress: number) => 
       applyRef.current(p);
     });
     return off;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return ref;

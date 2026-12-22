@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import "./fonts.css";
 import "./globals.css";
-import { SITE } from "@/lib/data";
+import { SITE, PROJECT_MAILTO, ROLE_MAILTO, TRIP_MAILTO } from "@/lib/data";
 import { siteJsonLd } from "@/lib/seo";
+import Metrics from "@/components/Metrics";
 import ViewSwitch from "@/components/ViewSwitch";
 import JsonLd from "@/components/JsonLd";
 import { preload } from "react-dom";
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body suppressHydrationWarning>
         {children}
         <ViewSwitch />
+        <Metrics trip={TRIP_MAILTO} resume={SITE.resumeUrl} project={PROJECT_MAILTO} role={ROLE_MAILTO} general={"mailto:" + SITE.email} />
       </body>
     </html>
   );

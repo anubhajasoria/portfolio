@@ -52,7 +52,7 @@ body:has(.wm){background:#fff;color:var(--ink);font:400 18px/1.6 'Hanken Grotesk
 .wm .door .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto;padding-top:14px}
 .wm .door.in .btn:not(.gold){border-color:var(--cream);color:var(--cream)}
 .wm .door.in a.btn:not(.gold):hover{background:var(--cream);color:var(--ink)}
-.wm .notfor{margin:0 0 76px;padding:22px 26px;background:var(--tint);border-left:6px solid var(--gold);font-size:19px;max-width:44em}
+.wm .notfor{margin:0 0 76px;padding:22px 26px;background:var(--tint);border-left:6px solid var(--gold);font-size:19px}
 .wm .notfor b{font-weight:600}
 
 /* How a project runs, and the hours */
@@ -97,3 +97,14 @@ body:has(.wm){background:#fff;color:var(--ink);font:400 18px/1.6 'Hanken Grotesk
 }
 @media (max-width:560px){.wm .steps{grid-template-columns:1fr;gap:24px}.wm .door .acts .btn,.wm .contact .acts .btn{white-space:normal;text-align:center;justify-content:center;min-height:50px;padding:10px 20px;line-height:1.2}}
 @media (prefers-reduced-motion:reduce){.wm .btn{transition:none}}
+.wm #enquiries,.wm #hours,.wm #hire-main{scroll-margin-top:90px}
+.wm .hours .you{min-height:4.8em;overflow-wrap:anywhere}
+
+.wm .explore{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin:0 0 36px}
+.wm .explore a{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-block:1px solid var(--rule);font:400 clamp(22px,2vw,28px)/1.2 'Rozha One',Georgia,serif;text-decoration:none}
+.wm .explore span,.wm .directory span{font:500 26px/1 'Hanken Grotesk',sans-serif;color:var(--pink)}
+.wm .explore a:hover,.wm .directory a:hover :is(h2,h3){color:var(--pink)}
+@media(max-width:820px){
+  .wm .explore{grid-template-columns:1fr;gap:0;margin-bottom:28px}
+  .wm .explore a+a{border-top:0}
+}

@@ -1,3 +1,4 @@
+import ContactButton from "@/components/resume/ContactButton";
 import Link from "next/link";
 import { PAGES, PROJECT_MAILTO, ROLE_MAILTO, SITE } from "@/lib/data";
 import { hireJsonLd, pageMetadata } from "@/lib/seo";
@@ -32,28 +33,29 @@ export default function HirePage() {
   return (
     <div className="wm">
       <JsonLd data={hireJsonLd()} />
+      <a className="skip" href="#hire-main">Skip to content</a>
       <header className="top">
         <div className="wrap">
           <Link className="name" href="/">{SITE.name}</Link>
-          <nav aria-label="Site"><Link href="/">Resume</Link><a href="/haveli">Walking tour</a></nav>
-          <a className="btn sm gold" href={PROJECT_MAILTO}>Email me</a>
+          <nav aria-label="Site"><Link href="/">Resume</Link><a href={PAGES.haveli.path}>Walking tour</a></nav>
+          <a className="btn sm gold" href="#enquiries">Contact me</a>
         </div>
         <span className="scallop" aria-hidden="true" />
       </header>
-      <main>
+      <main id="hire-main">
         <section className="hero">
           <div className="wrap">
-            <p className="role">Work with me</p>
-            <h1>Tell me what you need built.</h1>
-            <p className="lede">I am Anubha, a full stack developer in Jaipur, India. I build custom websites, web apps and mobile apps in React, Next.js and React Native, for clients anywhere in the world.</p>
+            <p className="role">Freelance projects and remote roles</p>
+            <h1>Hire a remote full stack developer.</h1>
+            <p className="lede">I’m Anubha. I build web and mobile apps from Jaipur, India. I’ve worked remotely with teams in the US and France. I’m open to projects and roles worldwide, including the UK, Canada, Australia and Western Europe. Whether you’re a founder testing a first idea or a team hiring a React engineer, tell me what you need built.</p>
           </div>
         </section>
         <div className="wrap">
-          <div className="doors">
+          <div className="doors" id="enquiries">
             <section className="door in" aria-labelledby="d1">
               <Knock />
-              <p className="kind">Freelance, one project at a time</p>
-              <h2 id="d1">You need something built</h2>
+              <p className="kind">For business owners and founders</p>
+              <h2 id="d1">Let’s build your project</h2>
               <ul>
                 <li>Websites that do not look like a template</li>
                 <li>Web apps with logins, dashboards and payments</li>
@@ -61,12 +63,12 @@ export default function HirePage() {
                 <li>Mobile apps for iPhone and Android, in React Native</li>
               </ul>
               <p className="fine">I give a project 8 to 12 hours a week, and more when it needs it.</p>
-              <div className="acts"><a className="btn gold" href={PROJECT_MAILTO}>Email me about a project</a><a className="btn" href="/haveli">See my work</a></div>
+              <div className="acts"><a className="btn gold" href={PROJECT_MAILTO}>Request a project quote</a><a className="btn" href={PAGES.haveli.path}>See my work</a></div>
             </section>
             <section className="door out" aria-labelledby="d2">
               <Knock />
-              <p className="kind">Full time or part time, remote</p>
-              <h2 id="d2">You are hiring a developer</h2>
+              <p className="kind">For recruiters and hiring teams</p>
+              <h2 id="d2">Hire me for a remote role</h2>
               <ul>
                 <li>4+ years in React, React Native, TypeScript and Next.js</li>
                 <li>Promoted to team lead twice. I lead 6 engineers today</li>
@@ -74,9 +76,14 @@ export default function HirePage() {
                 <li>Remote with teams in the US and France</li>
               </ul>
               <p className="fine">The full story, role by role, is on my resume.</p>
-              <div className="acts"><Link className="btn" href="/">See my resume</Link><a className="btn" href={ROLE_MAILTO}>Email me about a role</a></div>
+              <div className="acts"><Link className="btn" href="/">See my resume</Link><a className="btn" href={ROLE_MAILTO}>Send me a role</a></div>
             </section>
           </div>
+          <nav className="explore" aria-label="Explore my work">
+            <Link prefetch={false} href="/services">Services <span aria-hidden="true">→</span></Link>
+            <Link prefetch={false} href="/case-studies">Case studies <span aria-hidden="true">→</span></Link>
+            <Link prefetch={false} href="/blog">Engineering notes <span aria-hidden="true">→</span></Link>
+          </nav>
           <p className="notfor"><b>One honest note.</b> I build custom, in code. If a WordPress or Shopify theme does the job, you do not need me, and I will tell you so.</p>
         </div>
         <section className="sec tint" aria-labelledby="h-how">
@@ -90,7 +97,7 @@ export default function HirePage() {
             </ol>
           </div>
         </section>
-        <section className="sec" aria-labelledby="h-when">
+        <section id="hours" className="sec" aria-labelledby="h-when">
           <div className="wrap">
             <h2 id="h-when">When you can reach me</h2>
             <div className="hours">
@@ -107,9 +114,9 @@ export default function HirePage() {
       <footer className="contact">
         <div className="wrap">
           <h2>The door is open.</h2>
-          <p>There is no price list here, because no two projects are the same. Tell me what you need and I will send you a quote.</p>
+          <p>Tell me about your project and timeline, or send the role description and the hours your team needs to overlap.</p>
           <a className="mail" href={PROJECT_MAILTO}>{SITE.email}</a>
-          <div className="acts"><a className="btn gold" href={PROJECT_MAILTO}>Email me about a project</a><a className="btn" href={ROLE_MAILTO}>Email me about a role</a></div>
+          <div className="acts"><a className="btn gold" href={PROJECT_MAILTO}>Request a project quote</a><a className="btn" href={ROLE_MAILTO}>Send me a role</a><ContactButton className="btn gold" /></div>
           <p className="links"><a href={SITE.linkedin} {...ext}>LinkedIn</a><a href={SITE.github} {...ext}>GitHub</a><Link href="/">Resume</Link></p>
         </div>
       </footer>

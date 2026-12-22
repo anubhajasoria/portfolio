@@ -29,10 +29,15 @@ export default function ViewSwitch() {
   };
 
   useEffect(() => {
-    VIEWS.forEach((v) => router.prefetch(v.href));
+    if (VIEWS.some(v => v.href === pathname)) {
+      VIEWS.filter(v => v.href !== pathname).forEach(v => router.prefetch(v.href));
+    }
+  }, [router, pathname]);
+
+  useEffect(() => {
     const list = timers.current;
     return () => list.forEach(clearTimeout);
-  }, [router]);
+  }, []);
 
   // A new page is on screen: open the leaves again. Usually it is the one asked for, but if
   // Back (or anything else) lands the visitor elsewhere, the leaves must still open.

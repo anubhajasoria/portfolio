@@ -1,8 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/data";
 
-// Everyone may read the whole site. The AI crawlers are also named one by one, so the site
-// stays open to them even if a host or a later rule starts to block unnamed bots.
+// Keep existing crawler access. The contact endpoint accepts POST only.
 const AI_CRAWLERS = ["GPTBot", "OAI-SearchBot", "ClaudeBot", "PerplexityBot", "Google-Extended"];
 
 export default function robots(): MetadataRoute.Robots {
