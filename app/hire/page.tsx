@@ -84,7 +84,7 @@ export default function HirePage() {
             <Link prefetch={false} href="/case-studies">Case studies <span aria-hidden="true">→</span></Link>
             <Link prefetch={false} href="/blog">Engineering notes <span aria-hidden="true">→</span></Link>
           </nav>
-          <p className="notfor"><b>One honest note.</b> I build custom, in code. If a WordPress or Shopify theme does the job, you do not need me, and I will tell you so.</p>
+          <p className="notfor"><b>One honest note.</b> I build custom, in code. If a WordPress or Shopify theme does the job, you do not need me, and I will tell you so. If you have outgrown your theme, I can build you a custom storefront with Shopify still running behind it. That is called headless Shopify.</p>
         </div>
         <section className="sec tint" aria-labelledby="h-how">
           <div className="wrap">

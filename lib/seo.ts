@@ -169,7 +169,10 @@ export function hireJsonLd() {
       {
         "@type": "Person",
         "@id": ID.person,
-        makesOffer: pages.filter(p => p.section === "services" && p.entry).map(p => service(p.label)),
+        makesOffer: [
+          ...pages.filter(p => p.section === "services" && p.entry).map(p => service(p.label)),
+          service("Headless Shopify storefront development"),
+        ],
       },
     ],
   };
