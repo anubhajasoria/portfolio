@@ -41,7 +41,12 @@ for (const url of urls) {
   }
   if (path === "/services/shopify") {
     assert.ok(schema.some(item => item.mainEntity?.["@type"] === "Service"));
-    assert.ok(html.includes("private redesign concept"));
+    assert.ok(html.includes("independent redesign concept"));
+    for (const version of ["live", "concept"]) {
+      const file = "/images/mohini-" + version + ".jpg";
+      assert.ok(html.includes('href="' + file + '"'));
+      assert.equal((await get(file)).headers.get("content-type"), "image/jpeg");
+    }
     assert.ok(html.includes('href="https://mohinicreations.com/"'));
   }
   graph.set(path, links);
@@ -52,7 +57,7 @@ for (const image of images) await get(image);
 const visited = new Set(["/"]);
 for (const path of visited) {
   for (const link of graph.get(path)) {
-    if (link.endsWith(".pdf")) { await get(link); continue; }
+    if (link.endsWith(".pdf") || link.endsWith(".jpg")) { await get(link); continue; }
     assert.ok(graph.has(link), path + " links to " + link);
     visited.add(link);
   }

@@ -4,8 +4,8 @@ export default function RugComparison() {
     <figure className="rug-comparison">
       <figcaption>
         <h2>Will it fit my living room?</h2>
-        <p>On the <a href="https://mohinicreations.com/">Mohini Creations store</a>, you can browse rugs by pattern and material. I wanted to explore another starting point. What if you know the size of your sofa, but have no idea what a dhurrie is?</p>
-        <p>In my private redesign concept, you can change the rug size under a seven-foot sofa, see the measurements in feet and centimetres, then browse rugs in that size. Here are two of those choices, drawn to the same scale.</p>
+        <p>Say you have a seven-foot sofa. A 6 × 9 ft rug might sound plenty big enough, but do you want just the front legs on it or the whole sofa?</p>
+        <p>In my concept, you can try different sizes, check the measurements in feet and centimetres, then browse rugs in the size you like. Here are two options at the same scale.</p>
       </figcaption>
       <div className="rug-pair">
         {[{ width: 9, depth: 6, caption: "Front legs on the rug" }, { width: 10, depth: 8, caption: "The whole sofa on the rug" }].map(({ width, depth, caption }) => (
