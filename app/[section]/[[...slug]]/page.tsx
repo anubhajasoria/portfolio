@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PAGES } from "@/lib/data";
 import { notFound } from "next/navigation";
+import RugComparison from "@/components/hire/RugComparison";
 import JsonLd from "@/components/JsonLd";
 import { PROJECT_MAILTO, SITE } from "@/lib/data";
 import { pages, sections } from "@/lib/library";
@@ -51,6 +52,7 @@ export default async function Reading(props: Props) {
           <p className="lede">{description}</p>
           {page.type === "article" && <p>By <Link prefetch={false} href="/">{SITE.name}</Link></p>}
           </header>
+          {entry?.slug === "shopify" && <RugComparison />}
           {entry?.parts.map(([heading, body]) => <section className="chapter" key={heading}><h2>{heading}</h2><p>{body}</p></section>)}
           {entry?.reference && <p className="shelf"><a href={entry.reference[1]}>{entry.reference[0]}</a></p>}
         </article>
