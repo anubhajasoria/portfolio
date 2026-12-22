@@ -107,6 +107,7 @@ body:has(#view-haveli){background:#B5463F;-webkit-font-smoothing:auto}
 #view-haveli .wallbox::before{content:"";position:absolute;left:0;right:0;top:calc(-27*var(--u));height:calc(28*var(--u));background:radial-gradient(circle at 50% 100%,var(--wall) 0 calc(26*var(--u)),transparent calc(27*var(--u))) 0 0/calc(54*var(--u)) calc(28*var(--u)) repeat-x}
 #view-haveli .wallbox::after{content:"";position:absolute;left:0;right:0;top:calc(26*var(--u));height:calc(14*var(--u));border-block:calc(3*var(--u)) solid var(--wall-hi)}
 #view-haveli .plinth{position:absolute;left:0;right:0;bottom:9%;height:11vh;background:var(--wall-deep)}
+#view-haveli .hero-copy .hero-hire{font-weight:600;text-decoration:underline;text-underline-offset:calc(3*var(--u));white-space:nowrap}
 #view-haveli .hv-nav{position:absolute;z-index:3;top:calc(66*var(--u));left:var(--gut);right:max(var(--gut),calc(3.2vw + calc(104*var(--u))));display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:calc(8*var(--u)) calc(24*var(--u));opacity:var(--fade)}
 #view-haveli .hv-nav nav{display:flex;align-items:center;gap:calc(2*var(--u));height:calc(40*var(--u));background:var(--wall-deep);border-radius:calc(999*var(--u));padding:0 calc(5*var(--u))}
 #view-haveli .hv-nav a{font-weight:500;font-size:calc(15*var(--u));line-height:1;text-decoration:none;padding:calc(8*var(--u)) calc(13*var(--u));border-radius:calc(999*var(--u))}

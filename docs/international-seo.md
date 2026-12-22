@@ -2,7 +2,7 @@
 
 ## Audit and decisions
 
-The original six pages already had per-page metadata, social images, a shared Person and WebSite graph, Google verification, an open robots policy, a sitemap and a permanent /work redirect. The tour serves both the portfolio and Jaipur terrace through a shared layout. Keep direct links into the tour as full document navigations so it starts in the right place. Preserve the courtyard query parameter. Its canonical is /haveli.
+The original six pages already had per-page metadata, social images, a shared Person and WebSite graph, Google verification, an open robots policy, a sitemap and a permanent /work redirect. The tour serves both the portfolio and Jaipur terrace through a shared layout. Keep direct links into the tour as full document navigations so it starts in the right place. Preserve the courtyard query parameter. Its canonical is /. The former /haveli permanently redirects to /. The resume is at /resume. After release, inspect / and /resume in Search Console, check the old redirect and refresh the sitemap in Google and Bing.
 
 The original hiring title emphasized India. New copy leads with remote work and clearly states the Jaipur base. The US and France are supported by the experience records. Other markets are prospective. Keep the Jaipur pages useful to visitors planning trips. Avoid adding recruitment copy to restaurant and sightseeing recommendations.
 
@@ -14,7 +14,7 @@ This is a qualitative English-language SERP sample. No local rank tracking, paid
 
 | Search intent | Landing page | What a visitor can evaluate |
 | --- | --- | --- |
-| hire remote full stack developer, remote React engineer | /hire and / | Role history, weekly availability, call overlap and hiring email |
+| hire remote full stack developer, remote React engineer | /hire and /resume | Role history, weekly availability, call overlap and hiring email |
 | freelance React developer, Next.js developer for startups | /services/react and /services/nextjs | Dashboard behavior, rendering choices and migration scope |
 | freelance React Native developer, Firebase app developer | /services/react-native and /services/firebase | Mobile release choices, data access and live updates |
 | Stripe integration developer, startup MVP development | /services/stripe-integration and /services/mvp-development | Payment states, pilot scope and tradeoffs |
@@ -31,7 +31,7 @@ This is a qualitative English-language SERP sample. No local rank tracking, paid
 
 ## Release checklist
 
-1. Check www DNS and hosting domain assignment. A public HTTPS request failed certificate hostname validation in this audit. Provision a matching certificate and verify both www schemes reach the HTTPS apex with paths and query strings intact. Check host rules for redirect loops. The app redirect cannot repair TLS. HTTP apex already redirected to HTTPS. Live /work returned 308 to /#projects. The apex, /hire, robots.txt and sitemap.xml returned 200.
+1. Verify that www still redirects to the HTTPS apex with paths and query strings intact. Check that /work redirects to /resume#projects. Test /haveli?view=courtyard, /haveli#jaipur and /#projects in a browser. Review traffic to / and /resume together when comparing against the former homepage.
 2. Run npm run lint, npm run build and npx tsc --noEmit. Start npm run start -- --hostname 127.0.0.1 --port 3147 and run npm run test:seo in another terminal. Check navigation with a keyboard, reduced motion, iOS Safari and Android Chrome. Exercise door, terrace, map, project rooms and both contact forms. Arrange a real email delivery test with the owner. Check Resend sender domain, inbox and reply-to.
 3. After publication approval, verify the domain property in Search Console, submit https://anubhajasoria.com/sitemap.xml and inspect representative URLs for rendered text, chosen canonical and indexing. Check [Rich Results Test](https://search.google.com/test/rich-results) and [Schema Markup Validator](https://validator.schema.org/). Service markup carries meaning without a guaranteed search enhancement. Check Bing Webmaster Tools as well.
 4. Connect a consent-managed analytics destination if desired. The current window.dataLayer is an in-memory queue only. No vendor script, cookies or outbound analytics are configured. Set up custom event triggers for portfolio_view (path), hire_click, email_click (intent), resume_click, generate_lead and web_vital (name, value, rating). Avoid duplicate automatic pageviews. Exclude form content, email addresses, full mailto URLs and query strings. Disable automatic form and outbound link collection if it would capture those fields. Check consent behavior before enabling tags. Use generate_lead only for accepted contact API submissions. Separate itinerary quote clicks from project, role and general email clicks using the intent field. Track email intent separately and reconcile actual replies and qualified leads manually.

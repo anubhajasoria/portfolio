@@ -39,9 +39,8 @@ const STOP_ART: Record<string, string> = {
   park:'<rect width="100" height="120" fill="#BFE0F2"/><path d="M0 120V90Q50 78 100 90V120Z" fill="#5DA877"/><path d="M26 96V70M74 100V78" stroke="#8A4B2A" stroke-width="4" stroke-linecap="round"/><circle cx="26" cy="62" r="15" fill="#3E8A55"/><circle cx="74" cy="72" r="12" fill="#3E8A55"/><path d="M52 98V20" stroke="#1E2A5A" stroke-width="2.5"/><path d="M52 20h22v5H52z" fill="#E8641E"/><path d="M52 25h22v5H52z" fill="#FFF4E4"/><path d="M52 30h22v5H52z" fill="#3E8A55"/>'
 };
 
-// showJaipur moves the address to /jaipur through the Next.js router, which also brings the page's own head tags.
-// It is used when the roof was opened from an older link; ordinary moves change the address directly (see note below).
-export function runHaveli(A: HTMLElement, showJaipur: () => void): () => void {
+// Let Next load the destination metadata when crossing between the house and terrace.
+export function runHaveli(A: HTMLElement, navigate: (url: string) => void) {
   const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = A) => r.querySelector(s) as T;
   const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = A) => [...r.querySelectorAll<T>(s)];
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -430,20 +429,12 @@ export function runHaveli(A: HTMLElement, showJaipur: () => void): () => void {
     const step = (now: number) => { if (!alive) return; const k = clamp((now - t0) / ms), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; scrollTo(0, from + (to - from) * e); if (k < 1) requestAnimationFrame(step); else done?.(); };
     requestAnimationFrame(step);
   }
-  // The address says where you are: /jaipur on the roof, /haveli?view=courtyard inside, and plain /haveli out on the street.
-  // Coming down from the roof also lands inside on plain /haveli; that history entry keeps { hv: "courtyard" } in its state,
-  // so back, forward and a reload still know you are inside. Older links (/haveli?view=terrace, /haveli#jaipur) mean the roof.
-  const urlView = (): string | null =>
-    location.pathname === "/jaipur" || location.hash === "#jaipur" ? "terrace" : new URLSearchParams(location.search).get("view") ?? history.state?.hv ?? null;
-  // A move you make yourself adds a new address to the history, so the back button undoes it. A move made by the back button
-  // finds the address already right, and adds nothing.
-  const note = (view: string | null, down = false) => {
-    if (urlView() === view) return;
-    if (view === "terrace") history.pushState(null, "", "/jaipur");
-    else if (down) history.pushState({ hv: "courtyard" }, "", "/haveli");
-    else history.pushState(null, "", view ? "/haveli?view=" + view : "/haveli");
+  // Street and courtyard share a page. Only changing floors needs a Next.js navigation.
+  const urlView = () =>
+    location.pathname === "/jaipur" ? "terrace" : new URLSearchParams(location.search).get("view");
+  const note = (view: "courtyard" | null) => {
+    if (urlView() !== view) history.pushState(null, "", view ? "/?view=courtyard" : "/");
   };
-  const toJaipur = () => { if (location.pathname !== "/jaipur") showJaipur(); }; // an older roof link shows the roof's own address
   // Walk through the door. While the walk plays, scroll input is held so a fast flick cannot skip it.
   const sceneEnd = () => scene.getBoundingClientRect().top + scrollY + scene.offsetHeight - innerHeight;
   let walking: false | "in" | "out" = false;
@@ -603,7 +594,7 @@ export function runHaveli(A: HTMLElement, showJaipur: () => void): () => void {
   // Takes you to wherever the address says. Each move ends by calling it again, so a quick double back press still ends up right.
   function route() {
     const want = urlView();
-    if (want === "terrace") { toJaipur(); goTerrace(true); }
+    if (want === "terrace") { goTerrace(true); }
     else if (onTerrace) goTerrace(false);
     else if (want === "courtyard") enter();
     else if (inside) stepOut();
@@ -619,9 +610,7 @@ export function runHaveli(A: HTMLElement, showJaipur: () => void): () => void {
   A.addEventListener("click", (e) => {
     const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"], a.stairs, a.tr-back'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // a new tab gets the real link
     e.preventDefault();
-    // The stairs and the way down change the address first, then route() climbs.
-    if (a === stairs) { note("terrace"); route(); }
-    else if (a.classList.contains("tr-back")) { note("courtyard", true); route(); }
+    if (a === stairs || a.classList.contains("tr-back")) navigate(a.getAttribute("href")!);
     else goSec(a.getAttribute("href")!.slice(1));
   }, on);
   let rz = 0; addEventListener("resize", () => { clearTimeout(rz); rz = window.setTimeout(() => { layoutA(); layoutMap(); }, 120); }, on);
@@ -640,11 +629,11 @@ export function runHaveli(A: HTMLElement, showJaipur: () => void): () => void {
   function frame(now: number) { if (onTerrace) tickTerrace(now); else tickA(now); paintEdge(); raf = requestAnimationFrame(frame); }
   // A link straight to the terrace or the courtyard opens it, with no climb and no walk in.
   layoutA(); const startAt = urlView();
-  if (startAt === "terrace") { toJaipur(); setTerrace(true); scrollTo({ top: 0, behavior: "instant" }); }
+  if (startAt === "terrace") { setTerrace(true); scrollTo({ top: 0, behavior: "instant" }); }
   else if (startAt === "courtyard") { goInside(false); layoutA(); scrollTo({ top: court.getBoundingClientRect().top + scrollY + 2, behavior: "instant" }); }
   raf = requestAnimationFrame(frame);
 
-  return () => {
+  function stop() {
     alive = false;
     ac.abort();
     cancelAnimationFrame(raf);
@@ -655,5 +644,7 @@ export function runHaveli(A: HTMLElement, showJaipur: () => void): () => void {
     climbRest(); if (onTerrace) { moveSky(false); hv.classList.remove("on-terrace"); } // leave the markup as it came: a dev remount runs on the same nodes
     root.style.overflow = "";
     document.body.style.backgroundColor = ""; // the Resume page keeps its own white
-  };
+  }
+
+  return { route, stop };
 }

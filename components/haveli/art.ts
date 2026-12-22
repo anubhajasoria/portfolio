@@ -82,4 +82,4 @@ export const lookFor = (name: string) => DOOR_LOOK[name] ?? FALLBACK_LOOK;
 
 // Where a project's link goes: the live site; with no live site yet, its code on GitHub;
 // with neither, the projects list on the Resume page.
-export const projectHref = (p: { url: string; repo: string }) => p.url || p.repo || "/#projects";
+export const projectHref = (p: { url: string; repo: string }) => p.url || p.repo || "/resume#projects";

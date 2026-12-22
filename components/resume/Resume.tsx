@@ -95,7 +95,7 @@ export default function Resume() {
       <section className="web-only">
         <h2>Freelance projects and remote roles</h2>
         <p>I work from Jaipur with teams worldwide. <Link prefetch={false} href="/hire">Check availability and call times</Link> or explore my <Link prefetch={false} href="/services">development services</Link>.</p>
-        <nav className="shelf" aria-label="Portfolio"><Link prefetch={false} href="/case-studies">Case studies</Link><Link prefetch={false} href="/blog">Engineering notes</Link><a href={PAGES.haveli.path}>Walking tour</a></nav>
+        <nav className="shelf" aria-label="Portfolio"><Link prefetch={false} href="/case-studies">Case studies</Link><Link prefetch={false} href="/blog">Engineering notes</Link><a href={PAGES.home.path}>Walking tour</a></nav>
       </section>
     </main>
   );

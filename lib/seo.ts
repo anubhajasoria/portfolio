@@ -76,8 +76,8 @@ export const siteJsonLd = {
 export function pageJsonLd(page: Page) {
   const url = pageUrl(page), isJaipur = page === PAGES.jaipur;
   const webPage = {
-    "@type": page === PAGES.home ? "ProfilePage" : "WebPage",
-    ...(page === PAGES.home && { mainEntity: { "@id": ID.person } }),
+    "@type": page === PAGES.resume ? "ProfilePage" : "WebPage",
+    ...(page === PAGES.resume && { mainEntity: { "@id": ID.person } }),
     "@id": `${url}#webpage`,
     url,
     name: page.title,
