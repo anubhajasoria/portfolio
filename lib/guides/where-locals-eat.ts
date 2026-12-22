@@ -126,7 +126,7 @@ export const WHERE_LOCALS_EAT: Guide = {
     ],
     ask: {
       title: "So where instead?",
-      text: "Ha. That part I keep for the people I plan trips for. I plan days in Jaipur and trips out to Pushkar, Ajmer, Sariska, Ranthambore and Udaipur, vegetarian or not. Tell me when you are coming, and I will tell you where to go, where to eat, what to skip and when to go.",
+      text: "Tell me where you’re staying and what you love to eat. I’ll fit breakfast, lunch and the good snacks around your sightseeing so you don’t cross Jaipur three times for one meal.",
       // added by brief 13, when guide 2 went live
       more: { before: "Seeing the sights too? Read ", link: "Jaipur's famous sights, sorted by a local", href: "/jaipur/famous-sights-worth-it", after: "." },
     },

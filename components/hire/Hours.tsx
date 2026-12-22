@@ -25,7 +25,10 @@ export function YourHours() {
     const now = new Date();
     if (now.getTimezoneOffset() === -330) return; // India time
     const { start, end } = callWindow(now);
-    setLine(`Where you are, that is ${clock(start)} to ${clock(end)}.`);
+    const overnight = start.getDate() !== end.getDate();
+    const prior = start.getDate() !== start.getUTCDate();
+    const days = prior ? "Sunday to Friday" : "Monday to Saturday";
+    setLine(`Your time (${Intl.DateTimeFormat().resolvedOptions().timeZone}), ${days}: ${clock(start)} to ${clock(end)}${overnight ? " the next day" : ""}.`);
   }, []);
-  return line ? <p className="you">{line}</p> : null;
+  return <p className="you">{line}</p>;
 }

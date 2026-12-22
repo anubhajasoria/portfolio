@@ -1,3 +1,4 @@
+import { PAGES } from "@/lib/data";
 import type { Guide as GuideWords, GuidePlace } from "@/lib/guides/types";
 import { TRIP_MAILTO } from "@/lib/data";
 import SlipReveal from "./SlipReveal";
@@ -26,7 +27,8 @@ function Canopy() {
 function TopBar() {
   return (
     <div className="top">
-      <a className="back" href="/jaipur"><span aria-hidden="true">←</span> My Jaipur</a>
+      <a className="back" href={PAGES.jaipur.path}><span aria-hidden="true">←</span> My Jaipur</a>
+      <a className="back" href="#itinerary">Custom itinerary ↓</a>
     </div>
   );
 }
@@ -97,7 +99,7 @@ function Place({ p, slipTitle }: { p: GuidePlace; slipTitle: string }) {
 }
 
 // The navy panel: the famous places she skips, if the guide has them, and the invitation to write to her.
-// "Tell me when" opens the same email as the button on My Jaipur (TRIP_MAILTO). The line under the invitation
+// "Write to me" opens the same email as the button on My Jaipur (TRIP_MAILTO). The line under the invitation
 // links to another guide, in the same tab.
 function Skip({ g }: { g: GuideWords }) {
   const { items, ask } = g.skip;
@@ -106,12 +108,12 @@ function Skip({ g }: { g: GuideWords }) {
       <h2 id="skip-h">{g.skip.title}</h2>
       <p className="skip-lede">{g.skip.lede}</p>
       {items && <ul>{items.map(([name, why]) => <li key={name}><h3>{name}</h3><p>{why}</p></li>)}</ul>}
-      <div className="ask">
+      <div className="ask" id="itinerary">
         <div>
           <h3>{ask.title}</h3><p>{ask.text}</p>
           {ask.more && <p className="more">{ask.more.before}<a href={ask.more.href}>{ask.more.link}</a>{ask.more.after}</p>}
         </div>
-        <a className="btn" href={TRIP_MAILTO}>Tell me when</a>
+        <a className="btn" href={TRIP_MAILTO}>Write to me</a>
       </div>
     </section>
   );
@@ -119,7 +121,7 @@ function Skip({ g }: { g: GuideWords }) {
 
 function Footer({ g }: { g: GuideWords }) {
   return (
-    <footer className="wrap foot"><span>{g.footer}</span><a href="/jaipur">Back to My Jaipur</a></footer>
+    <footer className="wrap foot"><span>{g.footer}</span><a href={PAGES.jaipur.path}>Back to My Jaipur</a></footer>
   );
 }
 

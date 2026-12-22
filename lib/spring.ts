@@ -38,6 +38,7 @@ let started = false;
 let last = 0;
 
 function loop(t: number) {
+  if (!cbs.size) { started = false; return; }
   let dt = (t - last) / 1000;
   last = t;
   if (dt > 0.064) dt = 0.064;

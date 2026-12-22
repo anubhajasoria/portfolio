@@ -10,3 +10,8 @@ input,textarea{font:inherit;}
 body{min-height:100vh;background:#fff;color:#1E2A5A;
   font-family:"Hanken Grotesk",system-ui,sans-serif;font-weight:400;line-height:1.5;
   -webkit-font-smoothing:antialiased;}
+
+.shelf{display:flex;gap:10px 22px;flex-wrap:wrap;margin:18px 0}
+a.skip:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+a.skip:focus{position:fixed;top:10px;left:10px;z-index:100;background:white;padding:12px}
+@media print{.web-only{display:none}}

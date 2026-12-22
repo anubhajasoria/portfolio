@@ -159,11 +159,11 @@ export const FAMOUS_SIGHTS: Guide = {
     },
   ],
   skip: {
-    title: "So how do you fit this into two days?",
+    title: "Which sights belong on your trip?",
     lede: "Which fort first? Where is lunch in between? What time beats the tour buses? That depends on your dates, your feet and your appetite, and that is the part I plan for you.",
     ask: {
       title: "Tell me when you are coming",
-      text: "I plan days in Jaipur and trips out to Pushkar, Ajmer, Sariska, Ranthambore and Udaipur. No commissions. No cousin's shop. Just the Jaipur I would show a friend.",
+      text: "Tell me what caught your eye. I’ll plan your days around that and leave a little room to wander. I can also plan trips out to Pushkar, Ajmer, Sariska, Ranthambore and Udaipur. No commissions. No cousin’s shop.",
       more: { before: "Hungry already? Read ", link: "where a local eats in Jaipur", href: "/jaipur/where-locals-eat", after: "." },
     },
   },

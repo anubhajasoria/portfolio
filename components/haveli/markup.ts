@@ -32,7 +32,7 @@ const roomLinks = projects.map(({ look, href }) => `<a class="hv-btn gold room-l
 
 // The words on the map's plate before a place is picked. It names the ride, so the script rewrites it when the ride changes;
 // the page starts with the auto, the script's default ride.
-export const mapIntro = (go: string) => `I skipped the obvious on purpose. These are the places I go to. Pick one and ${go}, or take the tour.`;
+export const mapIntro = (go: string) => `These are the places I keep going back to. Pick one and ${go}.`;
 // The haveli is one page at /haveli and its terrace is a page of its own at /jaipur. Each page has one main heading (h1):
 // the name on /haveli, the map's title on /jaipur. The headings under the map's title step down with it.
 type Page = "haveli" | "jaipur";
@@ -42,10 +42,10 @@ const orderLink = (p: (typeof JAIPUR_PLACES)[number]) =>
   "guide" in p ? ` <a class="mp-more" href="/jaipur/${GUIDES[0].slug}#${p.guide}">What I order here</a>` : "";
 const places = (sub: string) => JAIPUR_PLACES.map((p) =>
   `<div class="mp-pl" hidden><p class="mp-kind">${esc(p.kind)}</p><${sub} class="mp-pn">${esc(p.name)}</${sub}><p class="mp-line">${esc(p.line)}${orderLink(p)}</p></div>`).join("");
-// The plate a finished tour ends on: an invitation, with the same email link as "Tell me when" lower on the terrace.
+// The plate a finished tour ends on: an invitation, with the same email link as "Write to me" lower on the terrace.
 // It is the block after the last place, so the script shows it like any other.
 const tourEnd = (sub: string) =>
-  `<div class="mp-pl" hidden><p class="mp-kind">End of the tour</p><${sub} class="mp-pn">That was my loop.</${sub}><p class="mp-line">Yours next? Tell me when you land, and I will tell you where to go, where to eat and what to skip. <a class="mp-more" href="${esc(TRIP_MAILTO)}">Tell me when</a></p></div>`;
+  `<div class="mp-pl" hidden><p class="mp-kind">End of the tour</p><${sub} class="mp-pn">That was my loop.</${sub}><p class="mp-line">Which stop would you go back to? I’d love to plan your trip. <a class="mp-more" href="${esc(TRIP_MAILTO)}">Write to me</a></p></div>`;
 
 // The shelf on the terrace, "Read before you come": one card per live guide (GUIDES), each a link to its page.
 const shelf = (sub: string) => `<div class="tr-read"><${sub} class="tr-read-h">Read before you come</${sub}><ul>${GUIDES.map((g) =>
@@ -215,7 +215,14 @@ export const haveliMarkup = (page: Page) => {
 </div>
 <div class="hv-wrap">
 ${shelf(subTag)}
-<div class="tr-ask"><div><${subTag} class="tr-ask-h">Coming to Jaipur?</${subTag}><p>Tell me when, and I will tell you where to go, where to eat, what to skip and when to go.</p></div><a class="hv-btn gold" href="${esc(TRIP_MAILTO)}">Tell me when</a></div>
+<div class="tr-ask">
+  <div>
+    <${subTag} class="tr-ask-h">Coming to Jaipur?</${subTag}>
+    <p>Would you rather spend a morning at Amber Fort or get lost in the bazaars? “Both, but let’s eat first” is a perfectly good answer.</p>
+    <p>Tell me when you’re coming and the one thing you’d hate to miss. I’ll plan the rest around you.</p>
+  </div>
+  <a class="hv-btn gold" href="${esc(TRIP_MAILTO)}">Write to me</a>
+</div>
 </div>
 <svg class="tr-rail" aria-hidden="true" focusable="false"><defs>
 <pattern id="trBal" width="26" height="92" patternUnits="userSpaceOnUse"><path class="rl-bal" d="M7 0H19V5H16V12C22 22 22 44 16 62H18V67H16.5C19 73 19 79 16.5 84H20V92H6V84H9.5C7 79 7 73 9.5 67H8V62H10C4 44 4 22 10 12V5H7Z"/></pattern>

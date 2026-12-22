@@ -7,6 +7,7 @@
     "prebuild": "npm run css",
     "build": "next build",
     "start": "next start",
+    "test:seo": "node tests/seo.mjs",
     "lint": "eslint .",
     "css": "node docs/scale-px.js \"app/(haveli)/haveli/haveli.src.css\" \"app/(haveli)/haveli/haveli.css\" && node docs/scale-px.js components/ViewSwitch.src.css components/ViewSwitch.css && node docs/scale-px.js app/jaipur/guide.src.css app/jaipur/guide.css"
   },

@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "./metrics";
 import { useCallback, useState } from "react";
 
 export type ContactMessage = { name: string; email: string; message: string };
@@ -29,6 +30,7 @@ export function useContactForm() {
         throw new Error(body.error || "Failed to send message");
       }
       setSuccess(true);
+      track("generate_lead");
       return true;
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to send message");
