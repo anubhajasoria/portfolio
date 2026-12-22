@@ -38,7 +38,7 @@ export const entries: Entry[] = [
       ["Moving an existing site", "I’ll map old URLs to their closest replacements, test a sample of redirects and check product pages on a phone before switching traffic. For Qualix I used Next.js with Firebase and Razorpay to build both sides of a hardware store."],
     ],
     brief: "Send your current domain, a typical product or content record and the steps your team takes to publish an update.",
-    related: ["qualix", "custom-ecommerce", "catalog-imports"],
+    related: ["qualix", "shopify", "custom-ecommerce", "catalog-imports"],
   },
   {
     section: "services", slug: "react-native", title: "Freelance React Native developer",
@@ -93,7 +93,19 @@ export const entries: Entry[] = [
       ["Try to break one order", "We’ll follow one item from import through checkout. Then we’ll try an invalid SKU, a price change and two customers after the last unit. Those cases tell us where staff need an explanation, a correction tool or a way to contact the buyer."],
     ],
     brief: "Send a sample catalog with sensitive fields removed, the platform you use today and one order that is awkward to process.",
-    related: ["qualix", "catalog-imports", "nextjs"],
+    related: ["shopify", "qualix", "catalog-imports", "nextjs"],
+  },
+  {
+    section: "services", slug: "shopify", title: "Custom Shopify website development",
+    description: "I build custom Shopify storefronts with Next.js for businesses selling worldwide. Give shoppers a better way to choose while your team keeps Shopify.",
+    parts: [
+      ["What stays in Shopify?", "Your team still adds products, changes prices and manages inventory in Shopify. I build the pages customers see in Next.js and connect them to your catalog through Shopify’s Storefront API. Shoppers pick a variant, add it to their cart and pay through Shopify Checkout. That’s what I mean by a headless Shopify storefront."],
+      ["Selling across borders", "A shopper in Toronto might measure a room in feet. Someone in Paris may have a tape measure marked in centimetres. Both want to know what will arrive, how much it costs and whether you ship to them. We’ll pick your priority markets and check the units, currency, delivery information and checkout for each one."],
+      ["Is a redesign worth it?", "Show me the question your customers keep asking before they order. If a clearer size chart in your theme would answer it, I’d start there. A custom storefront makes more sense when the answer changes which products a shopper should see next. It also means maintaining a separate website, so we’ll check how your reviews, search and other Shopify apps would work before you commit."],
+      ["How we’ll test the idea", "I’ll start with one collection and a working preview you can share with your team across time zones. We’ll try a sold-out option, change a selection in the cart and follow a test order through checkout. For an existing shop, we’ll also map old product links and check that your team can still publish changes without me."],
+    ],
+    brief: "Send your store link, the countries you sell to and one question customers often ask. If you’re opening a new shop, a sample product and your target launch date are enough.",
+    related: ["custom-ecommerce", "nextjs", "qualix"],
   },
   {
     section: "case-studies", slug: "lets-hang", title: "Let’s Hang, from 5–6 seconds to under 2",

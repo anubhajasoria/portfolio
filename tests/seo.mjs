@@ -14,7 +14,7 @@ const xml = await (await get("/sitemap.xml")).text();
 const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
 assert.equal(new Set(urls).size, urls.length);
 const required = ["", "/hire", "/haveli", "/jaipur", "/blog", "/case-studies",
-  ...["react","nextjs","react-native","firebase","stripe-integration","mvp-development","custom-ecommerce"].map(s => "/services/" + s)];
+  ...["react","nextjs","react-native","firebase","stripe-integration","mvp-development","custom-ecommerce","shopify"].map(s => "/services/" + s)];
 for (const path of required) assert.ok(urls.includes(origin + path), path);
 const titles = new Set(), summaries = new Set(), graph = new Map(), images = new Set();
 for (const url of urls) {
@@ -34,6 +34,21 @@ for (const url of urls) {
   assert.ok(schema.some(item => item["@type"] === "Person"));
   assert.ok(schema.length >= 3, path);
   const links = [...html.matchAll(/<a\b[^>]*?href="(\/[^"]*)"/g)].map(m => new URL(m[1],origin).pathname);
+  if (path === "/hire") {
+    assert.ok(links.includes("/services/shopify"));
+    const offers = schema.find(item => item.makesOffer).makesOffer;
+    assert.equal(offers.filter(o => /Shopify/.test(o.itemOffered.name)).length, 1);
+  }
+  if (path === "/services/shopify") {
+    assert.ok(schema.some(item => item.mainEntity?.["@type"] === "Service"));
+    assert.ok(html.includes("independent redesign concept"));
+    for (const version of ["live", "concept"]) {
+      const file = "/images/mohini-" + version + ".jpg";
+      assert.ok(html.includes('href="' + file + '"'));
+      assert.equal((await get(file)).headers.get("content-type"), "image/jpeg");
+    }
+    assert.ok(html.includes('href="https://mohinicreations.com/"'));
+  }
   graph.set(path, links);
 }
 assert.equal(titles.size, urls.length);
@@ -42,7 +57,7 @@ for (const image of images) await get(image);
 const visited = new Set(["/"]);
 for (const path of visited) {
   for (const link of graph.get(path)) {
-    if (link.endsWith(".pdf")) { await get(link); continue; }
+    if (link.endsWith(".pdf") || link.endsWith(".jpg")) { await get(link); continue; }
     assert.ok(graph.has(link), path + " links to " + link);
     visited.add(link);
   }
