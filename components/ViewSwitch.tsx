@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { reducedMotion } from "@/lib/motion";
@@ -9,14 +10,14 @@ import "./ViewSwitch.css";
 // the route changes behind them, then they open. With reduced motion it switches at once.
 // It lives in the root layout, so it (and the leaves) survive the route change.
 const VIEWS = [
-  { href: "/", label: "Resume", icon: "ic-r" },
-  { href: "/haveli", label: "Walking tour", icon: "ic-h" },
+  { href: "/resume", label: "Resume", icon: "ic-r" },
+  { href: "/", label: "Walking tour", icon: "ic-h" },
 ] as const;
 
 export default function ViewSwitch() {
-  const at = usePathname(), pathname = at === "/jaipur" ? "/haveli" : at; // /jaipur is the haveli's terrace, so the switch reads it as the Walking tour
+  const at = usePathname(), pathname = at === "/jaipur" ? "/" : at; // /jaipur is the haveli's terrace, so the switch reads it as the Walking tour
   // My Jaipur is for travellers, so the switch steps away up there. The address turns to /jaipur as the climb starts and back
-  // as the walk down starts (the haveli script calls history.pushState, and Next passes that on), so the address alone covers
+  // as the walk down starts, so the address alone covers
   // a direct load, the climb, and the back and forward buttons. Hidden with visibility, it is also out of the tab order.
   const away = at === "/jaipur";
   const router = useRouter();
@@ -75,10 +76,12 @@ export default function ViewSwitch() {
     <>
       <div className={away ? "vsw away" : "vsw"} role="group" aria-label="Choose how to view this portfolio">
         {VIEWS.map((v) => (
-          <button key={v.href} type="button" aria-pressed={v.href === pathname} onClick={() => go(v.href)}>
+          <Link key={v.href} href={v.href} prefetch={false}
+            aria-current={v.href === pathname ? "page" : undefined}
+            onNavigate={(event) => { event.preventDefault(); go(v.href); }}>
             <i className={v.icon} />
             {v.label}
-          </button>
+          </Link>
         ))}
       </div>
       <div className="leaves" ref={leaves} aria-hidden="true">

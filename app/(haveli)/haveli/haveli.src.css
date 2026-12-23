@@ -106,6 +106,7 @@ body:has(#view-haveli){background:#B5463F;-webkit-font-smoothing:auto}
 #view-haveli .wallbox::before{content:"";position:absolute;left:0;right:0;top:-27px;height:28px;background:radial-gradient(circle at 50% 100%,var(--wall) 0 26px,transparent 27px) 0 0/54px 28px repeat-x}
 #view-haveli .wallbox::after{content:"";position:absolute;left:0;right:0;top:26px;height:14px;border-block:3px solid var(--wall-hi)}
 #view-haveli .plinth{position:absolute;left:0;right:0;bottom:9%;height:11vh;background:var(--wall-deep)}
+#view-haveli .hero-copy .hero-hire{font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 #view-haveli .hv-nav{position:absolute;z-index:3;top:66px;left:var(--gut);right:max(var(--gut),calc(3.2vw + 104px));display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px 24px;opacity:var(--fade)}
 #view-haveli .hv-nav nav{display:flex;align-items:center;gap:2px;height:40px;background:var(--wall-deep);border-radius:999px;padding:0 5px}
 #view-haveli .hv-nav a{font-weight:500;font-size:15px;line-height:1;text-decoration:none;padding:8px 13px;border-radius:999px}

@@ -2,16 +2,16 @@
 /* The one switch, copied from docs/haveli-reference.html (.vsw, .leaves).
    It sits in the same place in both views and never scrolls away. */
 /* --u is one design pixel. Every size is written as a number of these. It stays 1px on laptops and phones,
-   and on the home page. app/haveli/haveli.src.css makes it grow above 1500 wide while the haveli is shown */
+   and on the resume page. app/haveli/haveli.src.css makes it grow above 1500 wide while the haveli is shown */
 :root{--u:1px}
 .vsw{position:fixed;z-index:60;bottom:calc(14*var(--u));left:50%;transform:translateX(-50%);display:flex;gap:calc(2*var(--u));padding:calc(5*var(--u));border-radius:calc(999*var(--u));background:#1E2A5A;border:calc(2*var(--u)) solid #FFF4E4;box-shadow:0 calc(10*var(--u)) calc(30*var(--u)) rgba(0,0,0,.3)}
-.vsw button{display:inline-flex;align-items:center;gap:calc(9*var(--u));min-height:calc(40*var(--u));padding:0 calc(18*var(--u));border:0;border-radius:calc(999*var(--u));background:transparent;color:#FFF4E4;font:600 calc(16*var(--u))/1 'Hanken Grotesk',system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s} /* nowrap: centred with left:50%, the switch only gets half the screen to size itself in, and "Walking tour" would break in two on a phone */
-.vsw button:hover{background:rgba(255,255,255,.14)}
-.vsw button[aria-pressed=true]{background:#F3B33D;color:#1E2A5A}
-.vsw button:focus-visible{outline:calc(3*var(--u)) solid #F3B33D;outline-offset:calc(3*var(--u))}
+.vsw a{display:inline-flex;align-items:center;gap:calc(9*var(--u));min-height:calc(40*var(--u));padding:0 calc(18*var(--u));border:0;border-radius:calc(999*var(--u));background:transparent;color:#FFF4E4;font:600 calc(16*var(--u))/1 'Hanken Grotesk',system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s} /* nowrap: centred with left:50%, the switch only gets half the screen to size itself in, and "Walking tour" would break in two on a phone */
+.vsw a:hover{background:rgba(255,255,255,.14)}
+.vsw a[aria-current=page]{background:#F3B33D;color:#1E2A5A}
+.vsw a:focus-visible{outline:calc(3*var(--u)) solid #F3B33D;outline-offset:calc(3*var(--u))}
 .vsw i{flex:none;display:block;width:calc(12*var(--u));height:calc(15*var(--u))}
 /* A phone on its side has little height to spare: the switch shrinks and moves to the bottom right corner, off the text. */
-@media (max-height:520px) and (orientation:landscape){.vsw{left:auto;right:max(calc(10*var(--u)),env(safe-area-inset-right));bottom:calc(10*var(--u));transform:none;padding:calc(3*var(--u));gap:0}.vsw button{min-height:calc(36*var(--u));padding:0 calc(12*var(--u));gap:calc(6*var(--u));font-size:calc(14*var(--u))}}
+@media (max-height:520px) and (orientation:landscape){.vsw{left:auto;right:max(calc(10*var(--u)),env(safe-area-inset-right));bottom:calc(10*var(--u));transform:none;padding:calc(3*var(--u));gap:0}.vsw a{min-height:calc(36*var(--u));padding:0 calc(12*var(--u));gap:calc(6*var(--u));font-size:calc(14*var(--u))}}
 .vsw .ic-h{background:currentColor;border-radius:calc(6*var(--u)) calc(6*var(--u)) calc(1*var(--u)) calc(1*var(--u))}
 .vsw .ic-r{background:linear-gradient(currentColor 0 calc(3*var(--u)),transparent calc(3*var(--u)) calc(6*var(--u)),currentColor calc(6*var(--u)) calc(9*var(--u)),transparent calc(9*var(--u)) calc(12*var(--u)),currentColor calc(12*var(--u)) calc(15*var(--u)))}
 /* Switching views shuts a pair of door leaves, swaps the page behind them, then opens them again. */
@@ -27,7 +27,7 @@
 /* On My Jaipur the switch steps away (ViewSwitch.tsx adds .away there): a fade, then hidden, so it leaves the tab order too. */
 .vsw{transition:opacity .3s,visibility 0s}
 .vsw.away{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility 0s .3s}
-@media (prefers-reduced-motion:reduce){.vsw,.vsw.away,.vsw button,.leaves i{transition:none}}
+@media (prefers-reduced-motion:reduce){.vsw,.vsw.away,.vsw a,.leaves i{transition:none}}
 /* Room under the home footer so the switch never covers its last links (the haveli has its own 96px). */
 body:has(.vsw) .footer{padding-bottom:calc(3.5rem + calc(72*var(--u)))}
 @media (min-width:640px){body:has(.vsw) .footer{padding-bottom:calc(4rem + calc(72*var(--u)))}}

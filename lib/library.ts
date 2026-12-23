@@ -173,7 +173,7 @@ export const pages = (Object.keys(sections) as Section[]).flatMap(section => {
     section, entry, label, description: summary,
     path: "/" + section + (entry ? "/" + entry.slug : ""),
     title: label + " | " + SITE.name,
-    image: PAGES.home.image,
+    image: PAGES.resume.image,
     type: entry && section !== "services" ? "article" as const : "website" as const,
   });
   return [make(title, description), ...entries.filter(e => e.section === section).map(e => make(e.title, e.description, e))];

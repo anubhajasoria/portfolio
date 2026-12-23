@@ -33,8 +33,8 @@ const roomLinks = projects.map(({ look, href }) => `<a class="hv-btn gold room-l
 // The words on the map's plate before a place is picked. It names the ride, so the script rewrites it when the ride changes;
 // the page starts with the auto, the script's default ride.
 export const mapIntro = (go: string) => `These are the places I keep going back to. Pick one and ${go}.`;
-// The haveli is one page at /haveli and its terrace is a page of its own at /jaipur. Each page has one main heading (h1):
-// the name on /haveli, the map's title on /jaipur. The headings under the map's title step down with it.
+// The haveli is one page at / and its terrace is a page of its own at /jaipur. Each page has one main heading (h1):
+// the name on /, the map's title on /jaipur. The headings under the map's title step down with it.
 type Page = "haveli" | "jaipur";
 // A food place's line ends with a link to its section of the food guide. It is inside the place's own block,
 // so it shows only while that place is open, and goes away on U-turn.
@@ -96,7 +96,7 @@ export const haveliMarkup = (page: Page) => {
 <div class="hero-copy">
 <p style="font-weight:500">Full stack developer and team lead, Jaipur</p>
 <${nameTag} class="hero-name">Anubha Jasoria</${nameTag}>
-<p class="lede">I take an idea from blank canvas to a live, polished product in React, React Native, Next.js and Firebase.</p>
+<p class="lede">I build web and mobile apps in React, React Native, Next.js and Firebase for teams worldwide. <a class="hero-hire" href="/hire">Work with me</a></p>
 <div class="hero-cta"><button type="button" class="hv-btn gold enter">Come in</button><button type="button" class="hv-btn" data-bell="bell">Knock on the door</button></div>
 </div>
 <div class="doorbox"><svg class="door" viewBox="0 0 520 680" role="img" aria-label="An arched door. Click it to walk in.">
@@ -204,7 +204,7 @@ export const haveliMarkup = (page: Page) => {
 </div></section>
 
 <section class="hv-terrace" data-sec="terrace">
-<div class="tr-sky"><div class="tr-sky-clip"></div><div class="tr-bar"><a class="tr-back" href="/haveli?view=courtyard">↓ Down to the courtyard</a></div></div>
+<div class="tr-sky"><div class="tr-sky-clip"></div><div class="tr-bar"><a class="tr-back" href="/?view=courtyard">↓ Down to the courtyard</a></div></div>
 <div class="mp-box">
 <div class="mp-frame"><div class="mp-in">
 <svg class="mp-map" viewBox="0 0 1500 640" aria-hidden="true" focusable="false"></svg>

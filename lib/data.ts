@@ -37,19 +37,20 @@ export const ROLE_MAILTO = mailto("A role for you", "The role and the company:\n
 // from here. image is the link-preview picture (1200 by 630): the résumé uses og.png, and
 // the haveli, My Jaipur and each guide have their own card. A guide is an article (type), not a website page.
 export const PAGES = {
-  home: {
-    path: "/",
-    title: `${SITE.name} | Remote Full Stack React & React Native Developer`,
-    ogTitle: `${SITE.name} — ${SITE.role}`,
+  resume: {
+    path: "/resume",
+    title: `${SITE.name} | Full Stack Developer Resume`,
+    ogTitle: `${SITE.name} — ${SITE.role} Resume`,
     description:
       "I build React, Next.js and React Native apps for teams across time zones. Based in Jaipur, India, and open to freelance projects and remote roles worldwide.",
     image: { url: "/og.png", alt: `${SITE.name} — ${SITE.role} portfolio` },
   },
-  haveli: {
-    path: "/haveli",
-    title: "Anubha Jasoria | Portfolio built as a Jaipur haveli",
+  home: {
+    path: "/",
+    title: `${SITE.name} | Remote Full Stack React & React Native Developer`,
+    ogTitle: "Anubha Jasoria | Walk through my Jaipur haveli",
     description:
-      "Walk through my Jaipur haveli to explore the web and mobile apps I build as a remote full stack developer and team lead. Ring the bell to get in touch.",
+      "Explore my React, Next.js and React Native projects on a walking tour of my Jaipur haveli. I’m open to freelance work and remote developer roles worldwide.",
     image: { url: "/og-haveli.png", alt: "The front door of a haveli with the name Anubha Jasoria beside it." },
   },
   jaipur: {
@@ -234,7 +235,7 @@ export const EDUCATION = [
   { when: "Jun 2014 to Jul 2017", name: "Bachelor of Computer Applications (BCA)", school: "St. Xavier's College, Jaipur" },
 ] as const;
 
-// Copy that only the Resume page (/) shows, copied from the PDF résumé.
+// Copy that only the Resume page (/resume) shows, copied from the PDF résumé.
 // Projects are the PDF's "Selected projects", in its order, with the link the PDF shows.
 export const RESUME = {
   title: "Remote full stack developer · React, Next.js and React Native",

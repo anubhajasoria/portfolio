@@ -34,7 +34,7 @@ export default async function Reading(props: Props) {
       <a href="#read" className="skip">Skip to content</a>
       <header className="top">
         <div className="wrap">
-          <Link prefetch={false} className="name" href="/">{SITE.name}</Link>
+          <a className="name" href={PAGES.home.path}>{SITE.name}</a>
           <nav aria-label="Sections">
             {(["services", "case-studies", "blog"] as const).map((key, i) =>
               <Link key={key} prefetch={false} href={"/" + key} aria-current={section === key ? "location" : undefined}>
@@ -51,7 +51,7 @@ export default async function Reading(props: Props) {
           {entry && <p className="role"><Link prefetch={false} href={"/" + section}>{sections[section][0]}</Link></p>}
           <h1>{label}</h1>
           <p className="lede">{description}</p>
-          {page.type === "article" && <p>By <Link prefetch={false} href="/">{SITE.name}</Link></p>}
+          {page.type === "article" && <p>By <Link prefetch={false} href="/resume">{SITE.name}</Link></p>}
           </header>
           {entry?.slug === "shopify" && <><StorefrontComparison /><RugComparison /></>}
           {entry?.parts.map(([heading, body]) => <section className="chapter" key={heading}><h2>{heading}</h2><p>{body}</p></section>)}
@@ -74,7 +74,7 @@ export default async function Reading(props: Props) {
       </main>
       <footer className="contact"><div className="wrap">
         <h2>Have something in mind?</h2>
-        <p><Link prefetch={false} href="/hire">Discuss a project or remote role</Link> · <Link prefetch={false} href="/">Resume</Link> · <a href={PAGES.haveli.path}>Walking tour</a></p>
+        <p><Link prefetch={false} href="/hire">Discuss a project or remote role</Link> · <Link prefetch={false} href="/resume">Resume</Link> · <a href={PAGES.home.path}>Walking tour</a></p>
         <nav className="links" aria-label="More work">
           <Link href="/services">Services</Link><Link href="/case-studies">Case studies</Link><Link href="/blog">Blog</Link>
         </nav>

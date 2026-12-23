@@ -36,8 +36,8 @@ export default function HirePage() {
       <a className="skip" href="#hire-main">Skip to content</a>
       <header className="top">
         <div className="wrap">
-          <Link className="name" href="/">{SITE.name}</Link>
-          <nav aria-label="Site"><Link href="/">Resume</Link><a href={PAGES.haveli.path}>Walking tour</a></nav>
+          <a className="name" href={PAGES.home.path}>{SITE.name}</a>
+          <nav aria-label="Site"><Link href="/resume">Resume</Link><a href={PAGES.home.path}>Walking tour</a></nav>
           <a className="btn sm gold" href="#enquiries">Contact me</a>
         </div>
         <span className="scallop" aria-hidden="true" />
@@ -63,7 +63,7 @@ export default function HirePage() {
                 <li>Mobile apps for iPhone and Android, in React Native</li>
               </ul>
               <p className="fine">I give a project 8 to 12 hours a week, and more when it needs it.</p>
-              <div className="acts"><a className="btn gold" href={PROJECT_MAILTO}>Request a project quote</a><a className="btn" href={PAGES.haveli.path}>See my work</a></div>
+              <div className="acts"><a className="btn gold" href={PROJECT_MAILTO}>Request a project quote</a><a className="btn" href={PAGES.home.path}>See my work</a></div>
             </section>
             <section className="door out" aria-labelledby="d2">
               <Knock />
@@ -76,7 +76,7 @@ export default function HirePage() {
                 <li>Remote with teams in the US and France</li>
               </ul>
               <p className="fine">The full story, role by role, is on my resume.</p>
-              <div className="acts"><Link className="btn" href="/">See my resume</Link><a className="btn" href={ROLE_MAILTO}>Send me a role</a></div>
+              <div className="acts"><Link className="btn" href="/resume">See my resume</Link><a className="btn" href={ROLE_MAILTO}>Send me a role</a></div>
             </section>
           </div>
           <nav className="explore" aria-label="Explore my work">
@@ -117,7 +117,7 @@ export default function HirePage() {
           <p>Tell me about your project and timeline, or send the role description and the hours your team needs to overlap.</p>
           <a className="mail" href={PROJECT_MAILTO}>{SITE.email}</a>
           <div className="acts"><a className="btn gold" href={PROJECT_MAILTO}>Request a project quote</a><a className="btn" href={ROLE_MAILTO}>Send me a role</a><ContactButton className="btn gold" /></div>
-          <p className="links"><a href={SITE.linkedin} {...ext}>LinkedIn</a><a href={SITE.github} {...ext}>GitHub</a><Link href="/">Resume</Link></p>
+          <p className="links"><a href={SITE.linkedin} {...ext}>LinkedIn</a><a href={SITE.github} {...ext}>GitHub</a><Link href="/resume">Resume</Link></p>
         </div>
       </footer>
     </div>

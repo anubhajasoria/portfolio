@@ -5,7 +5,9 @@ const nextConfig = {
   async redirects() {
     return [
       { source: "/:path*", has: [{ type: "host", value: "www\\.anubhajasoria\\.com" }], destination: "https://anubhajasoria.com/:path*", permanent: true },
-      { source: "/work", destination: "/#projects", permanent: true }];
+      { source: "/haveli", destination: "/", permanent: true },
+      { source: "/work", destination: "/resume#projects", permanent: true },
+    ];
   },
   // Font files never change under the same name (the version is in the name, see app/fonts.css),
   // so browsers may keep them for a year without asking again.

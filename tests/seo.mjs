@@ -13,7 +13,7 @@ assert.ok(robots.includes("Allow: /") && robots.includes("Sitemap: " + origin + 
 const xml = await (await get("/sitemap.xml")).text();
 const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
 assert.equal(new Set(urls).size, urls.length);
-const required = ["", "/hire", "/haveli", "/jaipur", "/blog", "/case-studies",
+const required = ["", "/hire", "/resume", "/jaipur", "/blog", "/case-studies",
   ...["react","nextjs","react-native","firebase","stripe-integration","mvp-development","custom-ecommerce","shopify"].map(s => "/services/" + s)];
 for (const path of required) assert.ok(urls.includes(origin + path), path);
 const titles = new Set(), summaries = new Set(), graph = new Map(), images = new Set();
@@ -49,6 +49,14 @@ for (const url of urls) {
     }
     assert.ok(html.includes('href="https://mohinicreations.com/"'));
   }
+  if (path === "/") {
+    assert.ok(html.includes('id="view-haveli"') && links.includes("/resume") && links.includes("/hire"));
+    assert.ok(html.includes("/og-haveli.png"));
+  }
+  if (path === "/resume") {
+    assert.ok(html.includes('id="projects"') && links.includes("/"));
+    assert.ok(schema.some(item => item["@type"] === "ProfilePage" && item.url === url));
+  }
   graph.set(path, links);
 }
 assert.equal(titles.size, urls.length);
@@ -66,7 +74,10 @@ assert.equal(visited.size, urls.length);
 for (const path of ["/no-such-page", "/blog/no-such-post", "/services/react/more"]) {
   assert.match(await (await get(path,404)).text(), /name="robots" content="noindex/);
 }
-assert.equal((await get("/work",308)).headers.get("location"), "/#projects");
+assert.ok(!urls.includes(origin + "/haveli"));
+assert.equal((await get("/haveli",308)).headers.get("location"), "/");
+assert.equal((await get("/haveli?view=courtyard",308)).headers.get("location"), "/?view=courtyard");
+assert.equal((await get("/work",308)).headers.get("location"), "/resume#projects");
 assert.equal((await get("/hire/",308)).headers.get("location"), "/hire");
 const res = await new Promise((resolve,reject) => http.get(base + "/hire?ref=test",
   { headers: { host: "www.anubhajasoria.com" } },resolve).on("error",reject));

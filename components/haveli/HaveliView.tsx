@@ -2,7 +2,6 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { PAGES } from "@/lib/data";
 import { haveliMarkup } from "./markup";
 import { runHaveli } from "./haveli-script";
 import BellModal, { type BellKind } from "./BellModal";
@@ -17,6 +16,7 @@ export default function HaveliView() {
   // runHaveli never wired. The bell's state and the address both re-render this component, so the object must stay the same.
   const pathname = usePathname();
   const router = useRouter();
+  const tour = useRef<ReturnType<typeof runHaveli> | null>(null);
   const [markup] = useState(() => ({ __html: haveliMarkup(pathname === "/jaipur" ? "jaipur" : "haveli") }));
   const [hv, setHv] = useState<HTMLElement | null>(null);
   const [bell, setBell] = useState<{ el: HTMLElement; kind: BellKind } | null>(null);
@@ -24,21 +24,31 @@ export default function HaveliView() {
   useEffect(() => {
     const r = ref.current;
     if (!r) return;
-    const stop = runHaveli(r, () => router.replace("/jaipur", { scroll: false }));
+    // Fragments never reach the server. Preserve bookmarks from the former resume homepage.
+    if (location.pathname === "/" && /^#(summary|skills|experience|projects|education)$/.test(location.hash)) {
+      location.replace("/resume" + location.search + location.hash);
+      return;
+    }
+    // Resolve legacy terrace links before mounting the house so only Jaipur's head is loaded.
+    const query = new URLSearchParams(location.search);
+    if (location.pathname === "/" && (location.hash === "#jaipur" || query.get("view") === "terrace")) {
+      query.delete("view");
+      location.replace("/jaipur" + (query.size ? "?" + query : ""));
+      return;
+    }
+    const instance = runHaveli(r, url => router.push(url, { scroll: false }));
+    tour.current = instance;
     setHv(r.querySelector<HTMLElement>(".hv"));
     const ring = (e: Event) => {
       const d = (e as CustomEvent<{ el: HTMLElement; kind?: string }>).detail;
       setBell({ el: d.el, kind: d.kind === "call" ? "call" : "bell" });
     };
     window.addEventListener("haveli:bell", ring);
-    return () => { window.removeEventListener("haveli:bell", ring); stop(); };
+    return () => { window.removeEventListener("haveli:bell", ring); tour.current = null; instance.stop(); };
   }, [router]); // the router is one object for the life of the app, so this runs once
 
-  // The tab names the page you are on. The script changes the address without loading a page, and Next.js then redraws
-  // the head with the tags of the page it loaded, so the title is set here, after that redraw, each time the address changes.
-  useEffect(() => {
-    document.title = (pathname === "/jaipur" ? PAGES.jaipur : PAGES.haveli).title;
-  }, [pathname]);
+  // The shared layout survives navigation. Start the climb once the route has changed.
+  useEffect(() => { tour.current?.route(); }, [pathname]);
 
   const close = () => { bell?.el.focus({ preventScroll: true }); setBell(null); };
 
